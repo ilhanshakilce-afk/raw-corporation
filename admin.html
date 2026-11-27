@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>URBAIN Atelier — Order Dispatch &amp; Store POS Admin</title>
+  <link rel="icon" type="image/svg+xml" href="extracted_assets/urbain_monogram_icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --forest: #182B1F;
+      --forest-deep: #122118;
+      --gold: #CABB9F;
+      --ink: #141516;
+      --muted: #5F6368;
+      --bg: #F3F2EE;
+      --line: #E2E1DC;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    .ad-header {
+      background: var(--forest);
+      color: #FFFFFF;
+      height: 64px;
+      padding: 0 clamp(18px, 4vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+    .ad-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ad-brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    .ad-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(202, 187, 159, 0.2);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .ad-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ad-head-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .ad-head-btn.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--forest-deep);
+      font-weight: 700;
+    }
+
+    /* Admin Passcode Login Gate */
+    .ad-login-wrap {
+      max-width: 400px;
+      margin: 90px auto;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 34px 30px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+    }
+    .ad-input, .ad-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid #D4D3CE;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .ad-input:focus, .ad-select:focus { border-color: var(--forest); }
+    .ad-btn {
+      height: 44px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 5px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ad-btn:hover { background: #233E2D; }
+
+    /* Main Workspace */
+    .ad-main {
+      display: none;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px clamp(16px, 3vw, 40px) 68px;
+    }
+    .ad-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .ad-kpi {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 18px 20px;
+    }
+    .ad-kpi-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px 0;
+    }
+    .ad-kpi-val {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .ad-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .ad-search-box {
+      width: min(360px, 100%);
+    }
+    .ad-filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ad-pill {
+      height: 36px;
+      padding: 0 13px;
+      border: 1px solid #D5D4CE;
+      border-radius: 999px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ad-pill.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    /* Order Cards List */
+    .ad-orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ad-order-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 1.3fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .ad-ord-no {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--forest-deep);
+      margin: 0 0 4px 0;
+    }
+    .ad-meta-line {
+      font-size: 0.8rem;
+      color: #444;
+      margin: 2px 0;
+      line-height: 1.45;
+    }
+    .ad-items-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ad-item-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .ad-item-chip img {
+      width: 40px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #EFECE6;
+    }
+    .ad-dispatch-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ad-stage-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .ad-stage-btn {
+      height: 33px;
+      border: 1px solid #D5D4CE;
+      background: #FAF9F6;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ad-stage-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+    .ad-note-row {
+      display: flex;
+      gap: 6px;
+    }
+    .ad-note-row input {
+      flex: 1;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid #D5D4CE;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.76rem;
+    }
+    .ad-note-save {
+      height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 4px;
+      background: #2B4C38;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Store POS Modal */
+    .ad-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(12,16,14,0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .ad-modal-bg.open { display: flex; }
+    .ad-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 26px;
+    }
+    .ad-form-row { margin-bottom: 12px; }
+    .ad-form-row label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 5px; }
+
+    @media (max-width: 960px) {
+      .ad-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .ad-order-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ad-header">
+    <div class="ad-brand-row">
+      <a href="urbain.html" class="ad-brand">URBAIN</a>
+      <span class="ad-tag">Atelier Dispatch &amp; Store POS</span>
+    </div>
+    <div class="ad-head-actions">
+      <button type="button" class="ad-head-btn primary" id="ad-open-pos-btn" style="display:none;">+ Record Banani Store Sale</button>
+      <a href="urbain.html" class="ad-head-btn">View Storefront →</a>
+    </div>
+  </header>
+
+  <!-- Admin Passcode Gate -->
+  <div class="ad-login-wrap" id="ad-login-gate">
+    <h1 style="font-size: 1.25rem; margin: 0 0 8px 0;">Atelier Admin Sign-In</h1>
+    <p style="font-size: 0.82rem; color: var(--muted); margin: 0 0 18px 0;">
+      Enter your URBAIN Atelier Admin Passcode to manage live customer orders, update dispatch status, and log Banani Flagship Store sales.
+    </p>
+    <form id="ad-login-form">
+      <input type="password" id="ad-passcode-input" class="ad-input" placeholder="Admin Passcode" style="margin-bottom: 12px;" required>
+      <button type="submit" class="ad-btn" style="width: 100%;">Unlock Order Control Center</button>
+      <p id="ad-login-err" style="font-size: 0.8rem; color: #B42318; margin: 10px 0 0 0;"></p>
+    </form>
+  </div>
+
+  <!-- Main Admin Control Center -->
+  <main class="ad-main" id="ad-main-panel">
+    <div class="ad-kpi-grid">
+      <div class="ad-kpi">
+        <p class="ad-kpi-lbl">Total Orders</p>
+        <p class="ad-kpi-val" id="kpi-total-orders">0</p>
+      </div>
+      <div class="ad-kpi">
+        <p class="ad-kpi-lbl">Gross Revenue</p>
+        <p class="ad-kpi-val" id="kpi-revenue">Tk 0</p>
+      </div>
+      <div class="ad-kpi">
+        <p class="ad-kpi-lbl">Awaiting Dispatch</p>
+        <p class="ad-kpi-val" id="kpi-pending">0</p>
+      </div>
+      <div class="ad-kpi">
+        <p class="ad-kpi-lbl">Dispatched / Completed</p>
+        <p class="ad-kpi-val" id="kpi-dispatched">0</p>
+      </div>
+    </div>
+
+    <div class="ad-toolbar">
+      <input type="search" id="ad-search-input" class="ad-input ad-search-box" placeholder="Search Order No (URB-...), Name, Phone, Email...">
+      <div class="ad-filter-pills">
+        <button type="button" class="ad-pill active" data-stage="all">All Orders</button>
+        <button type="button" class="ad-pill" data-stage="2">Preparing Dispatch</button>
+        <button type="button" class="ad-pill" data-stage="3">Dispatched ✓</button>
+        <button type="button" class="ad-pill" data-stage="4">Delivered ✓</button>
+      </div>
+    </div>
+
+    <div class="ad-orders-list" id="ad-orders-list"></div>
+  </main>
+
+  <!-- Record Banani Flagship Store Purchase Modal -->
+  <div class="ad-modal-bg" id="ad-pos-modal">
+    <div class="ad-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 style="font-size:1.05rem; margin:0;">Record Banani Studio Store Sale</h2>
+        <button type="button" id="ad-close-pos" style="border:none; background:none; font-size:1.4rem; cursor:pointer;">&times;</button>
+      </div>
+      <form id="ad-pos-form">
+        <div class="ad-form-row">
+          <label>Customer Name *</label>
+          <input type="text" id="pos-name" class="ad-input" placeholder="e.g. Shakil Ilhan" required>
+        </div>
+        <div class="ad-form-row">
+          <label>Customer Mobile (+880 / 01XXXXXXXXX) *</label>
+          <input type="tel" id="pos-phone" class="ad-input" placeholder="017XXXXXXXX" required>
+        </div>
+        <div class="ad-form-row">
+          <label>Customer Email (optional — links to My Account)</label>
+          <input type="email" id="pos-email" class="ad-input" placeholder="name@example.com">
+        </div>
+        <div class="ad-form-row">
+          <label>Product Purchased *</label>
+          <select id="pos-product" class="ad-select"></select>
+        </div>
+        <div class="ad-form-row">
+          <label>Finish / Color</label>
+          <input type="text" id="pos-color" class="ad-input" value="Signature Black">
+        </div>
+        <button type="submit" class="ad-btn" style="width:100%; margin-top:6px;">Save Store Purchase</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="products_data.js"></script>
+  <script src="urbain_account.js?v=3"></script>
+  <script>
+    (function initAdminCenter() {
+      var adminToken = sessionStorage.getItem('urbain_admin_tok') || '';
+      var activeStage = 'all';
+      var searchQuery = '';
+
+      function authHeaders() {
+        var h = { 'Content-Type': 'application/json' };
+        if (adminToken) h['Authorization'] = 'Bearer ' + adminToken;
+        return h;
+      }
+
+      // Populate POS Product Dropdown
+      var posSel = document.getElementById('pos-product');
+      var reg = window.URBAIN_PRODUCTS_REGISTRY || {};
+      Object.keys(reg).forEach(function (handle) {
+        var p = reg[handle];
+        var o = document.createElement('option');
+        o.value = handle;
+        o.textContent = p.title + ' — Tk ' + p.price_num;
+        posSel.appendChild(o);
+      });
+
+      function loadOrders() {
+        var url = '/api/admin/orders?stage=' + encodeURIComponent(activeStage) + '&q=' + encodeURIComponent(searchQuery);
+        fetch(url, { headers: authHeaders() })
+          .then(function (r) {
+            if (r.status === 401) throw new Error('unauth');
+            return r.json();
+          })
+          .then(function (data) {
+            if (!data || !data.ok) throw new Error('err');
+            document.getElementById('ad-login-gate').style.display = 'none';
+            document.getElementById('ad-main-panel').style.display = 'block';
+            document.getElementById('ad-open-pos-btn').style.display = 'inline-flex';
+
+            var st = data.stats || {};
+            document.getElementById('kpi-total-orders').textContent = String(st.totalOrders || 0);
+            document.getElementById('kpi-revenue').textContent = 'Tk ' + Number(st.totalRevenue || 0).toLocaleString('en-US');
+            document.getElementById('kpi-pending').textContent = String(st.pendingDispatch || 0);
+            document.getElementById('kpi-dispatched').textContent = String((st.dispatched || 0) + (st.delivered || 0));
+
+            renderOrdersList(data.orders || []);
+          })
+          .catch(function () {
+            document.getElementById('ad-login-gate').style.display = 'block';
+            document.getElementById('ad-main-panel').style.display = 'none';
+            document.getElementById('ad-open-pos-btn').style.display = 'none';
+          });
+      }
+
+      function updateOrderStage(orderNo, newStage, courierNote) {
+        fetch('/api/admin/orders', {
+          method: 'PATCH',
+          headers: authHeaders(),
+          body: JSON.stringify({ orderNo: orderNo, dispatchStage: newStage, courierNote: courierNote })
+        }).then(function (r) { return r.json(); }).then(function () {
+          loadOrders();
+        });
+      }
+
+      function renderOrdersList(orders) {
+        var wrap = document.getElementById('ad-orders-list');
+        wrap.textContent = '';
+        if (!orders.length) {
+          var emp = document.createElement('div');
+          emp.style.background = '#FFFFFF';
+          emp.style.padding = '36px';
+          emp.style.borderRadius = '8px';
+          emp.style.textAlign = 'center';
+          emp.style.color = '#666';
+          emp.textContent = 'No orders matching current filter.';
+          wrap.appendChild(emp);
+          return;
+        }
+
+        orders.forEach(function (ord) {
+          var card = document.createElement('div');
+          card.className = 'ad-order-card';
+
+          // Col 1: Order & Customer Meta
+          var col1 = document.createElement('div');
+          var oNo = document.createElement('p');
+          oNo.className = 'ad-ord-no';
+          oNo.textContent = ord.orderNo + ' · ' + ord.totalFormatted;
+          var m1 = document.createElement('p');
+          m1.className = 'ad-meta-line';
+          m1.textContent = ord.customerName + (ord.phone10 ? ' · +880' + ord.phone10 : '') + (ord.email ? ' · ' + ord.email : '');
+          var m2 = document.createElement('p');
+          m2.className = 'ad-meta-line';
+          m2.textContent = ord.dateText + ' · ' + (ord.channel === 'store' ? 'Banani Store POS' : ord.shippingZone) + ' · ' + (ord.deliveryAddress || 'Studio');
+          col1.appendChild(oNo);
+          col1.appendChild(m1);
+          col1.appendChild(m2);
+
+          // Col 2: Items
+          var col2 = document.createElement('div');
+          col2.className = 'ad-items-mini';
+          (ord.items || []).forEach(function (it) {
+            var ch = document.createElement('div');
+            ch.className = 'ad-item-chip';
+            var im = document.createElement('img');
+            im.src = window.urbainAccount.resolveExactColorImage(it.handle, it.color, it.image);
+            im.alt = it.title;
+            var sp = document.createElement('span');
+            sp.textContent = it.title + ' (' + it.color + ') × ' + it.qty;
+            ch.appendChild(im);
+            ch.appendChild(sp);
+            col2.appendChild(ch);
+          });
+
+          // Col 3: Dispatch Stage Controls + Courier Note
+          var col3 = document.createElement('div');
+          col3.className = 'ad-dispatch-controls';
+          var stBtns = document.createElement('div');
+          stBtns.className = 'ad-stage-btns';
+
+          var stages = [
+            { n: 1, lbl: '1. Confirmed' },
+            { n: 2, lbl: '2. Quality Check' },
+            { n: 3, lbl: '3. Dispatched ✓' },
+            { n: 4, lbl: '4. Delivered ✓' }
+          ];
+
+          var noteIn = document.createElement('input');
+          noteIn.type = 'text';
+          noteIn.placeholder = 'Courier / Tracking note (e.g. Steadfast #SF-901)';
+          noteIn.value = ord.courierNote || '';
+
+          stages.forEach(function (stObj) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'ad-stage-btn' + (Number(ord.dispatchStage) === stObj.n ? ' active' : '');
+            b.textContent = stObj.lbl;
+            b.onclick = function () {
+              updateOrderStage(ord.orderNo, stObj.n, noteIn.value.trim());
+            };
+            stBtns.appendChild(b);
+          });
+
+          var noteRow = document.createElement('div');
+          noteRow.className = 'ad-note-row';
+          var saveNoteBtn = document.createElement('button');
+          saveNoteBtn.type = 'button';
+          saveNoteBtn.className = 'ad-note-save';
+          saveNoteBtn.textContent = 'Save Note';
+          saveNoteBtn.onclick = function () {
+            updateOrderStage(ord.orderNo, Number(ord.dispatchStage) || 2, noteIn.value.trim());
+          };
+          noteRow.appendChild(noteIn);
+          noteRow.appendChild(saveNoteBtn);
+
+          col3.appendChild(stBtns);
+          col3.appendChild(noteRow);
+
+          card.appendChild(col1);
+          card.appendChild(col2);
+          card.appendChild(col3);
+          wrap.appendChild(card);
+        });
+      }
+
+      document.getElementById('ad-login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pw = document.getElementById('ad-passcode-input').value.trim();
+        fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode: pw })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (!res || !res.ok) {
+            document.getElementById('ad-login-err').textContent = (res && res.error) || 'Invalid passcode.';
+            return;
+          }
+          adminToken = res.token || '';
+          sessionStorage.setItem('urbain_admin_tok', adminToken);
+          document.getElementById('ad-login-err').textContent = '';
+          loadOrders();
+        });
+      });
+
+      document.getElementById('ad-search-input').addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim();
+        loadOrders();
+      });
+
+      document.querySelectorAll('.ad-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.ad-pill').forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          activeStage = pill.getAttribute('data-stage');
+          loadOrders();
+        });
+      });
+
+      // Store POS Modal handlers
+      var posModal = document.getElementById('ad-pos-modal');
+      document.getElementById('ad-open-pos-btn').onclick = function () { posModal.classList.add('open'); };
+      document.getElementById('ad-close-pos').onclick = function () { posModal.classList.remove('open'); };
+      document.getElementById('ad-pos-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var handle = posSel.value;
+        var p = reg[handle];
+        var col = document.getElementById('pos-color').value.trim() || 'Signature';
+        fetch('/api/admin/pos-order', {
+          method: 'POST',
+          headers: authHeaders(),
+          body: JSON.stringify({
+            customerName: document.getElementById('pos-name').value.trim(),
+            phone: document.getElementById('pos-phone').value.trim(),
+            email: document.getElementById('pos-email').value.trim(),
+            channel: 'store',
+            items: [{
+              handle: handle,
+              title: p.title,
+              color: col,
+              priceNum: p.price_num,
+              qty: 1,
+              image: window.urbainAccount.resolveExactColorImage(handle, col, p.images[0])
+            }]
+          })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (res && res.ok) {
+            posModal.classList.remove('open');
+            document.getElementById('ad-pos-form').reset();
+            loadOrders();
+          }
+        });
+      });
+
+      loadOrders();
+    })();
+  </script>
+</body>
+</html>

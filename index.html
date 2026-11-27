@@ -1,0 +1,3517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RAW Corporation: Haute Leather Atelier &amp; Global Luxury Manufacturer</title>
+  <meta name="description" content="RAW Corporation &amp; URBAIN: Master tanners and OEM/ODM leather goods manufacturers in Dhaka, Bangladesh. Partner to global luxury brands, retail powerhouses, and Fortune 500 institutions.">
+  
+  <!-- RAW Corporation Official Favicon Suite (Replaces Browser Default Globe Icon) -->
+  <link rel="icon" type="image/svg+xml" href="raw_crest_charcoal.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="raw_favicon_32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="raw_favicon_48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="raw_favicon_192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="raw_favicon_180.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  
+  <!-- Fonts: Satoshi via Fontshare & Playfair Display via Google Fonts -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       1. CSS RESET & ADAPTIVE REM GRID
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: clamp(14.5px, 1vw, 16px);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+    body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      width: 100%;
+      position: relative;
+    }
+
+    @media (max-width: 768px) { html { font-size: 16px; } }
+
+    /* =========================================================================
+       2. COLOR TOKENS & TYPOGRAPHY SYSTEM
+       ========================================================================= */
+    :root {
+      --canvas: #FAF9F6;              /* Editorial warm linen white */
+      --bg: #FAF9F6;                  /* Alias used by hero & sections */
+      --surface-grey: #F2EFE9;        /* Soft stone grey */
+      --surface-dark: #0D0D0C;        /* Deep obsidian black */
+      --surface-card: #151513;        /* Dark card surface */
+      --ink: #141412;                 /* Primary obsidian text */
+      --charcoal: #141412;            /* Charcoal alias */
+      --ink-muted: rgba(20, 20, 18, 0.65);
+      --ink-faint: rgba(20, 20, 18, 0.35);
+      --on-dark: #FFFFFF;
+      --on-dark-muted: rgba(255, 255, 255, 0.68);
+      --on-dark-faint: rgba(255, 255, 255, 0.32);
+      
+      /* Atelier Heritage Gold & Obsidian Contrast (Zero Green) */
+      --gold: #CABB9F;                /* RAW Champagne Gold */
+      --gold-deep: #A39171;
+      --gold-dark: #8B7355;           /* High-contrast antique gold on light surfaces */
+      --forest: #141517;              /* Unified RAW Obsidian Charcoal */
+      --forest-dark: #0B0C0E;
+      
+      /* Signature dashed hairlines */
+      --line: rgba(20, 20, 18, 0.16);
+      --line-strong: rgba(20, 20, 18, 0.38);
+      --line-on-dark: rgba(202, 187, 159, 0.22);
+      --line-gold: rgba(202, 187, 159, 0.45);
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Satoshi", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    ::selection {
+      background: var(--surface-dark);
+      color: var(--gold);
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    em, .italic {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 120rem;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .container { padding-inline: 3rem; }
+    }
+
+    /* Shared UI Primitives */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: var(--ink-muted);
+    }
+    .eyebrow-dark::before,
+    .eyebrow-dark::after {
+      background: var(--gold);
+      opacity: 0.8;
+    }
+    .eyebrow-dark { color: var(--gold); }
+    .eyebrow-dark::before { background: var(--gold); }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1.05rem 2.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .cta-btn .arrow { transition: transform 0.35s ease; }
+    .cta-btn:hover .arrow { transform: translateX(0.45rem); }
+
+    .cta-solid-dark { background: var(--surface-dark); color: #FFFFFF; border: 1px solid var(--surface-dark); }
+    .cta-solid-dark:hover { background: #252522; color: var(--gold); }
+    .cta-ghost-dark { background: transparent; color: var(--ink); border: 1px dashed var(--line-strong); }
+    .cta-ghost-dark:hover { background: var(--surface-dark); color: #FFFFFF; }
+    .cta-solid-gold { background: var(--gold); color: var(--surface-dark); border: 1px solid var(--gold); }
+    .cta-solid-gold:hover { background: #FFFFFF; color: var(--surface-dark); }
+    .cta-ghost-gold { background: transparent; color: var(--gold); border: 1px dashed var(--line-gold); }
+    .cta-ghost-gold:hover { background: var(--gold); color: var(--surface-dark); }
+    .cta-solid-forest { background: var(--forest); color: #FFFFFF; border: 1px solid var(--forest); }
+    .cta-solid-forest:hover { background: var(--forest-dark); color: var(--gold); }
+
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-1-1 { aspect-ratio: 1 / 1; }
+
+    /* =========================================================================
+       3. CLEAN LOGO & FIXED HEADER
+       ========================================================================= */
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 1.5rem;
+      color: #FFFFFF;
+      mix-blend-mode: normal;
+      transition: transform 0.4s ease;
+    }
+    @media (min-width: 1024px) {
+      #site-header { padding: 1.25rem 3rem; }
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      max-width: 120rem;
+      margin: 0 auto;
+    }
+    .header-tagline {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.85;
+      line-height: 1.3;
+    }
+    @media (max-width: 1023px) {
+      .header-tagline { display: none; }
+    }
+
+    /* Clean RAW Corporation Logo Lockup (Icon above, Text below, No clutter) */
+    .clean-raw-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.35rem;
+      color: inherit;
+    }
+    .clean-raw-logo svg {
+      width: 1.85rem;
+      height: 1.85rem;
+      fill: currentColor;
+    }
+    .clean-raw-logo .brand-text {
+      font-family: "Satoshi", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      line-height: 1;
+    }
+
+    .header-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 2.2rem;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    @media (max-width: 1023px) {
+      .header-nav { display: none; }
+    }
+    .nav-link {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: var(--gold); }
+
+    .menu-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+    }
+    .hamburger-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      width: 1.45rem;
+    }
+    .hamburger-icon span {
+      display: block;
+      height: 1.5px;
+      background: currentColor;
+      width: 100%;
+    }
+
+    /* =========================================================================
+       4. HERO SECTION
+       ========================================================================= */
+    #hero {
+      padding: calc(100px + 1.5rem) 0 3rem;
+      position: relative;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 1024px) {
+      #hero {
+        padding: calc(105px + 1.5rem) 0 3rem;
+        position: relative;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 3.5rem;
+      }
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      max-width: 15ch;
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 4.8rem; } }
+    @media (min-width: 1024px) { .hero-title { font-size: 5.6rem; } }
+
+    .hero-lead {
+      font-size: 1.15rem;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .hero-facts-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(160px, 1fr));
+      gap: 2.5rem;
+      border-top: 1px dashed var(--line);
+      padding-top: 2rem;
+      max-width: 44ch;
+    }
+    @media (max-width: 640px) {
+      .hero-facts-ledger { grid-template-columns: 1fr; }
+    }
+    .hero-facts-ledger dt {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-faint);
+      margin-bottom: 0.35rem;
+    }
+    .hero-facts-ledger dd {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: 2px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+    }
+    .hero-floating-badge {
+      position: absolute;
+      bottom: 2rem;
+      left: -1.5rem;
+      background: var(--surface-dark);
+      color: #FFFFFF;
+      padding: 1.25rem 1.75rem;
+      border-left: 2px solid var(--gold);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      max-width: 16rem;
+    }
+    @media (max-width: 1023px) {
+      .hero-floating-badge { display: none; }
+    }
+
+    /* =========================================================================
+       5. ATELIER CATEGORY PILLARS (The 4 Main Category Entry Points)
+       ========================================================================= */
+    #collection {
+      padding: 7rem 1.5rem;
+      background: var(--canvas);
+      border-top: 1px dashed var(--line);
+    }
+    @media (min-width: 1024px) {
+      #collection { padding: 9rem 3rem; }
+    }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      margin-top: 4.5rem;
+    }
+    @media (min-width: 768px) {
+      .pillar-grid { grid-template-columns: repeat(2, 1fr); gap: 3.5rem; }
+    }
+    .pillar-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.12);
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .pillar-card:hover {
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+      border-color: var(--gold-deep);
+      transform: translateY(-5px);
+    }
+    .pillar-card-forest {
+      background: #354F40;
+      color: #FFFFFF;
+      border-color: #23352B;
+    }
+    .pillar-card-forest:hover {
+      border-color: var(--gold);
+    }
+    .pillar-img-box {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #EAE6DF;
+      margin-bottom: 2rem;
+      border: 1px solid var(--line);
+    }
+    .pillar-img-box img {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pillar-card:hover .pillar-img-box img {
+      transform: scale(1.05);
+    }
+    .pillar-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 0.5rem;
+    }
+    .pillar-title {
+      font-size: 2.2rem;
+      margin-bottom: 0.85rem;
+    }
+    .pillar-desc {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+    .pillar-card-forest .pillar-desc {
+      color: var(--on-dark-muted);
+    }
+
+    /* =========================================================================
+       6. DEDICATED ABOUT US & FOUNDER/CEO SPOTLIGHT
+       ========================================================================= */
+    #about-ceo {
+      padding: 7rem 1.5rem;
+      background: #FFFFFF;
+      border-top: 1px dashed var(--line);
+    }
+    @media (min-width: 1024px) {
+      #about-ceo { padding: 9rem 3rem; }
+    }
+    .ceo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .ceo-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 5rem;
+      }
+    }
+    .ceo-photo-plate {
+      position: relative;
+      border: 1px solid rgba(20,20,18,0.15);
+      background: #0A0A09;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+    }
+    .ceo-quote {
+      font-size: 1.8rem;
+      line-height: 1.4;
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--ink);
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+      border-left: 2px solid var(--gold-deep);
+      padding-left: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .ceo-quote { font-size: 2.2rem; }
+    }
+    .ceo-bio {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+    }
+    .ceo-social-ledger {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-top: 2rem;
+      border-top: 1px dashed var(--line);
+    }
+    .ceo-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1.4rem;
+      background: var(--surface-grey);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.3s ease;
+    }
+    .ceo-social-link:hover {
+      background: var(--surface-dark);
+      color: var(--gold);
+      border-color: var(--surface-dark);
+    }
+
+    /* =========================================================================
+       7. DEDICATED URBAIN COUTURE SUITE (Direct Clickable Portal to URBAIN)
+       ========================================================================= */
+    #urbain-suite {
+      padding: 7rem 1.5rem;
+      background: #354F40;
+      color: #FFFFFF;
+      border-top: 1px dashed var(--line-gold);
+      cursor: pointer;
+      transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+      position: relative;
+    }
+    #urbain-suite:hover {
+      background: #2D4436;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.22);
+    }
+    @media (min-width: 1024px) {
+      #urbain-suite { padding: 9rem 3rem; }
+    }
+    .urbain-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .urbain-layout {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    /* =========================================================================
+       8. MATERIAL SCIENCE, TIMELINE, CLIENTELE, FAQ & RFQ
+       ========================================================================= */
+    #materials {
+      padding: 7rem 1.5rem;
+      background: var(--canvas);
+      border-top: 1px dashed var(--line);
+    }
+    @media (min-width: 1024px) { #materials { padding: 9rem 3rem; } }
+    .materials-tabs { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3.5rem; }
+    .mat-tab-btn {
+      padding: 0.85rem 1.8rem; font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.16em; background: #FFF;
+      border: 1px solid var(--line-strong); cursor: pointer; transition: all 0.3s ease;
+    }
+    .mat-tab-btn.active, .mat-tab-btn:hover { background: var(--forest); color: #FFF; border-color: var(--forest); }
+    .material-display-grid {
+      display: grid; grid-template-columns: 1fr; gap: 3.5rem; align-items: center;
+      background: #FFFFFF; padding: 2.5rem; border: 1px dashed var(--line-strong);
+    }
+    @media (min-width: 1024px) {
+      .material-display-grid { grid-template-columns: 5fr 7fr; padding: 4rem; }
+    }
+    .mat-spec-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    .mat-spec-table tr { border-bottom: 1px dashed var(--line); }
+    .mat-spec-table th { padding: 0.85rem 0; text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-faint); }
+    .mat-spec-table td { padding: 0.85rem 0; text-align: right; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+
+    /* Clientele */
+    #clientele { padding: 6rem 1.5rem; background: var(--surface-grey); border-top: 1px dashed var(--line); }
+    @media (min-width: 1024px) { #clientele { padding: 8rem 3rem; } }
+    .clients-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    @media (min-width: 640px) { .clients-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .clients-grid { grid-template-columns: repeat(5, 1fr); } }
+    .client-badge-card {
+      background: #FFFFFF; padding: 2.2rem 1.5rem; border: 1px solid rgba(20, 20, 18, 0.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; transition: all 0.3s ease; min-height: 9rem;
+    }
+    .client-badge-card:hover { border-color: var(--gold-deep); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+    .client-name { font-family: "Playfair Display", serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+    .client-category { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-faint); }
+
+    /* Contact CTA - Sleek Minimalist Stripe */
+    #contact-cta {
+      background: #0B0C0E;
+      color: #FFFFFF;
+      padding: 3.5rem 1.5rem;
+      border-top: 1px dashed var(--line-on-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dialogue-box { max-width: 46rem; margin: 0 auto; }
+    .dialogue-title { font-size: clamp(1.85rem, 3.2vw, 2.6rem); color: #FFFFFF; margin-bottom: 0.65rem; font-weight: 500; }
+    .dialogue-desc { font-size: 0.98rem; color: rgba(255, 255, 255, 0.65); line-height: 1.6; margin-bottom: 1.75rem; }
+    .dialogue-triggers-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .dialogue-action-btn {
+      width: 290px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-sizing: border-box;
+      transition: all 0.25s ease;
+    }
+    .dialogue-btn-wa {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      background: transparent;
+    }
+    .dialogue-btn-wa:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+    .dialogue-btn-email {
+      background: var(--gold);
+      color: #141517;
+      border: 1px solid var(--gold);
+    }
+    .dialogue-btn-email:hover {
+      background: #D8CCA8;
+      border-color: #D8CCA8;
+    }
+    @media (max-width: 640px) {
+      #contact-cta { padding: 2.5rem 1.25rem; }
+      .dialogue-action-btn { width: 100%; max-width: 320px; }
+    }
+
+    /* RFQ Modal */
+    #rfq-modal {
+      position: fixed; inset: 0; z-index: 300; pointer-events: none; visibility: hidden; transition: visibility 0.4s ease;
+    }
+    #rfq-modal.is-open { pointer-events: auto; visibility: visible; }
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(13, 13, 12, 0.85); backdrop-filter: blur(8px);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    #rfq-modal.is-open .modal-backdrop { opacity: 1; }
+    .rfq-dialog {
+      position: relative; background: var(--surface-card); color: #FFFFFF;
+      max-width: 54rem; width: 90%; margin: 3svh auto; max-height: 94svh; overflow-y: auto;
+      padding: 3rem 2.5rem; border: 1px solid var(--line-on-dark);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); transform: translateY(2rem);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #rfq-modal.is-open .rfq-dialog { transform: translateY(0); }
+    .rfq-close { position: absolute; top: 2rem; right: 2rem; font-size: 1.5rem; color: var(--gold); cursor: pointer; }
+    .rfq-form-group { margin-bottom: 2rem; }
+    .rfq-label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 0.85rem; }
+    .rfq-chip-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .rfq-chip {
+      padding: 0.65rem 1.25rem; border: 1px solid var(--line-on-dark); font-size: 0.85rem;
+      color: var(--on-dark-muted); cursor: pointer; transition: all 0.25s ease; background: transparent;
+    }
+    .rfq-chip.active, .rfq-chip:hover { background: var(--gold); color: var(--surface-dark); border-color: var(--gold); font-weight: 600; }
+    .rfq-input, .rfq-textarea {
+      width: 100%; background: #0A0A09; border: 1px solid var(--line-on-dark); padding: 0.95rem 1.25rem;
+      color: #FFFFFF; font-family: inherit; font-size: 0.95rem; margin-bottom: 1rem;
+    }
+    .rfq-input-row { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 640px) { .rfq-input-row { grid-template-columns: 1fr 1fr; } }
+
+    /* Footer */
+    #site-footer {
+      background: #080807; color: #FFFFFF; padding: 6rem 1.5rem 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08); position: relative; overflow: hidden;
+    }
+    @media (min-width: 1024px) { #site-footer { padding: 7rem 3rem 3rem; } }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 3.5rem; }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 5fr 2fr 2fr 3fr; } }
+
+    .floating-whatsapp {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+      background: #141517; border: 1px solid #CABB9F; border-radius: 6px;
+      padding: 0.85rem 1.6rem; display: flex; align-items: center; gap: 0.85rem;
+      color: #FFFFFF; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      font-size: 0.85rem; font-weight: 600; transition: transform 0.3s ease;
+    }
+    .floating-whatsapp:hover { transform: translateY(-3px); color: #CABB9F; }
+    .pulse-dot { width: 8px; height: 8px; background: #CABB9F; border-radius: 50%; box-shadow: 0 0 10px #CABB9F; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.7; } 50% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } }
+  
+    /* Infinite Marquee Styles */
+    .marquee-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      margin-top: 3.5rem;
+      padding: 2.5rem 0;
+      background: var(--surface-grey, #FAFAF8);
+      border-top: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+      border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: marqueeContinuous 35s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeContinuous {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-50% - 1rem)); }
+    }
+    .client-marquee-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+      padding: 1.25rem 2rem;
+      min-width: 220px;
+      height: 120px;
+      flex-shrink: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .client-marquee-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+      border-color: var(--gold, #CABB9F);
+    }
+    .client-marquee-logo {
+      max-width: 140px;
+      max-height: 48px;
+      width: auto;
+      height: 42px;
+      object-fit: contain;
+      filter: none !important;
+      opacity: 1 !important;
+      transition: transform 0.3s ease;
+    }
+    .client-marquee-card:hover .client-marquee-logo {
+      max-width: 140px;
+      max-height: 48px;
+      width: auto;
+      height: 42px;
+      object-fit: contain;
+      filter: none !important;
+      opacity: 1 !important;
+      transition: transform 0.3s ease;
+    }
+    .client-marquee-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal, #111111);
+      margin-top: 0.6rem;
+      transition: color 0.3s ease;
+    }
+    .client-marquee-card:hover .client-marquee-name {
+      color: var(--gold, #CABB9F);
+    }
+    .client-marquee-cat {
+      font-size: 0.65rem;
+      color: var(--ink-muted, #777777);
+      letter-spacing: 0.04em;
+    }
+
+  
+    /* =========================================
+       NEW LUXURY HEADER & TOP BAR STYLES
+       ========================================= */
+    #top-utility-bar {
+      background: #141517; /* Deep Forest Green */
+      color: #CABB9F;       /* Champagne Gold */
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      border-bottom: 1px solid rgba(202, 187, 159, 0.25);
+      padding: 0.55rem 0;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .top-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .top-bar-badge {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .top-bar-sep {
+      color: rgba(202, 187, 159, 0.4);
+      margin: 0 0.5rem;
+    }
+    .top-bar-link {
+      color: #CABB9F;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .top-bar-link:hover {
+      color: #FFFFFF;
+    }
+
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      background: #0D0E10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.85rem 0;
+      transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-brand-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-master-img {
+      height: 70px;
+      width: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .header-brand-logo:hover .brand-master-img {
+      transform: scale(1.02);
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+    .nav-item {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #1C1D1F;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: #CABB9F;
+      transition: width 0.3s ease;
+    }
+    .nav-item:hover {
+      color: #141517;
+    }
+    .nav-item:hover::after {
+      width: 100%;
+    }
+    .nav-item-couture {
+      color: #141517;
+      font-weight: 700;
+    }
+    .nav-item-inquiry {
+      color: #A39171;
+    }
+
+    /* =========================================
+       FIX FOR PILLAR IMAGE BOXES (NO CUTOFFS)
+       ========================================= */
+    .pillar-img-box {
+      aspect-ratio: 1 / 1 !important;
+      width: 100% !important;
+      background: #F8F6F0 !important;
+      margin-bottom: 1.5rem !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 8px !important;
+      overflow: hidden !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0.75rem !important;
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.02) !important;
+    }
+    .pillar-img-box-forest {
+      background: #182B1F !important;
+      border-color: rgba(202, 187, 159, 0.4) !important;
+    }
+    .pillar-full-img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      border-radius: 4px !important;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .pillar-card:hover .pillar-full-img {
+      transform: scale(1.03) !important;
+    }
+
+    /* =========================================
+       URBAIN SECTION MASTER CARD & BADGES
+       ========================================= */
+    .urbain-signature-card-box {
+      background: #141517;
+      border: 1px solid var(--line-gold);
+      padding: 3.5rem 2.5rem;
+      border-radius: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .urbain-master-svg-card {
+      max-width: 300px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .urbain-spec-pills {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .urbain-spec-tag {
+      background: rgba(202, 187, 159, 0.12);
+      border: 1px solid rgba(202, 187, 159, 0.3);
+      color: #CABB9F;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 0.45rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    /* =========================================
+       ABOUT CEO AUTHENTIC FULL PORTRAIT & SOCIAL
+       ========================================= */
+    .ceo-photo-plate {
+      position: sticky;
+      top: 6rem;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ceo-img-container {
+      width: 100%;
+      background: #EAE6DF;
+      overflow: hidden;
+    }
+    .ceo-full-portrait-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .ceo-caption-box {
+      background: #141517;
+      color: #FFFFFF;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(202, 187, 159, 0.3);
+    }
+    .ceo-caption-role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #CABB9F;
+    }
+    .ceo-caption-name {
+      font-size: 1.35rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+    .ceo-caption-title {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Official Social Media Cards */
+    .ceo-social-ledger {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .ceo-social-channel {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.05rem 1.6rem;
+      background: #F7F5F0; /* Posh Luxury Warm Cream */
+      border: 1px solid rgba(20, 20, 18, 0.14);
+      border-radius: 0; /* Sharp Rectangular Atelier Framing */
+      text-decoration: none;
+      color: #141517;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ceo-social-channel:hover {
+      transform: translateX(6px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      border-color: var(--gold-deep);
+      background: #EFECE3 !important;
+    }
+    .social-brand-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: none; /* Authentic colored official brand icons restored */
+      transition: transform 0.25s ease;
+    }
+    .ceo-social-channel:hover .social-brand-icon {
+      transform: scale(1.08);
+    }
+    .social-channel-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #141517;
+    }
+
+    /* =========================================
+       OBSIDIAN ARCHITECTURAL FOOTER STYLES
+       ========================================= */
+    #site-footer,
+    body.raw-atelier #site-footer {
+      background: #0B0C0E !important;
+      color: #FFFFFF !important;
+      border-top: 1px solid rgba(202, 187, 159, 0.28) !important;
+      padding-top: 5rem !important;
+    }
+    .footer-brand-box {
+      margin-bottom: 1.5rem;
+    }
+    .footer-master-logo {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    .footer-heading {
+      color: #CABB9F !important;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.75) !important;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover {
+      color: #CABB9F !important;
+    }
+    .footer-social-icons {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-icon-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: #F7F5F0;
+      border: 1px solid rgba(202, 187, 159, 0.45);
+      border-radius: 0 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+    .footer-icon-link:hover {
+      background: #FFFFFF !important;
+      border-color: #CABB9F !important;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .footer-icon-link img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      filter: none !important;
+      display: block;
+    }
+    .footer-brand-svg {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(202, 187, 159, 0.15);
+      margin-top: 4rem;
+      padding: 1.75rem 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .footer-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+  
+    
+
+  
+
+
+
+    /* Luxury Value Proposition Bar */
+    .luxury-value-bar {
+      background: #18191B;
+      color: #ECEAE4;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.5rem 0;
+      position: relative;
+      z-index: 10;
+    }
+    .value-bar-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .value-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    .value-bar-icon {
+      font-size: 1.4rem;
+      color: #CABB9F;
+      line-height: 1;
+    }
+    .value-bar-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .value-bar-text strong {
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .value-bar-text span {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.4;
+    }
+    .value-bar-sep {
+      width: 1px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    @media (max-width: 900px) {
+      .value-bar-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .value-bar-sep { display: none; }
+    }
+
+    /* Commercial Spaces & Packaging Showcase */
+    .spaces-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .space-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.15);
+      border-radius: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .space-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+      border-color: var(--gold);
+    }
+    .space-card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #F4F3F0;
+      padding: 0;
+      margin: 0;
+      display: block;
+    }
+    .space-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .space-card:hover .space-card-img-wrap img {
+      transform: scale(1.04);
+    }
+    .space-card-body {
+      padding: 1.35rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      background: #FFFFFF;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .space-card-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .space-card-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    /* Giant Footer Typographic Watermark */
+    .footer-giant-watermark {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(3.2rem, 11vw, 9rem);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #FFFFFF;
+      opacity: 0.35;
+      text-align: center;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      margin: 3rem 0 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+      overflow: hidden;
+      text-transform: uppercase;
+    }
+
+    /* Smooth Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* Off-Canvas Warm Alabaster Luxury Drawer Navigation */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(18, 20, 24, 0.7); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px); z-index: 10000; opacity: 0; pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+    
+    .atelier-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 600px;
+      background: #FBF9F5; color: #141517; z-index: 10001; padding: 2.75rem 2.25rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25); overflow-y: auto;
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .atelier-drawer.active { transform: translateX(0); }
+    
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding-bottom: 1.5rem; border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .drawer-brand-sub {
+      font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: #8F7D62; font-weight: 600;
+    }
+    .drawer-brand-title {
+      font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem;
+      margin: 0.4rem 0 0; color: #141517; font-weight: 600;
+    }
+    .drawer-close-btn {
+      background: #EAE8E1; border: 1px solid rgba(0, 0, 0, 0.1); color: #141517;
+      width: 2.4rem; height: 2.4rem; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; cursor: pointer; transition: all 0.2s ease;
+    }
+    .drawer-close-btn:hover { background: #141517; color: #FFFFFF; border-color: #141517; }
+    
+    .drawer-nav-list {
+      display: flex; flex-direction: column; gap: 0.65rem; margin: 1.75rem 0;
+    }
+    /* Sharp Square Luxury Nav Boxes with Hover Lift Animation ("চারকোনা বক্স... লাফ দিয়ে উঠবে") */
+    .drawer-nav-item {
+      display: flex; align-items: center; width: 100%;
+      padding: 1.05rem 1.35rem; border-radius: 0 !important; text-decoration: none; color: #141517;
+      background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+    /* Playful luxury lift animation requested by user */
+    .drawer-nav-item:hover {
+      transform: translateY(-5px);
+      background: #FFFFFF;
+      border-color: #CABB9F;
+      color: #141517;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    }
+    .drawer-item-num {
+      font-size: 0.75rem; color: #8F7D62; font-family: "Satoshi", -apple-system, sans-serif; font-weight: 600;
+      margin-right: 1.1rem; width: 22px; flex-shrink: 0;
+    }
+    .drawer-item-text {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.22rem; font-weight: 600; letter-spacing: 0.03em;
+      flex-grow: 1;
+    }
+
+    /* 02. Haute Couture URBAIN Maison Portal (Sharp Rectangular, Dark Luxury Elevation) */
+    .drawer-item-urbain-portal {
+      background: linear-gradient(135deg, #18191C 0%, #0F1012 100%) !important;
+      border: 1px solid rgba(202, 187, 159, 0.45) !important;
+      border-radius: 0 !important;
+      color: #FFFFFF !important;
+      margin: 0.15rem 0;
+      padding: 1.15rem 1.35rem !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+    .drawer-item-urbain-portal:hover {
+      transform: translateY(-5px) !important;
+      background: linear-gradient(135deg, #222428 0%, #141517 100%) !important;
+      border-color: #CABB9F !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38) !important;
+    }
+    .drawer-item-urbain-portal .drawer-item-num {
+      color: #CABB9F !important;
+    }
+    .drawer-item-urbain-portal .drawer-item-text {
+      color: #CABB9F !important;
+    }
+
+    /* 07. Direct Atelier Inquiries Highlight (Sharp Rectangular, Pitch Dark) */
+    .drawer-item-highlight {
+      background: #141517 !important;
+      color: #FFFFFF !important;
+      border: 1px solid #141517 !important;
+      border-radius: 0 !important;
+    }
+    .drawer-item-highlight .drawer-item-num { color: #CABB9F !important; }
+    .drawer-item-highlight .drawer-item-text { color: #FFFFFF !important; }
+    .drawer-item-highlight:hover {
+      transform: translateY(-5px) !important;
+      background: #141517 !important;
+      border-color: #141517 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 12px 28px rgba(20, 20, 18, 0.35) !important;
+    }
+    
+    /* Drawer Footer (Noticeably Larger Typography as Requested) */
+    .drawer-footer {
+      padding-top: 1.75rem; border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: 1.5rem;
+    }
+    .drawer-contact-line {
+      font-size: 0.98rem; line-height: 1.8; color: #3C3F44; font-weight: 500;
+    }
+    .drawer-contact-line a {
+      color: #141517; font-weight: 700; text-decoration: none; transition: color 0.2s ease;
+    }
+    .drawer-contact-line a:hover {
+      color: #141517; text-decoration: underline;
+    }
+    .drawer-meta-note {
+      margin-top: 0.65rem; font-size: 0.92rem; line-height: 1.6; color: #55585E; font-weight: 500;
+    }
+    
+    /* Centered Header Brand & Right Menu Button */
+    .header-container-centered {
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      width: 100% !important;
+    }
+    .header-left-space {
+      display: flex; align-items: center;
+    }
+    .header-center-brand {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .header-right-action {
+      display: flex; justify-content: flex-end; align-items: center;
+    }
+    .brand-master-centered-img {
+      height: 72px; width: auto; max-width: 260px; object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .brand-master-centered-img:hover { transform: scale(1.02); }
+
+    .menu-trigger-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.42rem 1.15rem; border-radius: 2px;
+      background: transparent; color: #FFFFFF; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid rgba(255, 255, 255, 0.45);
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .menu-trigger-btn:hover {
+      background: #FFFFFF; color: #0D0E10; border-color: #FFFFFF; transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+    }
+    .menu-trigger-icon { font-size: 0.95rem; line-height: 1; }
+
+
+    /* Centered Header Brand & Clean Top Bar */
+    .header-container-centered {
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      width: 100% !important;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .header-left-space {
+      display: flex; align-items: center;
+    }
+    .header-center-brand {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .header-right-action {
+      display: flex; justify-content: flex-end; align-items: center;
+    }
+    .brand-master-centered-img {
+      height: 72px; width: auto; max-width: 280px; object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .brand-master-centered-img:hover { transform: scale(1.02); }
+
+    /* Symmetric Flanking Lines for Eyebrows */
+    .eyebrow-symmetric {
+      display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-bottom: 0.85rem;
+    }
+    .eyebrow-symmetric .eyebrow-line {
+      width: 48px; height: 1px; background: var(--gold); opacity: 0.7;
+    }
+    .eyebrow-symmetric .eyebrow-text {
+      font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700;
+    }
+
+    /* CEO Section Window Proportioning (Fully Zoomed Out Natural View as Requested) */
+    .ceo-img-window-box {
+      width: 100%;
+      aspect-ratio: auto;
+      max-height: none;
+      height: auto;
+      border-radius: 0;
+      overflow: hidden;
+      background: #FBF9F5;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ceo-img-window-box img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    /* Uniform Equal-Sized Contact CTA Buttons */
+    .contact-cta-uniform-grid {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .contact-cta-btn-uniform {
+      flex: 1 1 280px;
+      max-width: 320px;
+      height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0 1.5rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    /* Centered Footer Branding & 3x Large Logo */
+    .footer-brand-centered-box {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .footer-master-logo-3x {
+      height: 98px;
+      width: auto;
+      max-width: 380px;
+      object-fit: contain;
+      margin-bottom: 1.75rem;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.4));
+    }
+
+    /* 5-Tab Interactive Material Science Suite */
+    .materials-tabs-5 {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: thin;
+    }
+    .mat-tab-btn-5 {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.75rem 1.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .mat-tab-btn-5:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .mat-tab-btn-5.active {
+      background: #141517;
+      color: #FFFFFF;
+      border-color: #141517;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    .material-pane {
+      display: none;
+    }
+    .material-pane.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    .mat-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .mat-sub-grid { grid-template-columns: 1fr; }
+    }
+    .mat-sub-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .mat-sub-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      border-color: var(--gold);
+    }
+    .mat-sub-img-wrap {
+      aspect-ratio: 16/11;
+      overflow: hidden;
+      background: #F4F3ED;
+      position: relative;
+    }
+    .mat-sub-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .mat-sub-card:hover .mat-sub-img-wrap img {
+      transform: scale(1.06);
+    }
+    .mat-sub-code {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(20, 21, 23, 0.85);
+      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      font-family: "Satoshi", -apple-system, sans-serif;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .mat-sub-body {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .mat-sub-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .mat-sub-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+    .mat-sub-specs {
+      font-size: 0.76rem;
+      color: #666;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+
+    /* Materials 2-Column Split Layout & Tab Styling */
+    .materials-tabs-5 .mat-tab-btn-5 {
+      background: #F5F3EC;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 0.75rem 1.25rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #141517;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .materials-tabs-5 .mat-tab-btn-5:hover {
+      background: #EBE8DE;
+      border-color: #CABB9F;
+    }
+    .materials-tabs-5 .mat-tab-btn-5.active {
+      background: #141517 !important;
+      color: #FFFFFF !important;
+      border-color: #141517 !important;
+    }
+    @media (max-width: 900px) {
+      .materials-split-layout {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+
+    /* Streamlined Contact CTA Single Line */
+    .contact-cta-streamlined {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .contact-cta-whatsapp-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: #141517;
+      border: 1px solid #CABB9F;
+      border-radius: 6px;
+      padding: 0.9rem 2rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 18px rgba(202, 187, 159, 0.15);
+    }
+    .contact-cta-whatsapp-line:hover {
+      background: #141517;
+      color: #CABB9F;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(202, 187, 159, 0.25);
+    }
+    .cta-line-whatsapp-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+    }
+    .cta-line-phone {
+      color: #CABB9F;
+      font-weight: 700;
+    }
+    .cta-line-arrow {
+      color: var(--gold);
+      transition: transform 0.25s ease;
+    }
+    .contact-cta-whatsapp-line:hover .cta-line-arrow {
+      transform: translateX(4px);
+    }
+    .contact-cta-aux-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--on-dark-muted);
+      flex-wrap: wrap;
+    }
+    .contact-aux-link {
+      color: var(--on-dark-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .contact-aux-link:hover {
+      color: #FFFFFF;
+    }
+    .contact-aux-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--gold);
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+    .contact-aux-btn:hover {
+      color: #FFFFFF;
+    }
+    .contact-aux-sep {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* URBAIN Section Typography & Logo Classes */
+    .urbain-title {
+      font-size: 5.6rem;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .urbain-title-cinzel {
+      font-family: "Playfair Display", Georgia, serif;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .urbain-title-sub {
+      font-size: 0.6em;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+    .urbain-desc {
+      color: var(--on-dark-muted);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 50ch;
+    }
+    .urbain-action-group {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .urbain-logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .urbain-master-img {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      filter: drop-shadow(0 25px 50px rgba(0,0,0,0.4));
+      transition: transform 0.4s ease;
+    }
+
+  
+    /* URBAIN Thematic Gateways Grid */
+    .urbain-theme-gateways {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 640px) {
+      .urbain-theme-gateways {
+        grid-template-columns: 1fr;
+      }
+    }
+    .urbain-theme-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.95rem 1.15rem;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(202, 187, 159, 0.35);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .urbain-theme-link:hover {
+      background: rgba(202, 187, 159, 0.15);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .theme-link-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .theme-link-icon {
+      font-size: 1.25rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .theme-link-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .theme-link-name {
+      font-family: "Satoshi", -apple-system, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+    }
+    .theme-link-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.02em;
+    }
+    .theme-link-arrow {
+      color: var(--gold);
+      font-size: 0.95rem;
+      transition: transform 0.25s ease;
+    }
+    .urbain-theme-link:hover .theme-link-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Minimalist 3-Line Executive Contact Desk (Zero Boxy Cards) */
+    .executive-channel-lines {
+      max-width: 780px;
+      margin: 2.75rem auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      background: #111215;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+    .exec-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.6rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      background: transparent;
+    }
+    .exec-contact-row:last-child {
+      border-bottom: none;
+    }
+    .exec-contact-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+      padding-left: 2.25rem;
+    }
+    .exec-contact-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .exec-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .exec-contact-content {
+      text-align: left;
+    }
+    .exec-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .exec-val {
+      font-family: "Satoshi", -apple-system, sans-serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: #FFFFFF;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .exec-action {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: transform 0.25s ease;
+    }
+    .exec-contact-row:hover .exec-action {
+      transform: translateX(4px);
+    }
+    @media (max-width: 640px) {
+      .exec-contact-row {
+        padding: 1.25rem 1.2rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .exec-action {
+        align-self: flex-end;
+      }
+    }
+
+  
+    .materials-split-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 !important;
+      align-items: stretch;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(20, 20, 18, 0.15);
+      border-radius: 0 !important;
+      background: #FFFFFF;
+    }
+    .materials-tabs-5 {
+      max-width: 1200px;
+      margin: 0 auto 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      width: 100%;
+    }
+    .materials-tabs-5 .mat-tab-btn-5 {
+      border-radius: 0 !important;
+      font-size: 0.74rem;
+      font-family: "Satoshi", -apple-system, sans-serif;
+      letter-spacing: 0.03em;
+      padding: 0.65rem 0.4rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      background: #F5F3EC;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: #141517;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    @media (max-width: 900px) {
+      .materials-split-layout {
+        grid-template-columns: 1fr !important;
+      }
+      .materials-scan-frame {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(20, 20, 18, 0.15) !important;
+      }
+    }
+
+
+    /* RAW Handover Contrast & Unified Font Lock (Leaves URBAIN 100% Untouched) */
+    /* 1. Top Header: Crisp White at top -> Direct Translucent Water Glass ("পানি পানি") on scroll */
+    body.raw-atelier #site-header {
+      background: #FFFFFF !important;
+      color: #141412 !important;
+      border-bottom: 1px solid rgba(20, 20, 18, 0.08) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    body.raw-atelier #site-header .brand-crest-img {
+      filter: contrast(1.6) brightness(0.22) !important;
+    }
+    body.raw-atelier #site-header .brand-wordmark-text {
+      font-family: "Satoshi", -apple-system, sans-serif !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.26em !important;
+      color: #141412 !important;
+      text-shadow: none !important;
+    }
+    body.raw-atelier #site-header .menu-trigger-btn {
+      background: #FFFFFF !important;
+      color: #141412 !important;
+      border: 1px solid rgba(20, 20, 18, 0.28) !important;
+    }
+    body.raw-atelier #site-header .menu-trigger-btn:hover {
+      background: #141412 !important;
+      color: #FFFFFF !important;
+      border-color: #141412 !important;
+    }
+    body.raw-atelier #site-header.scrolled {
+      background: rgba(255, 255, 255, 0.34) !important;
+      backdrop-filter: blur(14px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: 0 4px 22px rgba(20, 20, 18, 0.06) !important;
+    }
+    body.raw-atelier #site-header.scrolled .brand-wordmark-text {
+      color: #141412 !important;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.78) !important;
+    }
+    body.raw-atelier #site-header.scrolled .menu-trigger-btn {
+      background: rgba(255, 255, 255, 0.52) !important;
+      color: #141412 !important;
+      border: 1px solid rgba(20, 20, 18, 0.22) !important;
+    }
+    body.raw-atelier #site-header.scrolled .menu-trigger-btn:hover {
+      background: #141412 !important;
+      color: #FFFFFF !important;
+      border-color: #141412 !important;
+    }
+
+    /* 2. Bottom Footer: Warm Beige & Crisp White Palette (Not Black, Not Green) */
+    body.raw-atelier #site-footer {
+      background: linear-gradient(180deg, #F3EFE7 0%, #FAF9F6 100%) !important;
+      color: #141412 !important;
+      border-top: 1px solid rgba(20, 20, 18, 0.1) !important;
+    }
+    body.raw-atelier #site-footer .footer-heading {
+      color: #8B7355 !important;
+    }
+    body.raw-atelier #site-footer .footer-links a {
+      color: rgba(20, 20, 18, 0.74) !important;
+    }
+    body.raw-atelier #site-footer .footer-links a:hover {
+      color: #141412 !important;
+    }
+    body.raw-atelier #site-footer .footer-icon-link {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(20, 20, 18, 0.12) !important;
+      box-shadow: 0 4px 14px rgba(20, 20, 18, 0.05) !important;
+    }
+    body.raw-atelier #site-footer .footer-icon-link:hover {
+      background: #FAF9F6 !important;
+      border-color: #8B7355 !important;
+      box-shadow: 0 8px 20px rgba(20, 20, 18, 0.1) !important;
+    }
+    body.raw-atelier #site-footer .footer-giant-watermark {
+      color: #141412 !important;
+      opacity: 0.07 !important;
+      border-top: 1px solid rgba(20, 20, 18, 0.08) !important;
+    }
+    body.raw-atelier .dossier-entry h4 {
+      font-family: "Playfair Display", Georgia, serif !important;
+      font-size: 1.02rem !important;
+      letter-spacing: 0.01em !important;
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_responsive.css?v=20261128_v3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RAW Corporation: Haute Leather Atelier & Global Luxury Manufacturer">
+  <meta property="og:description" content="RAW Corporation & URBAIN: Master tanners and OEM/ODM leather goods manufacturers in Dhaka, Bangladesh. Partner to global luxury brands, retail powerhouses, and Fortune 500 institutions.">
+  <meta property="og:image" content="raw_favicon_192.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="raw-atelier">
+
+  <!-- =======================================================================
+       1. FIXED MINIMALIST ATELIER HEADER (Pure Black, Centered RAW Corporation & Menu)
+       ======================================================================= -->
+  <header id="site-header">
+    <div class="header-container-centered">
+      <!-- Left: Symmetric Spacer -->
+      <div class="header-left-space"></div>
+
+      <!-- Center: RAW Corporation Master Logo -->
+      <div class="header-center-brand">
+        <a href="#hero" class="brand-morph-link" aria-label="RAW Corporation Master Logo">
+          <div class="brand-crest-box">
+            <img src="raw_crest_charcoal.svg" alt="RAW Corporation Crest" class="brand-crest-img">
+          </div>
+          <div class="brand-text-box">
+            <span class="brand-wordmark-text">RAW CORPORATION</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right: Off-Canvas Drawer Menu Button -->
+      <div class="header-right-action">
+        <button class="menu-trigger-btn" onclick="toggleDrawer(true)" aria-label="Open Atelier Menu">
+          <span class="menu-trigger-icon">☰</span>
+          <span>MENU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Bespoke Leather Goods & Trim Manufacturer</div>
+          <h1 class="hero-title">
+            Where Raw Hide<br>
+            Meets <em>Haute Atelier</em><br>
+            Precision.
+          </h1>
+          <p class="hero-lead">
+            RAW Corporation and its couture label URBAIN engineer international export-grade leather collections, bespoke corporate suites, and precision trims for global fashion retailers and Fortune 500 summits.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collection" class="cta-btn cta-solid-dark">Explore Master Collections <span class="arrow">→</span></a>
+            <a href="urbain.html" class="cta-btn cta-ghost-dark">Enter URBAIN Maison <span class="arrow">→</span></a>
+          </div>
+          <dl class="hero-facts-ledger">
+            <div>
+              <dt>Atelier Base</dt>
+              <dd>Hazaribagh, Dhaka</dd>
+            </div>
+            <div>
+              <dt>Core Strength</dt>
+              <dd>REACH &amp; LWG Compliant</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="ratio-3-4">
+            <img src="./page_1_cover.png" alt="RAW Corporation handcrafted leather artisanry">
+          </div>
+          <div class="hero-floating-badge">
+            <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold);">Global Trust</p>
+            <p style="font-size: 0.95rem; margin-top: 0.25rem;">Direct supplier to ZARA, MANGO, Chevron & UN Women.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LUXURY HOSPITALITY & VALUE PROPOSITION LEDGER
+         ===================================================================== -->
+    <div class="luxury-value-bar">
+      <div class="container value-bar-grid">
+        <div class="value-bar-item">
+          <span class="value-bar-icon">✧</span>
+          <div class="value-bar-text">
+            <strong>Free Custom Personalization</strong>
+            <span>Blind debossing, foil monogramming &amp; corporate hallmark insignia</span>
+          </div>
+        </div>
+        <div class="value-bar-sep"></div>
+        <div class="value-bar-item">
+          <span class="value-bar-icon">❖</span>
+          <div class="value-bar-text">
+            <strong>Complimentary Haute Gift Packaging</strong>
+            <span>Architectural matte rigid keepsake boxes with grosgrain ribbon closure</span>
+          </div>
+        </div>
+        <div class="value-bar-sep"></div>
+        <div class="value-bar-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          <div class="value-bar-text">
+            <strong>Priority Domestic &amp; Express Global Freight</strong>
+            <span>Free priority dispatch within BD · DHL Express Worldwide priority airfreight</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- =====================================================================
+         3. ATELIER CATEGORY PILLARS (Click to enter each product line)
+         ===================================================================== -->
+    <section id="collection">
+      <div class="container">
+        <div class="eyebrow">Haute Atelier Collections</div>
+        <h2 class="serif" style="font-size: 3.2rem; margin-bottom: 1rem;">The Master Atelier <em>Collections.</em></h2>
+        <p style="color: var(--ink-muted); font-size: 1.1rem; max-width: 58ch; line-height: 1.65;">
+          Explore our signature handcrafted leather collections, engineered with drum-dyed full-grain hides, solid brass hardware, and haute atelier precision.
+        </p>
+
+        <div class="pillar-grid">
+          <!-- Pillar 1: Bags -->
+          <article class="pillar-card">
+            <div class="pillar-img-box">
+              <img src="./portfolio_p5_bags.png" alt="Leather Bags Collection" class="pillar-full-img">
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-tag">Master Leathercraft</span>
+              <h3 class="pillar-title">URBAIN Leather Bags</h3>
+              <p class="pillar-desc">
+                Executive briefcases, commuter backpacks, diplomatic messengers, weekend duffles, and designer totes. Engineered in full-grain cowhide pull-up with solid brass hardware.
+              </p>
+              <div>
+                <a href="bags.html" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
+                  Enter Bags Collection <span class="arrow">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2: URBAIN Jackets & Couture Collection (URBAIN Signature Green) -->
+          <article class="pillar-card pillar-card-forest" onclick="if(!event.target.closest('a')) window.location.href='urbain.html'" style="cursor: pointer;">
+            <div class="pillar-img-box pillar-img-box-forest">
+              <a href="urbain.html" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p24_jackets.png" alt="URBAIN Couture Leather Collection" class="pillar-full-img">
+              </a>
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-tag" style="color: var(--gold);">URBAIN Haute Couture / Runway Maison</span>
+              <h3 class="pillar-title" style="color: #FFFFFF;">URBAIN Couture Leather</h3>
+              <p class="pillar-desc" style="color: var(--on-dark-muted);">
+                Runway outerwear, tailored blazers, and handcrafted luxury leather goods. Handcrafted from drum-dyed sheepskin nappa and full-grain bovine hides.
+              </p>
+              <div>
+                <a href="urbain.html" class="cta-btn cta-solid-gold pillar-cta-btn" style="width: 100%; justify-content: center; text-align: center; white-space: nowrap;">
+                  <span>Enter URBAIN Collection <span class="arrow">→</span></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Wallets -->
+          <article class="pillar-card">
+            <div class="pillar-img-box">
+              <img src="./portfolio_p26_wallets.png" alt="Artisan Wallets and Small Leather Goods" class="pillar-full-img">
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-tag">Small Leather Goods</span>
+              <h3 class="pillar-title">URBAIN Artisan Wallets</h3>
+              <p class="pillar-desc">
+                Bi-fold wallets, passport travel cases, long zip clutches, minimalist cardholders, and RFID-shielded organizers. Hand-edge painted with French edge ink.
+              </p>
+              <div>
+                <a href="wallets.html" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
+                  Enter Wallets Collection <span class="arrow">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 4: Accessories -->
+          <article class="pillar-card">
+            <div class="pillar-img-box">
+              <img src="./portfolio_p35_accessories.png" alt="URBAIN Leather Lifestyle &amp; Accessories" class="pillar-full-img">
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-tag">Lifestyle &amp; Accessories</span>
+              <h3 class="pillar-title">URBAIN Lifestyles &amp; Small Leather Goods</h3>
+              <p class="pillar-desc">
+                Handcrafted sunglass cases, artisan travel dopp kits, stash clutches, executive belts, and boardroom accessories.
+              </p>
+              <div>
+                <a href="accessories.html" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
+                  Enter Accessories Collection <span class="arrow">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. DEDICATED FOUNDER & CEO SHOWCASE (Shozib Waliullah)
+         ===================================================================== -->
+    <section id="about-ceo" class="reveal-on-scroll">
+      <div class="container ceo-grid">
+        <div class="ceo-photo-plate">
+          <div class="ceo-img-window-box">
+            <img src="./shozib_founder_hd.png" alt="Waliullah Basher (Shozib), RAW Corporation">
+          </div>
+          <div class="ceo-caption-box">
+            <p class="ceo-caption-name">Waliullah Basher (Shozib)</p>
+            <p class="ceo-caption-title">Founder &amp; CEO, RAW Corporation</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow">About the Founder &amp; Leadership</div>
+          <h2 class="serif" style="font-size: 3rem; margin-bottom: 0.5rem;">Leading With <em>Uncompromising</em> Workmanship.</h2>
+          
+          <blockquote class="ceo-quote">
+            “As RAW Corporation moves forward, from a specialized manufacturing atelier to an international leather solutions center, we stand behind the integrity and workmanship of every single piece. It has been an exquisite journey, and miles to go before I sleep.”
+          </blockquote>
+
+          <p class="ceo-bio">
+            Under the visionary leadership of Waliullah Basher (Shozib), RAW Corporation has evolved into a tier-one manufacturing partner for Fortune 500 institutions, global development organizations, and European fashion houses. Sourcing only the top 5% of raw hides and adhering to strict European REACH compliance, Shozib unites the rich generational tanning mastery of Hazaribagh with the rigorous design precision of Paris and Milan ateliers.
+          </p>
+
+          <!-- Verified Official Social & Contact Channels (Real Colored Brand Icons) -->
+          <div class="ceo-social-ledger">
+            <a href="https://linkedin.com/company/raw-corporation/" target="_blank" rel="noopener" class="ceo-social-channel linkedin-channel">
+              <img src="social_logos/linkedin.svg" alt="LinkedIn" class="social-brand-icon">
+              <span class="social-channel-label">LinkedIn Profile</span>
+            </a>
+            <a href="https://wa.me/8801842448883" target="_blank" rel="noopener" class="ceo-social-channel whatsapp-channel">
+              <img src="social_logos/whatsapp.svg" alt="WhatsApp" class="social-brand-icon">
+              <span class="social-channel-label">WhatsApp (+880 1842 448883)</span>
+            </a>
+            <a href="https://web.facebook.com/shozib.waliullah" target="_blank" rel="noopener" class="ceo-social-channel facebook-channel">
+              <img src="social_logos/facebook.svg" alt="Facebook" class="social-brand-icon">
+              <span class="social-channel-label">Facebook Profile</span>
+            </a>
+            <a href="https://instagram.com/raw_corporation/" target="_blank" rel="noopener" class="ceo-social-channel instagram-channel">
+              <img src="social_logos/instagram.svg" alt="Instagram" class="social-brand-icon">
+              <span class="social-channel-label">Instagram Handle</span>
+            </a>
+            <a href="mailto:waliullah.basher@raw.com.bd" class="ceo-social-channel email-channel">
+              <img src="social_logos/email.svg" alt="Official Email" class="social-brand-icon">
+              <span class="social-channel-label">waliullah.basher@raw.com.bd</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. DEDICATED URBAIN COUTURE SUITE (Green Stripe Direct Portal to URBAIN)
+         ===================================================================== -->
+    <section id="urbain-suite" onclick="handleUrbainStripeClick(event)" title="Click to visit URBAIN Maison">
+      <div class="container urbain-layout">
+        <div class="urbain-text-col">
+          <div class="eyebrow eyebrow-dark">Haute Couture Label</div>
+          <h2 class="urbain-title serif"><span class="urbain-title-cinzel">URBAIN</span><em class="urbain-title-sub">Leather Forever.</em></h2>
+          <p class="urbain-desc" style="margin-bottom: 2rem;">
+            URBAIN is the luxury bespoke runway diffusion label of RAW Corporation. Dedicated exclusively to limited-edition outerwear, featherweight sheepskin blazers, and diplomatic bespoke travel goods with French silk linings.
+          </p>
+
+          <div class="urbain-action-group" style="margin-bottom: 2.25rem;">
+            <a href="urbain.html" class="cta-btn cta-solid-gold">Explore URBAIN Maison <span class="arrow">→</span></a>
+            <a href="https://wa.me/8801774041984?text=Inquiring%20about%20URBAIN%20Couture%20Label" target="_blank" rel="noopener" class="cta-btn cta-ghost-gold" onclick="event.stopPropagation()">
+              Direct Concierge <span class="arrow">→</span>
+            </a>
+          </div>
+
+          <!-- Banani Flagship Studio (Prominent Atelier Presentation) -->
+          <div class="urbain-flagship-ledger" style="border-top: 1px solid rgba(202, 187, 159, 0.28); padding-top: 1.6rem; display: flex; flex-direction: column; gap: 0.45rem;">
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <span style="color: var(--gold); font-size: 1rem;">✦</span>
+              <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; font-weight: 600; color: #FFFFFF; letter-spacing: 0.04em;">
+                Banani Flagship Studio
+              </span>
+            </div>
+            <div style="font-size: 0.95rem; color: rgba(244, 241, 234, 0.82); line-height: 1.6; letter-spacing: 0.02em; padding-left: 1.65rem;">
+              Stitches Bangladesh, House 142, Road 12, Banani, Dhaka-1213
+            </div>
+            <div style="font-size: 0.85rem; color: var(--gold); padding-left: 1.65rem; margin-top: 0.15rem; letter-spacing: 0.04em;">
+              Concierge / Hotline: <a href="tel:01774041984" onclick="event.stopPropagation()" style="color: var(--gold); text-decoration: none; font-weight: 600;">01774-041984</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master URBAIN Pure Brand Showcase (URBAIN Logo Green) -->
+        <div class="urbain-logo-box">
+          <a href="urbain.html" aria-label="Enter URBAIN Maison" style="display: block; text-decoration: none; width: 100%;">
+            <img src="urbain_master_card.svg" alt="URBAIN Leather Forever Master Logo" class="urbain-master-img" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- =====================================================================
+         COMMERCIAL & RESIDENTIAL SPACES, GIFTS & PACKAGING SUITE
+         ===================================================================== -->
+    <!-- =====================================================================
+         COMMERCIAL & RESIDENTIAL SPACES, GIFTS & PACKAGING SUITE (Portfolio P42, P37, P35)
+         ===================================================================== -->
+    <section id="spaces-merchandise" style="background: #FBF9F5; padding: 6.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="container">
+        <div class="eyebrow">Artisan Small Leather Goods</div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem;">
+          <div>
+            <h2 class="serif" style="font-size: 3.2rem; margin-bottom: 0.75rem; color: var(--ink);">
+              Lifestyle Accessories, Dopp Kits &amp; <em>Pouches.</em>
+            </h2>
+            <p style="color: var(--ink-muted); font-size: 1.1rem; max-width: 65ch; line-height: 1.65;">
+              Explore signature URBAIN lifestyle pieces handcrafted from drum-dyed bovine hides, micro-suede interiors, and solid brass hardware.
+            </p>
+          </div>
+          <a href="accessories.html" class="cta-btn cta-ghost-dark">
+            Explore All Accessories <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="spaces-showcase-grid">
+          <!-- Card 1: Sunglass Case -->
+          <a href="product.html?item=sunglass-holder" class="space-card">
+            <div class="space-card-img-wrap">
+              <img src="extracted_assets/urbain_store/images/sunglass-holder/img_01.jpg" alt="URBAIN Leather Sunglass Case" loading="lazy">
+            </div>
+            <div class="space-card-body">
+              <span class="space-card-tag">HANDCRAFTED SLG</span>
+              <h3 class="space-card-title">URBAIN Leather Sunglass Case</h3>
+            </div>
+          </a>
+
+          <!-- Card 2: Dopp Kit -->
+          <a href="product.html?item=dopp-kit" class="space-card">
+            <div class="space-card-img-wrap">
+              <img src="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg" alt="URBAIN Artisan Travel Dopp Kit" loading="lazy">
+            </div>
+            <div class="space-card-body">
+              <span class="space-card-tag">TRAVEL ESSENTIAL</span>
+              <h3 class="space-card-title">URBAIN Artisan Travel Dopp Kit</h3>
+            </div>
+          </a>
+
+          <!-- Card 3: Leather Fanny Pack Duo -->
+          <a href="product.html?item=fanny-pack" class="space-card">
+            <div class="space-card-img-wrap">
+              <img src="extracted_assets/urbain_store/images/leather_fanny_pack_duo.jpg" alt="URBAIN Leather Fanny Pack" loading="lazy">
+            </div>
+            <div class="space-card-body">
+              <span class="space-card-tag">LIFESTYLE ACCESSORY</span>
+              <h3 class="space-card-title">URBAIN Leather Fanny Pack</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         6. MATERIAL SCIENCE & LEATHER SWATCH INSPECTOR
+         ===================================================================== -->
+    <!-- =====================================================================
+         6. MATERIAL SCIENCE & TANNERY LABORATORY (15 Master Formulations)
+         ===================================================================== -->
+    <section id="materials" style="padding: 7rem 0; background: #FFFFFF; border-top: 1px solid var(--line);">
+      <div class="container">
+        <div class="eyebrow">Tannery Science &amp; Laboratory Formulations</div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem;">
+          <div>
+            <h2 class="serif" style="font-size: 3.2rem; margin-bottom: 0.85rem; color: var(--ink);">
+              Master Leather Formulations.
+            </h2>
+            <p style="color: var(--ink-muted); font-size: 1.1rem; max-width: 65ch; line-height: 1.65;">
+              Direct from pages 43–47 of our authenticated export catalog. Every hide drum-dyed in our Hazaribagh facility strictly complies with European REACH Annex XVII, AZO-Free, and Leather Working Group (LWG) standards.
+            </p>
+          </div>
+          <div>
+            <span style="display: inline-block; padding: 0.5rem 1rem; background: #F5F3EC; border: 1px solid #E5E0D5; border-radius: 4px; font-size: 0.8rem; font-weight: 600; color: #141517; letter-spacing: 0.08em; text-transform: uppercase;">
+              ✓ 15 Authentic Drum-Dyed Grades
+            </span>
+          </div>
+        </div>
+
+        <!-- 5 Category Tabs (Side-by-side single row grid) -->
+        <div class="materials-tabs-5">
+          <button class="mat-tab-btn-5 active" onclick="switchLeatherSet(0)">01. Printed, Aniline &amp; Brushed</button>
+          <button class="mat-tab-btn-5" onclick="switchLeatherSet(1)">02. Patent, Pigmented &amp; Nubuck</button>
+          <button class="mat-tab-btn-5" onclick="switchLeatherSet(2)">03. Laminated, Suede &amp; Milled</button>
+          <button class="mat-tab-btn-5" onclick="switchLeatherSet(3)">04. Pull-Up, Split &amp; Vintage</button>
+          <button class="mat-tab-btn-5" onclick="switchLeatherSet(4)">05. Nappa, Crust &amp; Lining</button>
+        </div>
+
+        <!-- 2-COLUMN SPLIT CONTAINER (Sharp Rectangular Folio, Zero Gap, 0.7x Height Proportions) -->
+        <div class="materials-split-layout">
+          
+          <!-- LEFT: Authentic Full-Page 300 DPI Portfolio Scan with 3 Leathers -->
+          <div class="materials-scan-frame" style="background: #FAFAFA; border: none; border-right: 1px solid rgba(20, 20, 18, 0.15); border-radius: 0; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
+            <div style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 0.65rem; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+              <span id="scan-catalog-tag">PHYSICAL ATELIER SPECIFICATION LEDGER</span>
+              <span style="color: #777; font-size: 0.62rem; font-family: 'Satoshi', -apple-system, sans-serif;">300 DPI MASTER SCAN</span>
+            </div>
+            <div style="width: 100%; flex-grow: 1; min-height: 380px; background: #FFFFFF; border: 1px solid rgba(0,0,0,0.06); border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 0;">
+              <img id="mat-scan-img" src="extracted_assets/leather_swatches/page_hires_43.png" alt="RAW Corporation Master Leather Formulations Catalog Page" style="width: 100%; height: 100%; max-height: 440px; object-fit: contain; transform: scale(1.24); transform-origin: center center; transition: opacity 0.25s ease, transform 0.3s ease;">
+            </div>
+            <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; width: 100%; font-size: 0.7rem; color: #777; letter-spacing: 0.06em;">
+              <span>RAW Corporation Archive</span>
+              <span>100% Genuine Export Spec</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Creative Atelier Formulation Dossier (Sharp Rectangular, Zero Gap, 0.7x Height Spacing) -->
+          <div id="mat-specs-container" class="materials-specs-panel" style="background: #F8F6F0; border: none; border-radius: 0; padding: 1.25rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between;">
+            
+            <!-- Header of Specs Panel -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(20, 20, 18, 0.15); padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
+                <div>
+                  <span id="spec-header-sub" style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700;">FORMULATION SET 01</span>
+                  <h3 id="spec-header-title" style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: #141517; margin-top: 0.15rem; font-weight: 600;">Printed, Aniline &amp; Brushed Grades</h3>
+                </div>
+                <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.65rem; font-weight: 700; color: var(--forest); background: #FFFFFF; padding: 0.2rem 0.5rem; border: 1px solid rgba(20, 20, 18, 0.18); letter-spacing: 0.08em; text-transform: uppercase;">REACH Annex XVII</span>
+              </div>
+
+              <!-- 3 Leather Entries for this Tab -->
+              <div id="spec-leathers-list" style="display: flex; flex-direction: column;">
+                
+                <!-- Leather 1 -->
+                <div class="dossier-entry" style="padding-bottom: 0.55rem; margin-bottom: 0.55rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;">
+                    <h4 style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;">I. Printed Cowhide Leather</h4>
+                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;">[STYLE: RL6PL2301]</span>
+                  </div>
+                  <p style="font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;">
+                    Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and shrugs off everyday scuffs and scratches.
+                  </p>
+                  <div style="background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;">
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">THICKNESS:</span> <strong style="color: #141517;">1.2 – 1.4 mm</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEMPER:</span> <strong style="color: #141517;">Medium-Firm Hand</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TENSILE:</span> <strong style="color: var(--forest);">&gt; 220 N/cm²</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEAR:</span> <strong style="color: var(--forest);">&gt; 45 N</strong></div>
+                  </div>
+                  <div style="margin-top: 0.35rem; font-size: 0.72rem; color: #666;">
+                    <span style="font-style: italic; color: #888;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">Structured Briefcases, Hard-Shell Totes &amp; Organizers</strong>
+                  </div>
+                </div>
+
+                <!-- Leather 2 -->
+                <div class="dossier-entry" style="padding-bottom: 0.55rem; margin-bottom: 0.55rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;">
+                    <h4 style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;">II. Aniline Drum-Dyed Leather</h4>
+                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;">[STYLE: RL6AL2302]</span>
+                  </div>
+                  <p style="font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;">
+                    Drum-dyed straight through with transparent organic oils—zero plastic coating or heavy cover. The natural pores stay open, breathing freely and growing richer with patina over time.
+                  </p>
+                  <div style="background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;">
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">THICKNESS:</span> <strong style="color: #141517;">1.1 – 1.3 mm</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEMPER:</span> <strong style="color: #141517;">Buttery Soft Pliable</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TENSILE:</span> <strong style="color: var(--forest);">&gt; 165 N/cm²</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEAR:</span> <strong style="color: var(--forest);">&gt; 35 N</strong></div>
+                  </div>
+                  <div style="margin-top: 0.35rem; font-size: 0.72rem; color: #666;">
+                    <span style="font-style: italic; color: #888;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">URBAIN Runway Outerwear, Bespoke Vests &amp; Driving Gloves</strong>
+                  </div>
+                </div>
+
+                <!-- Leather 3 -->
+                <div class="dossier-entry">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;">
+                    <h4 style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;">III. Brushed Satin Calfskin</h4>
+                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;">[STYLE: RL6BL2303]</span>
+                  </div>
+                  <p style="font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;">
+                    Carefully buffed across the grain by hand and sealed with a light micro-wax rub. Leaves a soft satin finish that diffuses light gently and stands up to daily wear.
+                  </p>
+                  <div style="background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;">
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">THICKNESS:</span> <strong style="color: #141517;">1.3 – 1.5 mm</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEMPER:</span> <strong style="color: #141517;">Balanced Firm Hand</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TENSILE:</span> <strong style="color: var(--forest);">&gt; 195 N/cm²</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEAR:</span> <strong style="color: var(--forest);">&gt; 42 N</strong></div>
+                  </div>
+                  <div style="margin-top: 0.35rem; font-size: 0.72rem; color: #666;">
+                    <span style="font-style: italic; color: #888;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">Dress Belts, Bifold Wallets &amp; Hand-Stitched Executive Goods</strong>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Footer Provenance Stamp (Replaces Request Swatch Button) -->
+            <div style="border-top: 1px solid rgba(20, 20, 18, 0.12); padding-top: 0.65rem; margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: #666; letter-spacing: 0.04em;">
+              <div>
+                <span style="color: var(--gold-dark); font-weight: 700;">PROVENANCE:</span> 101, Hazaribagh Tannery Base, Dhaka-1209
+              </div>
+              <div style="font-family: 'Satoshi', -apple-system, sans-serif; font-weight: 700; color: var(--forest); letter-spacing: 0.08em;">
+                ✦ ISO 9001:2015 &amp; LWG AUDITED
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CLIENTELE & CORPORATE TESTAMENT
+         ===================================================================== -->
+    <section id="clientele">
+      <div class="container" style="text-align: center;">
+        <div class="eyebrow-symmetric">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">CLIENTELE &amp; INSTITUTIONAL PROOF</span>
+          <span class="eyebrow-line"></span>
+        </div>
+        <h2 class="serif" style="font-size: 3rem; margin-bottom: 0.5rem;">Trusted by Global Giants & Premier Institutions.</h2>
+        <p style="color: var(--ink-muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto;">Direct OEM/ODM supplier and corporate merchandise partner with verified compliance standards.</p>
+      </div>
+
+      <!-- Infinite Auto-Scrolling Marquee with Pause-on-Hover -->
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+            <div class="client-marquee-card" title="CHEVRON - Global Energy Leader">
+              <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">CHEVRON</span>
+              <span class="client-marquee-cat">Global Energy Leader</span>
+            </div>
+            <div class="client-marquee-card" title="UN WOMEN - United Nations Entity">
+              <img src="client_logos/un_women.svg" alt="UN WOMEN Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">UN WOMEN</span>
+              <span class="client-marquee-cat">United Nations Entity</span>
+            </div>
+            <div class="client-marquee-card" title="BAT - British American Tobacco">
+              <img src="client_logos/bat.svg" alt="BAT Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">BAT</span>
+              <span class="client-marquee-cat">British American Tobacco</span>
+            </div>
+            <div class="client-marquee-card" title="BOSCH - Precision Engineering">
+              <img src="client_logos/bosch.svg" alt="BOSCH Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">BOSCH</span>
+              <span class="client-marquee-cat">Precision Engineering</span>
+            </div>
+            <div class="client-marquee-card" title="BRAC - Global Development Org">
+              <img src="client_logos/brac.svg" alt="BRAC Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">BRAC</span>
+              <span class="client-marquee-cat">Global Development Org</span>
+            </div>
+            <div class="client-marquee-card" title="ZARA - Inditex Fashion Group">
+              <img src="client_logos/zara.svg" alt="ZARA Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">ZARA</span>
+              <span class="client-marquee-cat">Inditex Fashion Group</span>
+            </div>
+            <div class="client-marquee-card" title="MANGO - European Fashion Label">
+              <img src="client_logos/mango.svg" alt="MANGO Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">MANGO</span>
+              <span class="client-marquee-cat">European Fashion Label</span>
+            </div>
+            <div class="client-marquee-card" title="AIBL - Al-Arafah Islami Bank">
+              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">AIBL</span>
+              <span class="client-marquee-cat">Al-Arafah Islami Bank</span>
+            </div>
+            <div class="client-marquee-card" title="PROTHOM ALO - Premier Media House">
+              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">PROTHOM ALO</span>
+              <span class="client-marquee-cat">Premier Media House</span>
+            </div>
+            <div class="client-marquee-card" title="JACK & JONES - Bestseller Apparel Group">
+              <img src="client_logos/jack_jones.svg" alt="JACK & JONES Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">JACK & JONES</span>
+              <span class="client-marquee-cat">Bestseller Apparel Group</span>
+            </div>
+            <div class="client-marquee-card" title="CHEVRON - Global Energy Leader">
+              <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">CHEVRON</span>
+              <span class="client-marquee-cat">Global Energy Leader</span>
+            </div>
+            <div class="client-marquee-card" title="UN WOMEN - United Nations Entity">
+              <img src="client_logos/un_women.svg" alt="UN WOMEN Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">UN WOMEN</span>
+              <span class="client-marquee-cat">United Nations Entity</span>
+            </div>
+            <div class="client-marquee-card" title="BAT - British American Tobacco">
+              <img src="client_logos/bat.svg" alt="BAT Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">BAT</span>
+              <span class="client-marquee-cat">British American Tobacco</span>
+            </div>
+            <div class="client-marquee-card" title="BOSCH - Precision Engineering">
+              <img src="client_logos/bosch.svg" alt="BOSCH Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">BOSCH</span>
+              <span class="client-marquee-cat">Precision Engineering</span>
+            </div>
+            <div class="client-marquee-card" title="BRAC - Global Development Org">
+              <img src="client_logos/brac.svg" alt="BRAC Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">BRAC</span>
+              <span class="client-marquee-cat">Global Development Org</span>
+            </div>
+            <div class="client-marquee-card" title="ZARA - Inditex Fashion Group">
+              <img src="client_logos/zara.svg" alt="ZARA Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">ZARA</span>
+              <span class="client-marquee-cat">Inditex Fashion Group</span>
+            </div>
+            <div class="client-marquee-card" title="MANGO - European Fashion Label">
+              <img src="client_logos/mango.svg" alt="MANGO Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">MANGO</span>
+              <span class="client-marquee-cat">European Fashion Label</span>
+            </div>
+            <div class="client-marquee-card" title="AIBL - Al-Arafah Islami Bank">
+              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">AIBL</span>
+              <span class="client-marquee-cat">Al-Arafah Islami Bank</span>
+            </div>
+            <div class="client-marquee-card" title="PROTHOM ALO - Premier Media House">
+              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">PROTHOM ALO</span>
+              <span class="client-marquee-cat">Premier Media House</span>
+            </div>
+            <div class="client-marquee-card" title="JACK & JONES - Bestseller Apparel Group">
+              <img src="client_logos/jack_jones.svg" alt="JACK & JONES Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">JACK & JONES</span>
+              <span class="client-marquee-cat">Bestseller Apparel Group</span>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONTACT CTA & DIALOGUE BOX
+         ===================================================================== -->
+    <section id="contact-cta">
+      <div class="container dialogue-box">
+        <div class="eyebrow" style="color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.72rem; margin-bottom: 0.5rem;">Direct Atelier Channel</div>
+        <h2 class="serif dialogue-title">
+          Initiate Atelier Dialogue.
+        </h2>
+        <p class="dialogue-desc">
+          Connect directly with Founder Waliullah Basher for bespoke production, material swatch confirmations, and private collections.
+        </p>
+
+        <!-- Exactly Two Direct Luxury Monochrome Triggers: Exact Same Symmetrical Size -->
+        <div class="dialogue-triggers-row">
+          <a href="https://wa.me/8801842448883" target="_blank" rel="noopener" class="dialogue-action-btn dialogue-btn-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span>WhatsApp: +880 1842 448883</span>
+          </a>
+          <a href="mailto:info@raw.com.bd" class="dialogue-action-btn dialogue-btn-email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email: info@raw.com.bd</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       9. CLEAN ARCHITECTURAL FOOTER (Warm Beige & Crisp White Palette)
+       ======================================================================= -->
+  <footer id="site-footer">
+    <div class="container footer-grid-balanced" style="display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 3rem; align-items: flex-start;">
+      
+      <!-- Left Column: Master Brand Block -->
+      <div class="footer-brand-column" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+        <div class="footer-brand-box" style="margin-bottom: 1.25rem;">
+          <img src="raw_master_charcoal.svg" alt="RAW Corporation Master Logo" style="height: 120px; width: auto; object-fit: contain; filter: contrast(1.45) brightness(0.42);">
+        </div>
+        <p style="color: rgba(20, 20, 18, 0.72); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.75rem; max-width: 52ch;">
+          Premier leathergoods design atelier and industrial manufacturing plant in Hazaribagh, Dhaka. Supplying bespoke goods to global institutions, European luxury labels, and distinguished corporate clientele worldwide.
+        </p>
+        <div class="footer-social-icons">
+          <a href="https://linkedin.com/company/raw-corporation/" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="footer-icon-link">
+            <img src="social_logos/linkedin.svg" alt="LinkedIn">
+          </a>
+          <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="footer-icon-link">
+            <img src="social_logos/whatsapp.svg" alt="WhatsApp">
+          </a>
+          <a href="https://facebook.com/theRAWcorporation/" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link">
+            <img src="social_logos/facebook.svg" alt="Facebook">
+          </a>
+          <a href="https://instagram.com/raw_corporation/" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-icon-link">
+            <img src="social_logos/instagram.svg" alt="Instagram">
+          </a>
+          <a href="mailto:info@raw.com.bd" title="Email" class="footer-icon-link">
+            <img src="social_logos/email.svg" alt="Email">
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Columns 3-in-1 Container -->
+      <div class="footer-links-columns" style="display: contents;">
+      <!-- Right Column 1: Collections -->
+      <div>
+        <p class="footer-heading" style="color: #8B7355; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 700;">Collections &amp; Catalogs</p>
+        <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
+          <li><a href="jackets.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Runway Jackets</a></li>
+          <li><a href="bags.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Leather Bags</a></li>
+          <li><a href="wallets.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Artisan Wallets</a></li>
+          <li><a href="accessories.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Corporate Suites &amp; Belts</a></li>
+          <li><a href="#materials" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Master Leather Formulations</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column 2: Executive Atelier -->
+      <div>
+        <p class="footer-heading" style="color: #8B7355; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 700;">Executive Atelier</p>
+        <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
+          <li><a href="#about-ceo" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Waliullah Basher, Founder &amp; CEO</a></li>
+          <li><a href="#clientele" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Institutional Proof &amp; Clients</a></li>
+          <li><a href="urbain.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Couture Maison</a></li>
+          <li><a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">WhatsApp Direct Channel</a></li>
+          <li><a href="mailto:info@raw.com.bd" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Official Inquiry Email</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column 3: Quality & Standards -->
+      <div>
+        <p class="footer-heading" style="color: #8B7355; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 700;">Quality &amp; Standards</p>
+        <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.82rem; color: rgba(20, 20, 18, 0.74);">
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: #8B7355; font-weight: 700;">✓</span> Certified ISO 9001:2015</li>
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: #8B7355; font-weight: 700;">✓</span> European REACH Compliant</li>
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: #8B7355; font-weight: 700;">✓</span> LWG Gold Sourcing</li>
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: #8B7355; font-weight: 700;">✓</span> AZO-Free Non-Toxic Dyes</li>
+        </ul>
+      </div>
+      </div><!-- End footer-links-columns -->
+    </div>
+
+    <!-- Monumental Typography Watermark (Subtle embossed charcoal on beige/white) -->
+    <div class="footer-giant-watermark" aria-hidden="true" style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.2rem, 6.2vw, 9rem); font-weight: 800; letter-spacing: 0.14em; color: #141412; opacity: 0.07; text-align: center; margin: 3rem auto 1.5rem; line-height: 1; user-select: none; pointer-events: none; text-transform: uppercase; white-space: nowrap; max-width: 100%; overflow: hidden;">
+      RAW CORPORATION
+    </div>
+
+    <!-- Bottom Copyright Ledger -->
+    <div class="container" style="border-top: 1px solid rgba(20, 20, 18, 0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; color: rgba(20, 20, 18, 0.65);">
+      <div>
+        <p>© 2026 RAW Corporation. All Rights Reserved. URBAIN is a registered diffusion trademark of RAW Corporation.</p>
+      </div>
+      <div>
+        <p>Tannery &amp; Industrial Plant: 101, Hazaribagh Tannery Area, Dhaka-1209 • URBAIN Flagship Studio: Stitches Bangladesh, House 142, Road 12, Banani, Dhaka-1213 (📞 01774-041984 | urbain.com.bd)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       10. INTERACTIVE RFQ SPEC BUILDER MODAL
+       ======================================================================= -->
+  <div id="rfq-modal" role="dialog" aria-modal="true" aria-label="Atelier Production Commission Inquiry">
+    <div class="modal-backdrop" onclick="closeRFQ()"></div>
+    <div class="rfq-dialog">
+      <button class="rfq-close" onclick="closeRFQ()">✕</button>
+      <div class="eyebrow eyebrow-dark">Bespoke Production Commission</div>
+      <h2 class="serif" style="font-size: 2.4rem; margin-bottom: 0.75rem;">Commission Your <em>Production Run.</em></h2>
+      <p style="color: var(--on-dark-muted); font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.6;">
+        Configure your production requirements below. Our team prepares CAD counter-samples within 5–7 business days and ships worldwide via DHL Express.
+      </p>
+
+      <form id="rfq-form" onsubmit="handleRFQSubmit(event)">
+        <div class="rfq-form-group">
+          <label class="rfq-label">1. Primary Product Scope</label>
+          <div class="rfq-chip-grid" id="rfq-category-chips">
+            <button type="button" class="rfq-chip active" data-val="Executive Luggage & Bags">Executive Bags &amp; Luggage</button>
+            <button type="button" class="rfq-chip" data-val="Wallets & Small Leather Goods">Artisan Wallets &amp; SLGs</button>
+            <button type="button" class="rfq-chip" data-val="URBAIN Couture Leather Jackets">URBAIN Jackets</button>
+            <button type="button" class="rfq-chip" data-val="Lifestyle Accessories">Lifestyle Accessories</button>
+            <button type="button" class="rfq-chip" data-val="Tannery Swatches & Trims">Raw Hide / Trims</button>
+          </div>
+        </div>
+
+        <div class="rfq-form-group">
+          <label class="rfq-label">2. Target Production Volume</label>
+          <div class="rfq-chip-grid" id="rfq-volume-chips">
+            <button type="button" class="rfq-chip active" data-val="50 - 200 Units (Boutique / Pilot)">50 - 200 Pcs</button>
+            <button type="button" class="rfq-chip" data-val="200 - 500 Units (Corporate Suite)">200 - 500 Pcs</button>
+            <button type="button" class="rfq-chip" data-val="500 - 2,500 Units (Export Batch)">500 - 2,500 Pcs</button>
+            <button type="button" class="rfq-chip" data-val="2,500+ Units (Enterprise OEM)">2,500+ Pcs</button>
+          </div>
+        </div>
+
+        <div class="rfq-form-group">
+          <label class="rfq-label">3. Procurement Contact & Port Details</label>
+          <div class="rfq-input-row">
+            <input type="text" id="rfq-name" class="rfq-input" placeholder="Your Full Name" required>
+            <input type="text" id="rfq-company" class="rfq-input" placeholder="Company / Brand Name" required>
+          </div>
+          <div class="rfq-input-row">
+            <input type="email" id="rfq-email" class="rfq-input" placeholder="Corporate Email Address" required>
+            <input type="tel" id="rfq-phone" class="rfq-input" placeholder="WhatsApp / Direct Phone" required>
+          </div>
+          <input type="text" id="rfq-destination" class="rfq-input" placeholder="Destination Country / Port (e.g. Frankfurt, New York, Chittagong)" required>
+          <textarea id="rfq-notes" class="rfq-textarea" rows="3" placeholder="Specific style codes, leather finishes, or custom dimensions..."></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+          <button type="submit" class="cta-btn cta-solid-gold" style="flex-grow: 1; justify-content: center;">
+            Dispatch to CEO via WhatsApp <span class="arrow">→</span>
+          </button>
+          <button type="button" onclick="submitViaEmail()" class="cta-btn cta-ghost-gold" style="flex-grow: 1; justify-content: center;">
+            Dispatch via Executive Email →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+
+  <!-- Off-Canvas Luxury Slide-Over Atelier Drawer (Warm Alabaster Palette) -->
+  <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+  <aside id="atelier-drawer" class="atelier-drawer" aria-label="Atelier Navigation Drawer">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="drawer-brand-sub">RAW CORPORATION &amp; URBAIN</span>
+        <h3 class="drawer-brand-title">Atelier Directory</h3>
+      </div>
+      <button type="button" class="drawer-close-btn" onclick="toggleDrawer(false)" aria-label="Close Navigation">✕</button>
+    </div>
+
+    <nav class="drawer-nav-list">
+      <!-- 01: Master Collections Overview -->
+      <a href="#collection" class="drawer-nav-item" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">01</span>
+        <span class="drawer-item-text">Master Collections Overview</span>
+      </a>
+
+      <!-- 02: Enter URBAIN Maison with URBAIN Logo on the left -->
+      <a href="urbain.html" class="drawer-nav-item drawer-item-urbain-portal" onclick="toggleDrawer(false)">
+        <div style="display: flex; align-items: center; width: 100%; gap: 0.85rem;">
+          <span class="drawer-item-num" style="margin: 0; width: 22px; flex-shrink: 0; font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.75rem; font-weight: 700; color: #CABB9F;">02</span>
+          <img src="urbain_crest_gold.svg" alt="URBAIN Logo" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;">
+          <div style="display: flex; flex-direction: column; gap: 0.18rem; flex-grow: 1;">
+            <span class="drawer-item-text" style="color: #CABB9F; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 1.15rem; line-height: 1.2;">ENTER URBAIN MAISON</span>
+            <span style="color: rgba(255,255,255,0.65); font-size: 0.74rem; letter-spacing: 0.05em; font-family: 'Satoshi', -apple-system, sans-serif; font-weight: 400;">Haute Couture Atelier, Boutique &amp; Bespoke Universe</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 03: Commercial Spaces, Gifts & Packaging -->
+      <a href="#spaces-merchandise" class="drawer-nav-item" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">03</span>
+        <span class="drawer-item-text">Lifestyle Accessories &amp; Travel Kits</span>
+      </a>
+
+      <!-- 04: Tannery Science & 15 Leather Grades -->
+      <a href="#materials" class="drawer-nav-item" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">04</span>
+        <span class="drawer-item-text">Tannery Science &amp; 15 Leather Grades</span>
+      </a>
+
+      <!-- 05: Institutional Clientele & Global Proof -->
+      <a href="#clientele" class="drawer-nav-item" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">05</span>
+        <span class="drawer-item-text">Institutional Clientele &amp; Global Proof</span>
+      </a>
+
+      <!-- 06: Heritage & Founder Leadership -->
+      <a href="#about-ceo" class="drawer-nav-item" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">06</span>
+        <span class="drawer-item-text">Heritage &amp; Founder Leadership</span>
+      </a>
+
+      <!-- 07: Multi-Device Responsive Simulator -->
+      <a href="simulator/index.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">07</span>
+        <span class="drawer-item-text">Multi-Device Responsive Simulator</span>
+      </a>
+
+      <!-- 08: Direct Atelier Inquiries -->
+      <a href="#contact-cta" class="drawer-nav-item drawer-item-highlight" onclick="toggleDrawer(false)">
+        <span class="drawer-item-num">08</span>
+        <span class="drawer-item-text">Direct Atelier Inquiries</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <div class="drawer-contact-line">Direct Concierge: <a href="tel:+8801842448883">+880 1842 448883</a></div>
+      <div class="drawer-contact-line">Official Email: <a href="mailto:waliullah.basher@raw.com.bd">waliullah.basher@raw.com.bd</a></div>
+      <div class="drawer-meta-note">Tannery &amp; Atelier: 101, Hazaribagh Tannery Area, Dhaka-1209</div>
+    </div>
+  </aside>
+
+  <!-- Scripts (Placed cleanly after all DOM landmarks) -->
+  <script>
+    document.documentElement.style.scrollBehavior = "smooth";
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener("click", function (e) {
+        var href = this.getAttribute("href");
+        if (href && href.length > 1) {
+          var target = null;
+          try { target = document.querySelector(href); } catch (err) {}
+          if (target) {
+            e.preventDefault();
+            var topY = target.getBoundingClientRect().top + window.scrollY - 64;
+            window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+          }
+        }
+      });
+    });
+
+    function openRFQ() {
+      var modal = document.getElementById("rfq-modal");
+      if (modal) modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeRFQ() {
+      var modal = document.getElementById("rfq-modal");
+      if (modal) modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll(".btn-trigger-rfq").forEach(function (btn) {
+      btn.addEventListener("click", openRFQ);
+    });
+
+    document.querySelectorAll("#rfq-category-chips .rfq-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("#rfq-category-chips .rfq-chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+      });
+    });
+    document.querySelectorAll("#rfq-volume-chips .rfq-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("#rfq-volume-chips .rfq-chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+      });
+    });
+
+    function getRFQPayload() {
+      const category = document.querySelector("#rfq-category-chips .rfq-chip.active").dataset.val;
+      const volume = document.querySelector("#rfq-volume-chips .rfq-chip.active").dataset.val;
+      const name = document.getElementById("rfq-name").value || "Prospective Partner";
+      const company = document.getElementById("rfq-company").value || "Global Brand";
+      const email = document.getElementById("rfq-email").value || "";
+      const phone = document.getElementById("rfq-phone").value || "";
+      const destination = document.getElementById("rfq-destination").value || "Dhaka / FOB";
+      const notes = document.getElementById("rfq-notes").value || "";
+      return { category, volume, name, company, email, phone, destination, notes };
+    }
+
+    function handleRFQSubmit(e) {
+      e.preventDefault();
+      const p = getRFQPayload();
+      const msg = `*RAW CORPORATION: BESPOKE ATELIER COMMISSION*\n━━━━━━━━━━━━━━━━━━━━\n• *Buyer:* ${p.name}\n• *Company:* ${p.company}\n• *Scope:* ${p.category}\n• *Volume:* ${p.volume}\n• *Destination:* ${p.destination}\n• *Email:* ${p.email} | *Phone:* ${p.phone}\n${p.notes ? `• *Notes:* ${p.notes}` : ''}\n━━━━━━━━━━━━━━━━━━━━\n_Dispatched via official digital atelier spec builder._`;
+      const whatsappUrl = `https://wa.me/8801842448883?text=${encodeURIComponent(msg)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      closeRFQ();
+    }
+
+    function submitViaEmail() {
+      const p = getRFQPayload();
+      const subject = `B2B RFQ Inquiry: ${p.company} (${p.category})`;
+      const body = `Dear Waliullah Basher & RAW Corporation Engineering Team,\n\nWe would like to request counter-samples and formal price quotation for:\n\n• Company / Brand: ${p.company}\n• Contact Person: ${p.name}\n• Corporate Email: ${p.email}\n• WhatsApp / Phone: ${p.phone}\n• Product Scope: ${p.category}\n• Target Volume: ${p.volume}\n• Port / Destination: ${p.destination}\n\nProject Specification Notes:\n${p.notes || "Please share standard swatch book, counter-sample lead time, and FOB price breakdown."}\n\nSincerely,\n${p.name}\n${p.company}`;
+      const mailtoUrl = `mailto:waliullah.basher@raw.com.bd?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+      closeRFQ();
+    }
+
+    // Smooth Scroll Reveal for Executive Leadership & Showcase
+    (function () {
+      var revealElements = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.12 });
+        revealElements.forEach(function(el) { observer.observe(el); });
+      } else {
+        revealElements.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+    })();
+
+    function toggleDrawer(open) {
+      var drawer = document.getElementById('atelier-drawer');
+      var overlay = document.getElementById('drawer-overlay');
+      if (!drawer || !overlay) return;
+      if (open) {
+        drawer.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // URBAIN Stripe Direct Click Navigation
+    function handleUrbainStripeClick(e) {
+      if (e.target.closest('a[href^="tel"], a[href^="https://wa.me"]')) {
+        return;
+      }
+      window.location.href = 'urbain.html';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        toggleDrawer(false);
+        closeRFQ();
+      }
+    });
+
+    // Master Leather Formulations Tab Switcher (15 Grades across 5 Catalog Pages)
+        // Master Leather Formulations Tab Switcher (15 Grades across 5 Catalog Pages)
+    // Written in authentic artisan craftsman & master tanner language
+        // Comprehensive Master Leather Formulations Ledger (15 Grades across 5 Sets)
+    // Tanned & Engineered in Hazaribagh, Dhaka to ISO, REACH & LWG Standards
+    const LEATHER_SETS = [
+      {
+        page: 43,
+        sub: "HAZARIBAGH ATELIER · FORMULATION SET 01",
+        title: "Printed, Aniline & Brushed Leathers",
+        badge: "REACH Annex XVII & AZO-Free",
+        leathers: [
+          {
+            name: "1. Printed Leather",
+            code: "STYLE: RL6PL2301",
+            desc: "Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and shrugs off everyday scuffs and abrasion.",
+            sub: "1.2 – 1.4 mm",
+            temper: "Medium-Firm Hand",
+            tensile: "> 220 N/cm² (ISO 3376)",
+            tear: "> 45 N (ISO 3377-2)",
+            flex: "50,000 Cycles Bally",
+            rub: "Dry 500+ / Wet 200+ (ISO 11640)",
+            app: "Structured Executive Briefcases, Hard-Shell Totes & Organizers"
+          },
+          {
+            name: "2. Aniline Leather",
+            code: "STYLE: RL6AL2302",
+            desc: "Drum-dyed straight through with transparent organic oils—zero plastic spray or heavy cover. Open-pore grain breathes freely and develops a magnificent bespoke patina.",
+            sub: "1.1 – 1.3 mm",
+            temper: "Buttery Soft Pliable",
+            tensile: "> 165 N/cm² (ISO 3376)",
+            tear: "> 35 N (ISO 3377-2)",
+            flex: "100,000 Cycles Bally",
+            rub: "Dry 300+ / Wet 100+ (ISO 11640)",
+            app: "URBAIN Runway Outerwear, Bespoke Vests & Driving Gloves"
+          },
+          {
+            name: "3. Brushed Leather",
+            code: "STYLE: RL6BL2303",
+            desc: "Grain lightly buffed by hand across oscillating wheels and sealed with natural carnauba wax. Leaves a refined satin sheen that diffuses boardroom glare.",
+            sub: "1.3 – 1.5 mm",
+            temper: "Balanced Firm Hand",
+            tensile: "> 195 N/cm² (ISO 3376)",
+            tear: "> 42 N (ISO 3377-2)",
+            flex: "60,000 Cycles Bally",
+            rub: "Dry 500+ / Wet 250+ (ISO 11640)",
+            app: "Dress Belts, Bifold Wallets & Hand-Stitched Executive Goods"
+          }
+        ]
+      },
+      {
+        page: 44,
+        sub: "HAZARIBAGH ATELIER · FORMULATION SET 02",
+        title: "Patent, Pigmented & Nubuck Leathers",
+        badge: "REACH Annex XVII & Chrome-Free",
+        leathers: [
+          {
+            name: "1. Patent Leather",
+            code: "STYLE: RL6PL2304",
+            desc: "Coated with a crystal-clear mirror-gloss polyurethane lacquer. Completely waterproof and stain-impervious, formulated to flex without micro-cracking.",
+            sub: "1.1 – 1.3 mm",
+            temper: "Resilient Spring",
+            tensile: "> 210 N/cm² (ISO 3376)",
+            tear: "> 40 N (ISO 3377-2)",
+            flex: "50,000 Cycles Bally",
+            rub: "Dry 1,000+ / Wet 500+ (ISO 11640)",
+            app: "Evening Clutches, Runway Trims & High-Gloss Accent Panels"
+          },
+          {
+            name: "2. Pigmented Leather",
+            code: "STYLE: RL6PL2305",
+            desc: "Finished with cross-linked mineral pigments for uniform color consistency across 10,000+ unit production runs. Maximum UV colorfastness and wipe-clean maintenance.",
+            sub: "1.2 – 1.4 mm",
+            temper: "Balanced Hand",
+            tensile: "> 230 N/cm² (ISO 3376)",
+            tear: "> 50 N (ISO 3377-2)",
+            flex: "80,000 Cycles Bally",
+            rub: "Dry 1,000+ / Wet 500+ (ISO 11640)",
+            app: "High-Traffic Corporate Portfolios, Diplomatic Folios & Tech Cases"
+          },
+          {
+            name: "3. Nubuck Leather",
+            code: "STYLE: RL6NL2306",
+            desc: "Top-grain cowhide snuffed with fine diamond abrasive to produce a dense velvet nap. Immersion-treated for hydrophobic water repellency without compromising breathability.",
+            sub: "1.3 – 1.5 mm",
+            temper: "Soft & Supple",
+            tensile: "> 185 N/cm² (ISO 3376)",
+            tear: "> 38 N (ISO 3377-2)",
+            flex: "70,000 Cycles Bally",
+            rub: "Dry 250+ / Wet 80+ (ISO 11640)",
+            app: "Casual Luxury Weekenders, Artisan Backpacks & Padded Collar Linings"
+          }
+        ]
+      },
+      {
+        page: 45,
+        sub: "HAZARIBAGH ATELIER · FORMULATION SET 03",
+        title: "Laminated, Suede & Milled Leathers",
+        badge: "LWG Silver Certified Sourcing",
+        leathers: [
+          {
+            name: "1. Laminated Leather",
+            code: "STYLE: RL6LL2307",
+            desc: "Bovine hide thermal-bonded with reflective champagne gold and metallic polymer foils. Engineered with high-adhesion interlayers to prevent flex delamination.",
+            sub: "1.0 – 1.2 mm",
+            temper: "Flexible Sheen",
+            tensile: "> 175 N/cm² (ISO 3376)",
+            tear: "> 35 N (ISO 3377-2)",
+            flex: "40,000 Cycles Bally",
+            rub: "Dry 400+ / Wet 150+ (ISO 11640)",
+            app: "Couture Edge Piping, Metallic Trims & Limited Runway Accents"
+          },
+          {
+            name: "2. Suede Leather",
+            code: "STYLE: RL6SL2308",
+            desc: "Under-split hide buffed into a silky velvet velour. Deeply absorbs organic dyestuffs for intense, lightfast coloration that stays supple.",
+            sub: "1.2 – 1.4 mm",
+            temper: "Silky Velour",
+            tensile: "> 160 N/cm² (ISO 3376)",
+            tear: "> 40 N (ISO 3377-2)",
+            flex: "80,000 Cycles Bally",
+            rub: "Dry 200+ / Wet 50+ (ISO 11640)",
+            app: "Ultra-Luxury Bag Linings, Watch Rolls, Valet Trays & Overshirts"
+          },
+          {
+            name: "3. Milled Leather",
+            code: "STYLE: RL6ML2309",
+            desc: "Tumbled in dry wooden drums for 8 continuous hours. Breaks the grain fibers into a rich pebble texture with relaxed, slouchy drape.",
+            sub: "1.4 – 1.6 mm",
+            temper: "Supple Broken-In",
+            tensile: "> 210 N/cm² (ISO 3376)",
+            tear: "> 48 N (ISO 3377-2)",
+            flex: "100,000 Cycles Bally",
+            rub: "Dry 500+ / Wet 200+ (ISO 11640)",
+            app: "Everyday Slouch Totes, Messenger Bags & Soft-Structure Duffles"
+          }
+        ]
+      },
+      {
+        page: 46,
+        sub: "HAZARIBAGH ATELIER · FORMULATION SET 04",
+        title: "Pull-Up, Split & Vintage Leathers",
+        badge: "Organic Wax Immersion",
+        leathers: [
+          {
+            name: "1. Pull-Up Leather",
+            code: "STYLE: RL6PL2310",
+            desc: "Impregnated under heat with melted beef tallow and micro-crystalline waxes. Bending or pulling causes the oils to migrate, creating a dynamic marbled color burst.",
+            sub: "1.6 – 1.8 mm",
+            temper: "Rich Waxy Pliable",
+            tensile: "> 240 N/cm² (ISO 3376)",
+            tear: "> 55 N (ISO 3377-2)",
+            flex: "60,000 Cycles Bally",
+            rub: "Dry 400+ / Wet 150+ (ISO 11640)",
+            app: "Heavy Heritage Travel Duffles, Diplomatic Portfolios & Heavy Belts"
+          },
+          {
+            name: "2. Split Leather",
+            code: "STYLE: RL6SL2311",
+            desc: "Dense lower reticular corium hide treated with high-abrasion resin coatings. Exceptionally rigid and tear-resistant for heavy load structural supports.",
+            sub: "1.4 – 1.6 mm",
+            temper: "Rigid Structural",
+            tensile: "> 220 N/cm² (ISO 3376)",
+            tear: "> 52 N (ISO 3377-2)",
+            flex: "50,000 Cycles Bally",
+            rub: "Dry 600+ / Wet 300+ (ISO 11640)",
+            app: "Bag Bottom Reinforcements, Structural Gussets & Industrial Tool Rolls"
+          },
+          {
+            name: "3. Vintage Leather",
+            code: "STYLE: RL6VL2312",
+            desc: "Tumbled with antique wash treatments and hand-burnished with dark wax creams. Provides that authentic, storied vintage look straight off the crafting bench.",
+            sub: "1.3 – 1.5 mm",
+            temper: "Distressed Waxed",
+            tensile: "> 200 N/cm² (ISO 3376)",
+            tear: "> 45 N (ISO 3377-2)",
+            flex: "70,000 Cycles Bally",
+            rub: "Dry 450+ / Wet 200+ (ISO 11640)",
+            app: "Aviator Flight Bombers, Cafe Racers & Executive Travel Folios"
+          }
+        ]
+      },
+      {
+        page: 47,
+        sub: "HAZARIBAGH ATELIER · FORMULATION SET 05",
+        title: "Nappa, Crust & Lining Leathers",
+        badge: "ISO 9001:2015 & REACH Certified",
+        leathers: [
+          {
+            name: "1. Nappa Leather",
+            code: "STYLE: RL6NL2313",
+            desc: "Full-grain lambskin and lightweight calf drum-tanned with rich fat liquors. Unbelievably soft, feather-light, and molds effortlessly to the body.",
+            sub: "0.8 – 1.0 mm",
+            temper: "Feather-Soft Drape",
+            tensile: "> 145 N/cm² (ISO 3376)",
+            tear: "> 30 N (ISO 3377-2)",
+            flex: "100,000 Cycles Bally",
+            rub: "Dry 500+ / Wet 200+ (ISO 11640)",
+            app: "URBAIN Couture Jackets, Slim Cardholders & Luxury Pocket Trim"
+          },
+          {
+            name: "2. Crust Leather",
+            code: "STYLE: RL6CL2314",
+            desc: "Naturally drum-tanned and air-dried with zero top coat. Absorbent surface is specifically engineered for custom hand-painting, artisanal patina burnishing, or bespoke dye batches.",
+            sub: "1.2 – 1.4 mm",
+            temper: "Natural Firm",
+            tensile: "> 200 N/cm² (ISO 3376)",
+            tear: "> 45 N (ISO 3377-2)",
+            flex: "50,000 Cycles Bally",
+            rub: "Unfinished Raw Crust",
+            app: "Artisan Cobbler Footwear, Hand-Patina Goods & Bespoke Custom Dye Batches"
+          },
+          {
+            name: "3. Lining Leather",
+            code: "STYLE: RL6LL2315",
+            desc: "Ultra-thin calf and goat hide tanned for sweat resistance (ISO 11641 Grade 4-5) and colorfastness. Protects personal contents inside bags and pockets without adding bulk.",
+            sub: "0.6 – 0.8 mm",
+            temper: "Thin & Silky",
+            tensile: "> 120 N/cm² (ISO 3376)",
+            tear: "> 25 N (ISO 3377-2)",
+            flex: "80,000 Cycles Bally",
+            rub: "Dry 600+ / Wet 350+ (ISO 11640)",
+            app: "Wallet Interior Billfolds, Handbag Liners & Keepsake Jewelry Chests"
+          }
+        ]
+      }
+    ];
+
+        function switchLeatherSet(index) {
+      const data = LEATHER_SETS[index];
+      if (!data) return;
+
+      // Update Tab buttons
+      const tabBtns = document.querySelectorAll(".mat-tab-btn-5");
+      tabBtns.forEach((btn, i) => {
+        if (i === index) btn.classList.add("active");
+        else btn.classList.remove("active");
+      });
+
+      // Update Left Scan Image
+      const scanImg = document.getElementById("mat-scan-img");
+      const scanTag = document.getElementById("scan-catalog-tag");
+      if (scanImg) {
+        scanImg.style.opacity = "0.3";
+        setTimeout(() => {
+          scanImg.src = "extracted_assets/leather_swatches/page_hires_" + data.page + ".png";
+          scanImg.style.opacity = "1";
+        }, 150);
+      }
+      if (scanTag) {
+        scanTag.innerText = "AUTHENTIC MASTER TANNERY ARCHIVE · SPECIFICATION " + (index + 1);
+      }
+
+      // Update Right Spec Header
+      const subEl = document.getElementById("spec-header-sub");
+      const titleEl = document.getElementById("spec-header-title");
+      if (subEl) subEl.innerText = data.sub;
+      if (titleEl) titleEl.innerText = data.title;
+
+      // Update 3 Leathers List (Safe DOM Construction — Zero innerHTML)
+      const listEl = document.getElementById("spec-leathers-list");
+      if (listEl) {
+        listEl.textContent = "";
+        data.leathers.forEach((l) => {
+          const entry = document.createElement("div");
+          entry.className = "dossier-entry";
+          entry.style.cssText = "padding-bottom: 0.55rem; margin-bottom: 0.55rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);";
+
+          const topRow = document.createElement("div");
+          topRow.style.cssText = "display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;";
+          const h4 = document.createElement("h4");
+          h4.style.cssText = "font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;";
+          h4.textContent = l.name;
+          const codeSp = document.createElement("span");
+          codeSp.style.cssText = "font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;";
+          codeSp.textContent = "[" + l.code + "]";
+          topRow.appendChild(h4);
+          topRow.appendChild(codeSp);
+
+          const descP = document.createElement("p");
+          descP.style.cssText = "font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;";
+          descP.textContent = l.desc;
+
+          const metricsBox = document.createElement("div");
+          metricsBox.style.cssText = "background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;";
+          [
+            ["THICKNESS:", l.sub, "#141517"],
+            ["TEMPER:", l.temper, "#141517"],
+            ["TENSILE:", l.tensile || "> 180 N/cm²", "var(--forest)"],
+            ["TEAR:", l.tear || "> 35 N", "var(--forest)"]
+          ].forEach((m) => {
+            const d = document.createElement("div");
+            const k = document.createElement("span");
+            k.style.cssText = "color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;";
+            k.textContent = m[0] + " ";
+            const v = document.createElement("strong");
+            v.style.color = m[2];
+            v.textContent = m[1];
+            d.appendChild(k);
+            d.appendChild(v);
+            metricsBox.appendChild(d);
+          });
+
+          const appRow = document.createElement("div");
+          appRow.style.cssText = "margin-top: 0.35rem; font-size: 0.72rem; color: #666;";
+          const appLbl = document.createElement("span");
+          appLbl.style.cssText = "font-style: italic; color: #888;";
+          appLbl.textContent = "Target Application: ";
+          const appVal = document.createElement("strong");
+          appVal.style.cssText = "color: #141517; font-weight: 600;";
+          appVal.textContent = l.app;
+          appRow.appendChild(appLbl);
+          appRow.appendChild(appVal);
+
+          entry.appendChild(topRow);
+          entry.appendChild(descP);
+          entry.appendChild(metricsBox);
+          entry.appendChild(appRow);
+          listEl.appendChild(entry);
+        });
+      }
+    }
+  </script>
+
+<script>
+// Morphing Sticky Header: Collapses crest and pins wordmark on scroll
+(function() {
+  function handleHeaderScroll() {
+    var header = document.getElementById('site-header');
+    if (!header) return;
+    var scrollY = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || 0;
+    header.classList.toggle('scrolled', scrollY > 25);
+  }
+  window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+  document.addEventListener('scroll', handleHeaderScroll, { passive: true });
+  handleHeaderScroll();
+})();
+</script>
+</body>
+</html>

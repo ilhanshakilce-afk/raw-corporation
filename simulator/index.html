@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RAW Corporation &amp; URBAIN — Multi-Device Responsive Simulator</title>
+
+  <!-- Official Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="../raw_crest_charcoal.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../raw_favicon_32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../raw_favicon_180.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Simulator Styles -->
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. TOP CONTROL BAR (Zero-Overflow 3-Tier Glassmorphism Architecture)
+       ========================================================================= -->
+  <header class="simulator-header">
+    <!-- ROW 1: Brand, Quick Viewport Actions, Scale Presets & Custom URL -->
+    <div class="header-top-row">
+      <div class="brand-suite">
+        <a href="../index.html" class="brand-badge" title="Return to RAW Corporation Atelier">
+          <img src="../raw_master_gold.svg" alt="RAW Corporation" class="brand-badge-logo">
+          <span class="brand-badge-title">Simulator</span>
+        </a>
+        <span class="brand-badge-sub">Device Viewport Engine</span>
+      </div>
+
+      <div class="toolbar-controls-right">
+        <!-- Quick Action Controls -->
+        <div class="quick-actions-bar">
+          <button type="button" id="btn-rotate" class="action-pill-btn" title="Rotate Orientation (Press R)">
+            <span>🔄</span>
+            <span>Rotate</span>
+          </button>
+
+          <button type="button" id="btn-frames" class="action-pill-btn active" title="Toggle Hardware Frame (Press F)">
+            <span>🖼️</span>
+            <span>Frame</span>
+          </button>
+
+          <button type="button" id="btn-dual" class="action-pill-btn" title="Toggle Dual Device Comparison (Press D)">
+            <span>🔲</span>
+            <span>Dual Compare</span>
+          </button>
+
+          <button type="button" id="btn-reload" class="action-pill-btn" title="Reload Simulated Webpage">
+            <span>↻</span>
+            <span>Refresh</span>
+          </button>
+
+          <button type="button" id="btn-open-tab" class="action-pill-btn" title="Open Current Simulated Page in Full Browser Tab">
+            <span>↗</span>
+            <span>Full Page</span>
+          </button>
+        </div>
+
+        <!-- Scale & Zoom Preset Group -->
+        <div class="scale-selector-group" aria-label="Zoom Scale">
+          <button type="button" class="scale-btn active" data-scale="fit" title="Fit to Available Screen (Press 0)">Fit</button>
+          <button type="button" class="scale-btn" data-scale="0.5" title="Scale to 50%">50%</button>
+          <button type="button" class="scale-btn" data-scale="0.67" title="Scale to 67%">67%</button>
+          <button type="button" class="scale-btn" data-scale="0.75" title="Scale to 75%">75%</button>
+          <button type="button" class="scale-btn" data-scale="1.0" title="Full 100% Size">100%</button>
+        </div>
+
+        <!-- Custom URL Input Form -->
+        <form id="custom-url-form" class="custom-url-box">
+          <input type="text" id="custom-url-input" class="custom-url-input" placeholder="Local path (e.g. ../urbain.html)" value="../urbain.html" aria-label="Simulated local path">
+          <button type="submit" class="custom-url-go-btn">Load ↗</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ROW 2: Horizontally Scrollable Page Selector Strip (Zero Clipping) -->
+    <nav class="page-selector-row" aria-label="Simulated Pages">
+      <span class="shelf-label">Pages:</span>
+      <div class="page-selector-group">
+        <button type="button" class="page-tab-btn active" data-url="../urbain.html">✨ URBAIN Home</button>
+        <button type="button" class="page-tab-btn" data-url="../index.html">🏠 RAW Corp</button>
+        <button type="button" class="page-tab-btn" data-url="../bags.html">💼 Gent Bags</button>
+        <button type="button" class="page-tab-btn" data-url="../women.html">👩 Muse</button>
+        <button type="button" class="page-tab-btn" data-url="../professionals.html">💼 Professionals</button>
+        <button type="button" class="page-tab-btn" data-url="../backpacks.html">🎒 Bagpack</button>
+        <button type="button" class="page-tab-btn" data-url="../accessories.html">👛 Accessories</button>
+        <button type="button" class="page-tab-btn" data-url="../product.html?item=amara">🔍 Product Page</button>
+        <button type="button" class="page-tab-btn" data-url="../checkout.html">🛍️ Checkout</button>
+        <button type="button" class="page-tab-btn" data-url="../account.html">👤 My Account</button>
+        <button type="button" class="page-tab-btn" data-url="../palettes.html">🎨 15 Palettes</button>
+        <button type="button" class="page-tab-btn" data-url="../admin.html">🛡️ Admin POS</button>
+      </div>
+    </nav>
+
+    <!-- ROW 3: Hardware Device Selection Shelf -->
+    <div class="device-shelf-row" aria-label="Select Target Device">
+      <span class="shelf-label">Apple Phones:</span>
+      <button type="button" class="device-btn apple-device active" data-device="iphone16pro">
+        <span class="brand-icon"></span>
+        <span>iPhone 16 Pro</span>
+        <span class="device-meta-badge">393 × 852</span>
+      </button>
+      <button type="button" class="device-btn apple-device" data-device="iphone16promax">
+        <span class="brand-icon"></span>
+        <span>iPhone 16 Pro Max</span>
+        <span class="device-meta-badge">430 × 932</span>
+      </button>
+
+      <span class="shelf-label" style="margin-left: 0.45rem;">Android:</span>
+      <button type="button" class="device-btn samsung-device" data-device="samsungs24ultra">
+        <span class="brand-icon" style="color: var(--accent-samsung);">S</span>
+        <span>Galaxy S24 Ultra</span>
+        <span class="device-meta-badge">412 × 915</span>
+      </button>
+      <button type="button" class="device-btn samsung-device" data-device="samsungs24">
+        <span class="brand-icon" style="color: var(--accent-samsung);">S</span>
+        <span>Galaxy S24</span>
+        <span class="device-meta-badge">360 × 780</span>
+      </button>
+      <button type="button" class="device-btn google-device" data-device="pixel8pro">
+        <span class="brand-icon" style="color: var(--accent-google);">G</span>
+        <span>Pixel 8/9 Pro</span>
+        <span class="device-meta-badge">412 × 924</span>
+      </button>
+      <button type="button" class="device-btn google-device" data-device="pixel8a">
+        <span class="brand-icon" style="color: var(--accent-google);">G</span>
+        <span>Pixel 8a</span>
+        <span class="device-meta-badge">393 × 851</span>
+      </button>
+
+      <span class="shelf-label" style="margin-left: 0.45rem;">Tablets:</span>
+      <button type="button" class="device-btn apple-device" data-device="ipadpro11">
+        <span class="brand-icon"></span>
+        <span>iPad Pro 11"</span>
+        <span class="device-meta-badge">834 × 1194</span>
+      </button>
+      <button type="button" class="device-btn apple-device" data-device="ipadmini">
+        <span class="brand-icon"></span>
+        <span>iPad Mini</span>
+        <span class="device-meta-badge">744 × 1133</span>
+      </button>
+      <button type="button" class="device-btn samsung-device" data-device="galaxytabs9">
+        <span class="brand-icon" style="color: var(--accent-samsung);">S</span>
+        <span>Galaxy Tab S9</span>
+        <span class="device-meta-badge">800 × 1280</span>
+      </button>
+      <button type="button" class="device-btn samsung-device" data-device="galaxytabs9ultra">
+        <span class="brand-icon" style="color: var(--accent-samsung);">S</span>
+        <span>Tab S9 Ultra</span>
+        <span class="device-meta-badge">1100 × 1760</span>
+      </button>
+
+      <!-- Secondary Device Selector (Visible when Dual Compare is enabled) -->
+      <label id="secondary-device-picker" class="secondary-picker-wrap" style="display: none;">
+        <span class="shelf-label" style="margin-left: 0.45rem;">Compare With:</span>
+        <select id="secondary-device-select" class="secondary-device-select" aria-label="Secondary comparison device">
+          <option value="samsungs24ultra" selected>Galaxy S24 Ultra (412×915)</option>
+          <option value="iphone16pro">iPhone 16 Pro (393×852)</option>
+          <option value="iphone16promax">iPhone 16 Pro Max (430×932)</option>
+          <option value="samsungs24">Galaxy S24 (360×780)</option>
+          <option value="pixel8pro">Pixel 8/9 Pro (412×924)</option>
+          <option value="pixel8a">Pixel 8a (393×851)</option>
+          <option value="ipadpro11">iPad Pro 11" (834×1194)</option>
+          <option value="ipadmini">iPad Mini (744×1133)</option>
+          <option value="galaxytabs9">Galaxy Tab S9 (800×1280)</option>
+          <option value="galaxytabs9ultra">Tab S9 Ultra (1100×1760)</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. SIMULATOR WORKSPACE CANVAS (Dead-Center Bounding Architecture)
+       ========================================================================= -->
+  <main id="simulator-workspace" class="simulator-workspace">
+    <div id="stage-scaler" class="stage-scaler">
+      <div id="devices-stage" class="devices-stage">
+
+        <!-- Primary Device Chassis -->
+        <div id="primary-chassis" class="device-chassis">
+          <div class="device-frame">
+            <div class="device-screen-box">
+              <iframe class="device-iframe" title="Primary Simulated Screen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="device-chassis-label">
+            <strong class="device-label-title">iPhone 16 Pro</strong>
+            <span class="device-label-meta">393 × 852 px • DPR: 3x</span>
+          </div>
+        </div>
+
+        <!-- Secondary Device Chassis (Dual Comparison Mode) -->
+        <div id="secondary-chassis" class="device-chassis" style="display: none;">
+          <div class="device-frame">
+            <div class="device-screen-box">
+              <iframe class="device-iframe" title="Secondary Simulated Screen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="device-chassis-label">
+            <strong class="device-label-title">Samsung Galaxy S24 Ultra</strong>
+            <span class="device-label-meta">412 × 915 px • DPR: 3.5x</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       3. BOTTOM STATUS & METRICS FOOTER
+       ========================================================================= -->
+  <footer class="simulator-footer">
+    <div class="status-left">
+      <div class="status-item">
+        <span>Active Device:</span>
+        <strong id="metric-device" class="status-badge-gold">iPhone 16 Pro</strong>
+      </div>
+      <div class="status-item">
+        <span>Viewport:</span>
+        <strong id="metric-viewport">393 × 852 px</strong>
+      </div>
+      <div class="status-item">
+        <span>Orientation:</span>
+        <strong id="metric-orientation">Portrait</strong>
+      </div>
+      <div class="status-item">
+        <span>Scale:</span>
+        <strong id="metric-scale">100%</strong>
+      </div>
+      <div class="status-item">
+        <span>DPR:</span>
+        <strong id="metric-dpr">3x</strong>
+      </div>
+    </div>
+
+    <div class="status-right">
+      <span class="status-hint">Shortcuts: <strong>[R]</strong> Rotate · <strong>[F]</strong> Frame · <strong>[D]</strong> Dual Compare · <strong>[0]</strong> Fit Screen</span>
+    </div>
+  </footer>
+
+  <!-- Simulator Engine Script -->
+  <script src="simulator.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# macOS & OS Junk
+.DS_Store
+Thumbs.db
+
+# Private Customer & Order Database / Secrets (NEVER PUSH TO GITHUB)
+.private_data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+
+# Python Cache
+__pycache__/
+*.pyc
