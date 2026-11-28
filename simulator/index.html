@@ -8,9 +8,9 @@
   <title>RAW Corporation &amp; URBAIN — Multi-Device Responsive Simulator</title>
 
   <!-- Official Favicon Suite -->
-  <link rel="icon" type="image/svg+xml" href="../raw_crest_charcoal.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="../raw_favicon_32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../raw_favicon_180.png">
+  <link rel="icon" type="image/svg+xml" href="../raw_favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../raw_favicon_32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../raw_favicon_180.png?v=2">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,7 +76,7 @@
 
         <!-- Custom URL Input Form -->
         <form id="custom-url-form" class="custom-url-box">
-          <input type="text" id="custom-url-input" class="custom-url-input" placeholder="Local path (e.g. ../urbain.html)" value="../urbain.html" aria-label="Simulated local path">
+          <input type="text" id="custom-url-input" class="custom-url-input" placeholder="Local path (e.g. ../index.html)" value="../index.html" aria-label="Simulated local path">
           <button type="submit" class="custom-url-go-btn">Load ↗</button>
         </form>
       </div>
@@ -86,18 +86,15 @@
     <nav class="page-selector-row" aria-label="Simulated Pages">
       <span class="shelf-label">Pages:</span>
       <div class="page-selector-group">
-        <button type="button" class="page-tab-btn active" data-url="../urbain.html">✨ URBAIN Home</button>
-        <button type="button" class="page-tab-btn" data-url="../index.html">🏠 RAW Corp</button>
-        <button type="button" class="page-tab-btn" data-url="../bags.html">💼 Gent Bags</button>
-        <button type="button" class="page-tab-btn" data-url="../women.html">👩 Muse</button>
-        <button type="button" class="page-tab-btn" data-url="../professionals.html">💼 Professionals</button>
-        <button type="button" class="page-tab-btn" data-url="../backpacks.html">🎒 Bagpack</button>
-        <button type="button" class="page-tab-btn" data-url="../accessories.html">👛 Accessories</button>
-        <button type="button" class="page-tab-btn" data-url="../product.html?item=amara">🔍 Product Page</button>
-        <button type="button" class="page-tab-btn" data-url="../checkout.html">🛍️ Checkout</button>
-        <button type="button" class="page-tab-btn" data-url="../account.html">👤 My Account</button>
-        <button type="button" class="page-tab-btn" data-url="../palettes.html">🎨 15 Palettes</button>
-        <button type="button" class="page-tab-btn" data-url="../admin.html">🛡️ Admin POS</button>
+        <button type="button" class="page-tab-btn active" data-url="../index.html">🏠 RAW Corp</button>
+        <button type="button" class="page-tab-btn" data-url="../index.html#collection">👜 Collections</button>
+        <button type="button" class="page-tab-btn" data-url="../index.html#about-ceo">👔 Founder &amp; CEO</button>
+        <button type="button" class="page-tab-btn" data-url="../index.html#urbain-suite">🌿 URBAIN Section</button>
+        <button type="button" class="page-tab-btn" data-url="../index.html#materials">🧬 15 Leather Grades</button>
+        <button type="button" class="page-tab-btn" data-url="../index.html#clientele">🏛 Clientele</button>
+        <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="page-tab-btn" style="text-decoration: none;">✨ urbain.com.bd ↗</a>
+        <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" class="page-tab-btn" style="text-decoration: none;">💼 URBAIN Bags ↗</a>
+        <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="page-tab-btn" style="text-decoration: none;">👛 URBAIN Accessories ↗</a>
       </div>
     </nav>
 
@@ -189,7 +186,7 @@
         <div id="primary-chassis" class="device-chassis">
           <div class="device-frame">
             <div class="device-screen-box">
-              <iframe class="device-iframe" title="Primary Simulated Screen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals" allowfullscreen></iframe>
+              <iframe class="device-iframe" title="Primary Simulated Screen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation allow-top-navigation-by-user-activation allow-modals" allowfullscreen></iframe>
             </div>
           </div>
           <div class="device-chassis-label">
@@ -202,7 +199,7 @@
         <div id="secondary-chassis" class="device-chassis" style="display: none;">
           <div class="device-frame">
             <div class="device-screen-box">
-              <iframe class="device-iframe" title="Secondary Simulated Screen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals" allowfullscreen></iframe>
+              <iframe class="device-iframe" title="Secondary Simulated Screen" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation allow-top-navigation-by-user-activation allow-modals" allowfullscreen></iframe>
             </div>
           </div>
           <div class="device-chassis-label">
@@ -248,6 +245,6 @@
   </footer>
 
   <!-- Simulator Engine Script -->
-  <script src="simulator.js?v=2"></script>
+  <script src="simulator.js?v=3"></script>
 </body>
 </html>

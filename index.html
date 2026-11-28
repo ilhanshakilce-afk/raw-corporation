@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <title>RAW Corporation: Haute Leather Atelier &amp; Global Luxury Manufacturer</title>
   <meta name="description" content="RAW Corporation &amp; URBAIN: Master tanners and OEM/ODM leather goods manufacturers in Dhaka, Bangladesh. Partner to global luxury brands, retail powerhouses, and Fortune 500 institutions.">
   
-  <!-- RAW Corporation Official Favicon Suite (Replaces Browser Default Globe Icon) -->
-  <link rel="icon" type="image/svg+xml" href="raw_crest_charcoal.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="raw_favicon_32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="raw_favicon_48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="raw_favicon_192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="raw_favicon_180.png">
-  <link rel="shortcut icon" href="favicon.ico">
+  <!-- RAW Corporation Official Favicon Suite (High-Contrast White Tile for Light & Dark Browser Tabs) -->
+  <link rel="icon" type="image/svg+xml" href="raw_favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="raw_favicon_32.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="raw_favicon_48.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="raw_favicon_192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="raw_favicon_180.png?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
   
   <!-- Fonts: Satoshi via Fontshare & Playfair Display via Google Fonts -->
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -482,12 +483,13 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 4rem;
-      align-items: center;
+      align-items: end;
     }
     @media (min-width: 1024px) {
       .ceo-grid {
         grid-template-columns: 5fr 7fr;
         gap: 5rem;
+        align-items: end;
       }
     }
     .ceo-photo-plate {
@@ -1004,13 +1006,19 @@
        ABOUT CEO AUTHENTIC FULL PORTRAIT & SOCIAL
        ========================================= */
     .ceo-photo-plate {
-      position: sticky;
-      top: 6rem;
+      position: relative;
+      top: auto;
       background: #FFFFFF;
       border: 1px solid var(--line);
       box-shadow: 0 16px 40px rgba(0,0,0,0.06);
       border-radius: 8px;
       overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    }
+    .ceo-photo-plate:hover {
+      box-shadow: 0 26px 56px rgba(20, 20, 18, 0.15);
+      border-color: var(--gold-deep);
     }
     .ceo-img-container {
       width: 100%;
@@ -1549,13 +1557,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 900px;
     }
     .ceo-img-window-box img {
       width: 100%;
       height: auto;
       object-fit: contain;
       display: block;
-      transition: transform 0.4s ease;
+      transform: scale(1) translateZ(0);
+      transform-origin: center 38%;
+      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    }
+    .ceo-photo-plate:hover .ceo-img-window-box img {
+      transform: scale(1.085) translateZ(0);
     }
 
     /* Uniform Equal-Sized Contact CTA Buttons */
@@ -1873,6 +1888,9 @@
       filter: drop-shadow(0 25px 50px rgba(0,0,0,0.4));
       transition: transform 0.4s ease;
     }
+    .urbain-logo-box a:hover .urbain-master-img {
+      transform: scale(1.02);
+    }
 
   
     /* URBAIN Thematic Gateways Grid */
@@ -2028,10 +2046,11 @@
 
   
     .materials-split-layout {
-      max-width: 1200px;
+      max-width: 1380px;
+      width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 0 !important;
       align-items: stretch;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
@@ -2040,7 +2059,7 @@
       background: #FFFFFF;
     }
     .materials-tabs-5 {
-      max-width: 1200px;
+      max-width: 1380px;
       margin: 0 auto 1.5rem;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -2075,7 +2094,10 @@
     }
 
 
-    /* RAW Handover Contrast & Unified Font Lock (Leaves URBAIN 100% Untouched) */
+  </style>
+  <link rel="stylesheet" href="mobile_responsive.css?v=20261129_v4">
+  <style id="raw-atelier-overrides">
+    /* RAW Handover Contrast & Unified Font Lock (Loaded AFTER mobile_responsive.css so Mobile 100% Matches Desktop) */
     /* 1. Top Header: Crisp White at top -> Direct Translucent Water Glass ("পানি পানি") on scroll */
     body.raw-atelier #site-header {
       background: #FFFFFF !important;
@@ -2159,11 +2181,282 @@
     }
     body.raw-atelier .dossier-entry h4 {
       font-family: "Playfair Display", Georgia, serif !important;
-      font-size: 1.02rem !important;
+      font-size: 1.22rem !important;
       letter-spacing: 0.01em !important;
     }
+    body.raw-atelier #mat-scan-img {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      transform: none !important;
+      transition: opacity 0.25s ease !important;
+    }
+    @media (min-width: 769px) {
+      body.raw-atelier #about-ceo .ceo-grid {
+        align-items: end !important;
+      }
+      body.raw-atelier #about-ceo .ceo-photo-plate {
+        position: relative !important;
+        top: auto !important;
+        margin-bottom: 0 !important;
+      }
+      .ceo-mobile-only-eyebrow,
+      .ceo-mobile-caption-text,
+      .ceo-mobile-social-icons {
+        display: none !important;
+      }
+    }
+
+    /* 3. Mobile-Specific Handover Refinements (<= 768px) */
+    @media (max-width: 768px) {
+      /* CEO Section: Eyebrow on top -> 1:1.4 Rectangular Photo -> Compact Bar -> 4 Social Logos */
+      body.raw-atelier #about-ceo .ceo-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.35rem !important;
+      }
+      body.raw-atelier .ceo-mobile-only-eyebrow {
+        display: inline-flex !important;
+        margin: 0 auto 0.15rem !important;
+      }
+      body.raw-atelier .ceo-desktop-only-eyebrow,
+      body.raw-atelier .ceo-desktop-caption-text,
+      body.raw-atelier #about-ceo .ceo-social-ledger {
+        display: none !important;
+      }
+      body.raw-atelier #about-ceo .ceo-photo-plate {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        margin-bottom: 0.25rem !important;
+        width: 100% !important;
+      }
+      body.raw-atelier #about-ceo .ceo-img-window-box {
+        width: 100% !important;
+        aspect-ratio: 1 / 1.4 !important;
+        height: auto !important;
+        max-height: none !important;
+        border: 1px solid rgba(20, 20, 18, 0.14) !important;
+        overflow: hidden !important;
+      }
+      body.raw-atelier #about-ceo .ceo-img-window-box img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 18% !important;
+      }
+      body.raw-atelier #about-ceo .ceo-caption-box {
+        margin-top: 0.55rem !important;
+        padding: 0.6rem 0.9rem !important;
+        background: #141517 !important;
+        border: 1px solid rgba(20, 20, 18, 0.16) !important;
+        text-align: center !important;
+      }
+      body.raw-atelier .ceo-mobile-caption-text {
+        display: block !important;
+      }
+      body.raw-atelier .ceo-mobile-caption-name {
+        font-family: "Playfair Display", Georgia, serif !important;
+        font-size: 1.02rem !important;
+        font-weight: 600 !important;
+        color: #FFFFFF !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+      }
+      body.raw-atelier .ceo-mobile-caption-role {
+        font-family: "Satoshi", -apple-system, sans-serif !important;
+        font-size: 0.75rem !important;
+        color: rgba(255, 255, 255, 0.76) !important;
+        line-height: 1.35 !important;
+        margin: 0.15rem 0 0 0 !important;
+      }
+      body.raw-atelier .ceo-mobile-social-icons {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.85rem !important;
+        margin-top: 0.85rem !important;
+      }
+      body.raw-atelier .ceo-mobile-icon-btn {
+        width: 44px !important;
+        height: 44px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #F7F5F0 !important;
+        border: 1px solid rgba(20, 20, 18, 0.14) !important;
+        box-shadow: 0 3px 10px rgba(20, 20, 18, 0.06) !important;
+        transition: transform 0.2s ease !important;
+      }
+      body.raw-atelier .ceo-mobile-icon-btn img {
+        width: 22px !important;
+        height: 22px !important;
+        object-fit: contain !important;
+      }
+
+      /* URBAIN Section Swap: URBAIN Logo Card Moves UP, Banani Studio Moves Below It */
+      body.raw-atelier #urbain-suite .urbain-text-col {
+        display: contents !important;
+      }
+      body.raw-atelier #urbain-suite .urbain-intro-block {
+        order: 1 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+      body.raw-atelier #urbain-suite .urbain-logo-box {
+        order: 2 !important;
+        margin: 0.25rem auto 0.5rem !important;
+      }
+      body.raw-atelier #urbain-suite .urbain-flagship-ledger {
+        order: 3 !important;
+        width: 100% !important;
+        padding-top: 1.35rem !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+      }
+      body.raw-atelier #urbain-suite .urbain-flagship-heading {
+        justify-content: flex-start !important;
+        width: 100% !important;
+      }
+      body.raw-atelier #urbain-suite .urbain-flagship-address {
+        padding-left: 0 !important;
+        text-align: left !important;
+        width: 100% !important;
+      }
+      body.raw-atelier #urbain-suite .urbain-flagship-hotline {
+        padding-left: 0 !important;
+        text-align: center !important;
+        width: 100% !important;
+        margin-top: 0.35rem !important;
+      }
+
+      /* Mobile Footer: Hide Executive Atelier & Keep Only Clean Address at Very Bottom */
+      body.raw-atelier #site-footer .footer-col-executive,
+      body.raw-atelier #site-footer .footer-copyright-left {
+        display: none !important;
+      }
+      body.raw-atelier #site-footer .footer-bottom-ledger {
+        justify-content: center !important;
+        text-align: center !important;
+      }
+
+      /* Pillar Collection CTA Buttons: Crisp Single-Line on All Phones */
+      body.raw-atelier .pillar-card .cta-btn {
+        white-space: nowrap !important;
+        font-size: clamp(0.68rem, 3.05vw, 0.76rem) !important;
+        letter-spacing: 0.08em !important;
+        padding: 0 0.75rem !important;
+      }
+
+      /* Mobile Menu Drawer: Clear Apple/Android Notch, Balanced Items & Single-Line Bottom Contacts */
+      body.raw-atelier #atelier-drawer {
+        padding: max(56px, calc(env(safe-area-inset-top, 0px) + 16px)) 1.1rem max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px)) !important;
+        justify-content: space-between !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding-bottom: 0.85rem !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-brand-sub {
+        display: block !important;
+        font-size: 0.64rem !important;
+        letter-spacing: 0.22em !important;
+        line-height: 1.2 !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-brand-title {
+        font-size: 1.42rem !important;
+        margin: 0.22rem 0 0 !important;
+        line-height: 1.18 !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-close-btn {
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+        flex-shrink: 0 !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-nav-list {
+        gap: clamp(0.44rem, 1.15vh, 0.65rem) !important;
+        margin: 0.85rem 0 !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-nav-item {
+        padding: clamp(0.74rem, 1.3vh, 0.88rem) 0.9rem !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-item-num {
+        margin-right: 0.65rem !important;
+        width: 18px !important;
+        font-size: 0.68rem !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-item-text {
+        font-size: clamp(0.8rem, 3.55vw, 0.94rem) !important;
+        letter-spacing: 0.01em !important;
+        line-height: 1.25 !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-item-urbain-portal {
+        padding: 0.85rem 0.9rem !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-item-urbain-portal .drawer-item-text {
+        font-size: 0.92rem !important;
+        letter-spacing: 0.08em !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-footer {
+        margin-top: auto !important;
+        padding-top: 0.9rem !important;
+        border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-contact-line {
+        font-size: clamp(0.74rem, 3.15vw, 0.82rem) !important;
+        line-height: 1.65 !important;
+        white-space: nowrap !important;
+      }
+      body.raw-atelier #atelier-drawer .drawer-meta-note {
+        margin-top: 0.3rem !important;
+        font-size: clamp(0.63rem, 2.7vw, 0.74rem) !important;
+        line-height: 1.45 !important;
+        white-space: nowrap !important;
+      }
+
+      /* Mobile Master Leather Formulations: Full Uncropped Scan & Clean 2x2 Spec Grid Matching Website */
+      body.raw-atelier #materials .materials-scan-frame {
+        padding: 0.85rem !important;
+      }
+      body.raw-atelier #materials .materials-scan-frame img,
+      body.raw-atelier #materials #mat-scan-img {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none !important;
+        object-fit: contain !important;
+        transform: none !important;
+      }
+      body.raw-atelier #materials #spec-header-title {
+        font-size: 1.38rem !important;
+        line-height: 1.25 !important;
+      }
+      body.raw-atelier #materials #spec-leathers-list > div {
+        padding: 0.95rem 0.9rem !important;
+      }
+      body.raw-atelier #materials #spec-leathers-list h4 {
+        font-family: "Playfair Display", Georgia, serif !important;
+        font-size: 1.08rem !important;
+        line-height: 1.3 !important;
+      }
+      body.raw-atelier #materials #spec-leathers-list p {
+        font-size: 0.84rem !important;
+        line-height: 1.55 !important;
+      }
+      body.raw-atelier #materials #spec-leathers-list div[style*="grid-template-columns"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.45rem 0.65rem !important;
+        font-size: 0.74rem !important;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="mobile_responsive.css?v=20261128_v3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RAW Corporation: Haute Leather Atelier & Global Luxury Manufacturer">
   <meta property="og:description" content="RAW Corporation & URBAIN: Master tanners and OEM/ODM leather goods manufacturers in Dhaka, Bangladesh. Partner to global luxury brands, retail powerhouses, and Fortune 500 institutions.">
@@ -2194,7 +2487,7 @@
 
       <!-- Right: Off-Canvas Drawer Menu Button -->
       <div class="header-right-action">
-        <button class="menu-trigger-btn" onclick="toggleDrawer(true)" aria-label="Open Atelier Menu">
+        <button type="button" class="menu-trigger-btn" aria-label="Open Atelier Menu">
           <span class="menu-trigger-icon">☰</span>
           <span>MENU</span>
         </button>
@@ -2216,11 +2509,11 @@
             Precision.
           </h1>
           <p class="hero-lead">
-            RAW Corporation and its couture label URBAIN engineer international export-grade leather collections, bespoke corporate suites, and precision trims for global fashion retailers and Fortune 500 summits.
+            RAW Corporation and its couture label <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; text-decoration-color: rgba(20, 20, 18, 0.35); text-underline-offset: 3px; font-weight: 600;">URBAIN</a> engineer international export-grade leather collections, bespoke corporate suites, and precision trims for global fashion retailers and Fortune 500 summits.
           </p>
           <div class="hero-cta-group">
             <a href="#collection" class="cta-btn cta-solid-dark">Explore Master Collections <span class="arrow">→</span></a>
-            <a href="urbain.html" class="cta-btn cta-ghost-dark">Enter URBAIN Maison <span class="arrow">→</span></a>
+            <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost-dark">Enter URBAIN Maison <span class="arrow">→</span></a>
           </div>
           <dl class="hero-facts-ledger">
             <div>
@@ -2291,78 +2584,84 @@
         </p>
 
         <div class="pillar-grid">
-          <!-- Pillar 1: Bags -->
-          <article class="pillar-card">
+          <!-- Pillar 1: Bags (Direct to Live URBAIN Bags Collection) -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/men-1" style="cursor: pointer;">
             <div class="pillar-img-box">
-              <img src="./portfolio_p5_bags.png" alt="Leather Bags Collection" class="pillar-full-img">
+              <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p5_bags.png" alt="Leather Bags Collection" class="pillar-full-img">
+              </a>
             </div>
             <div class="pillar-content">
               <span class="pillar-tag">Master Leathercraft</span>
-              <h3 class="pillar-title">URBAIN Leather Bags</h3>
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">URBAIN Leather Bags</a></h3>
               <p class="pillar-desc">
                 Executive briefcases, commuter backpacks, diplomatic messengers, weekend duffles, and designer totes. Engineered in full-grain cowhide pull-up with solid brass hardware.
               </p>
               <div>
-                <a href="bags.html" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
+                <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
                   Enter Bags Collection <span class="arrow">→</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- Pillar 2: URBAIN Jackets & Couture Collection (URBAIN Signature Green) -->
-          <article class="pillar-card pillar-card-forest" onclick="if(!event.target.closest('a')) window.location.href='urbain.html'" style="cursor: pointer;">
+          <!-- Pillar 2: URBAIN Jackets & Couture Collection (Direct to Live URBAIN Main Website) -->
+          <article class="pillar-card pillar-card-forest" data-urbain-url="https://www.urbain.com.bd/" style="cursor: pointer;">
             <div class="pillar-img-box pillar-img-box-forest">
-              <a href="urbain.html" style="display:block; width:100%; height:100%;">
+              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
                 <img src="./portfolio_p24_jackets.png" alt="URBAIN Couture Leather Collection" class="pillar-full-img">
               </a>
             </div>
             <div class="pillar-content">
               <span class="pillar-tag" style="color: var(--gold);">URBAIN Haute Couture / Runway Maison</span>
-              <h3 class="pillar-title" style="color: #FFFFFF;">URBAIN Couture Leather</h3>
+              <h3 class="pillar-title" style="color: #FFFFFF;"><a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">URBAIN Couture Leather</a></h3>
               <p class="pillar-desc" style="color: var(--on-dark-muted);">
                 Runway outerwear, tailored blazers, and handcrafted luxury leather goods. Handcrafted from drum-dyed sheepskin nappa and full-grain bovine hides.
               </p>
               <div>
-                <a href="urbain.html" class="cta-btn cta-solid-gold pillar-cta-btn" style="width: 100%; justify-content: center; text-align: center; white-space: nowrap;">
+                <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-gold pillar-cta-btn" style="width: 100%; justify-content: center; text-align: center; white-space: nowrap;">
                   <span>Enter URBAIN Collection <span class="arrow">→</span></span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- Pillar 3: Wallets -->
-          <article class="pillar-card">
+          <!-- Pillar 3: Wallets (Direct to Live URBAIN Accessories Page) -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/accessories" style="cursor: pointer;">
             <div class="pillar-img-box">
-              <img src="./portfolio_p26_wallets.png" alt="Artisan Wallets and Small Leather Goods" class="pillar-full-img">
+              <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p26_wallets.png" alt="Artisan Wallets and Small Leather Goods" class="pillar-full-img">
+              </a>
             </div>
             <div class="pillar-content">
               <span class="pillar-tag">Small Leather Goods</span>
-              <h3 class="pillar-title">URBAIN Artisan Wallets</h3>
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">URBAIN Artisan Wallets</a></h3>
               <p class="pillar-desc">
                 Bi-fold wallets, passport travel cases, long zip clutches, minimalist cardholders, and RFID-shielded organizers. Hand-edge painted with French edge ink.
               </p>
               <div>
-                <a href="wallets.html" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
+                <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
                   Enter Wallets Collection <span class="arrow">→</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- Pillar 4: Accessories -->
-          <article class="pillar-card">
+          <!-- Pillar 4: Lifestyle & Accessories (Direct to Live URBAIN Accessories Page) -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/accessories" style="cursor: pointer;">
             <div class="pillar-img-box">
-              <img src="./portfolio_p35_accessories.png" alt="URBAIN Leather Lifestyle &amp; Accessories" class="pillar-full-img">
+              <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p35_accessories.png" alt="URBAIN Leather Lifestyle &amp; Accessories" class="pillar-full-img">
+              </a>
             </div>
             <div class="pillar-content">
               <span class="pillar-tag">Lifestyle &amp; Accessories</span>
-              <h3 class="pillar-title">URBAIN Lifestyles &amp; Small Leather Goods</h3>
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">URBAIN Lifestyles &amp; Small Leather Goods</a></h3>
               <p class="pillar-desc">
                 Handcrafted sunglass cases, artisan travel dopp kits, stash clutches, executive belts, and boardroom accessories.
               </p>
               <div>
-                <a href="accessories.html" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
+                <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-dark" style="width: 100%; justify-content: center;">
                   Enter Accessories Collection <span class="arrow">→</span>
                 </a>
               </div>
@@ -2377,18 +2676,41 @@
          ===================================================================== -->
     <section id="about-ceo" class="reveal-on-scroll">
       <div class="container ceo-grid">
+        <div class="eyebrow ceo-mobile-only-eyebrow">About the Founder &amp; Leadership</div>
+
         <div class="ceo-photo-plate">
           <div class="ceo-img-window-box">
-            <img src="./shozib_founder_hd.png" alt="Waliullah Basher (Shozib), RAW Corporation">
+            <img src="./shozib_founder_hd.png" alt="Waliullah Basher, Founder &amp; CEO of RAW Corporation">
           </div>
           <div class="ceo-caption-box">
-            <p class="ceo-caption-name">Waliullah Basher (Shozib)</p>
-            <p class="ceo-caption-title">Founder &amp; CEO, RAW Corporation</p>
+            <div class="ceo-desktop-caption-text">
+              <p class="ceo-caption-name">Waliullah Basher (Shozib)</p>
+              <p class="ceo-caption-title">Founder &amp; CEO, RAW Corporation</p>
+            </div>
+            <div class="ceo-mobile-caption-text">
+              <p class="ceo-mobile-caption-name">Waliullah Basher</p>
+              <p class="ceo-mobile-caption-role">Founder &amp; CEO of RAW Corporation</p>
+            </div>
+          </div>
+          <!-- Mobile Direct Social & App Icon Bar (LinkedIn, WhatsApp, Facebook, Instagram) -->
+          <div class="ceo-mobile-social-icons" aria-label="Founder Social Profiles">
+            <a href="https://www.linkedin.com/in/waliullah-basher/" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="LinkedIn">
+              <img src="social_logos/linkedin.svg" alt="LinkedIn">
+            </a>
+            <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="WhatsApp">
+              <img src="social_logos/whatsapp.svg" alt="WhatsApp">
+            </a>
+            <a href="https://www.facebook.com/shozib.waliullah" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="Facebook">
+              <img src="social_logos/facebook.svg" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/shozib_waliullah/" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="Instagram">
+              <img src="social_logos/instagram.svg" alt="Instagram">
+            </a>
           </div>
         </div>
 
         <div>
-          <div class="eyebrow">About the Founder &amp; Leadership</div>
+          <div class="eyebrow ceo-desktop-only-eyebrow">About the Founder &amp; Leadership</div>
           <h2 class="serif" style="font-size: 3rem; margin-bottom: 0.5rem;">Leading With <em>Uncompromising</em> Workmanship.</h2>
           
           <blockquote class="ceo-quote">
@@ -2401,19 +2723,19 @@
 
           <!-- Verified Official Social & Contact Channels (Real Colored Brand Icons) -->
           <div class="ceo-social-ledger">
-            <a href="https://linkedin.com/company/raw-corporation/" target="_blank" rel="noopener" class="ceo-social-channel linkedin-channel">
+            <a href="https://www.linkedin.com/in/waliullah-basher/" target="_blank" rel="noopener noreferrer" class="ceo-social-channel linkedin-channel">
               <img src="social_logos/linkedin.svg" alt="LinkedIn" class="social-brand-icon">
               <span class="social-channel-label">LinkedIn Profile</span>
             </a>
-            <a href="https://wa.me/8801842448883" target="_blank" rel="noopener" class="ceo-social-channel whatsapp-channel">
+            <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" class="ceo-social-channel whatsapp-channel">
               <img src="social_logos/whatsapp.svg" alt="WhatsApp" class="social-brand-icon">
               <span class="social-channel-label">WhatsApp (+880 1842 448883)</span>
             </a>
-            <a href="https://web.facebook.com/shozib.waliullah" target="_blank" rel="noopener" class="ceo-social-channel facebook-channel">
+            <a href="https://www.facebook.com/shozib.waliullah" target="_blank" rel="noopener noreferrer" class="ceo-social-channel facebook-channel">
               <img src="social_logos/facebook.svg" alt="Facebook" class="social-brand-icon">
               <span class="social-channel-label">Facebook Profile</span>
             </a>
-            <a href="https://instagram.com/raw_corporation/" target="_blank" rel="noopener" class="ceo-social-channel instagram-channel">
+            <a href="https://www.instagram.com/shozib_waliullah/" target="_blank" rel="noopener noreferrer" class="ceo-social-channel instagram-channel">
               <img src="social_logos/instagram.svg" alt="Instagram" class="social-brand-icon">
               <span class="social-channel-label">Instagram Handle</span>
             </a>
@@ -2429,43 +2751,45 @@
     <!-- =====================================================================
          5. DEDICATED URBAIN COUTURE SUITE (Green Stripe Direct Portal to URBAIN)
          ===================================================================== -->
-    <section id="urbain-suite" onclick="handleUrbainStripeClick(event)" title="Click to visit URBAIN Maison">
+    <section id="urbain-suite" title="Click to visit URBAIN Maison">
       <div class="container urbain-layout">
         <div class="urbain-text-col">
-          <div class="eyebrow eyebrow-dark">Haute Couture Label</div>
-          <h2 class="urbain-title serif"><span class="urbain-title-cinzel">URBAIN</span><em class="urbain-title-sub">Leather Forever.</em></h2>
-          <p class="urbain-desc" style="margin-bottom: 2rem;">
-            URBAIN is the luxury bespoke runway diffusion label of RAW Corporation. Dedicated exclusively to limited-edition outerwear, featherweight sheepskin blazers, and diplomatic bespoke travel goods with French silk linings.
-          </p>
+          <div class="urbain-intro-block">
+            <div class="eyebrow eyebrow-dark">Haute Couture Label</div>
+            <h2 class="urbain-title serif"><a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;"><span class="urbain-title-cinzel">URBAIN</span><em class="urbain-title-sub">Leather Forever.</em></a></h2>
+            <p class="urbain-desc" style="margin-bottom: 2rem;">
+              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: #FFFFFF; text-decoration: underline; text-decoration-color: rgba(202, 187, 159, 0.55); text-underline-offset: 3px; font-weight: 600;">URBAIN</a> is the luxury bespoke runway diffusion label of RAW Corporation. Dedicated exclusively to limited-edition outerwear, featherweight sheepskin blazers, and diplomatic bespoke travel goods with French silk linings.
+            </p>
 
-          <div class="urbain-action-group" style="margin-bottom: 2.25rem;">
-            <a href="urbain.html" class="cta-btn cta-solid-gold">Explore URBAIN Maison <span class="arrow">→</span></a>
-            <a href="https://wa.me/8801774041984?text=Inquiring%20about%20URBAIN%20Couture%20Label" target="_blank" rel="noopener" class="cta-btn cta-ghost-gold" onclick="event.stopPropagation()">
-              Direct Concierge <span class="arrow">→</span>
-            </a>
+            <div class="urbain-action-group" style="margin-bottom: 2.25rem;">
+              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-gold">Explore URBAIN Maison <span class="arrow">→</span></a>
+              <a href="https://wa.me/8801774041984?text=Inquiring%20about%20URBAIN%20Couture%20Label" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost-gold">
+                Direct Concierge <span class="arrow">→</span>
+              </a>
+            </div>
           </div>
 
-          <!-- Banani Flagship Studio (Prominent Atelier Presentation) -->
+          <!-- Banani Flagship Studio (Moves below URBAIN logo on mobile; left-aligned address) -->
           <div class="urbain-flagship-ledger" style="border-top: 1px solid rgba(202, 187, 159, 0.28); padding-top: 1.6rem; display: flex; flex-direction: column; gap: 0.45rem;">
-            <div style="display: flex; align-items: center; gap: 0.65rem;">
+            <div class="urbain-flagship-heading" style="display: flex; align-items: center; gap: 0.65rem;">
               <span style="color: var(--gold); font-size: 1rem;">✦</span>
               <span style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; font-weight: 600; color: #FFFFFF; letter-spacing: 0.04em;">
                 Banani Flagship Studio
               </span>
             </div>
-            <div style="font-size: 0.95rem; color: rgba(244, 241, 234, 0.82); line-height: 1.6; letter-spacing: 0.02em; padding-left: 1.65rem;">
+            <div class="urbain-flagship-address" style="font-size: 0.95rem; color: rgba(244, 241, 234, 0.84); line-height: 1.6; letter-spacing: 0.02em; padding-left: 0;">
               Stitches Bangladesh, House 142, Road 12, Banani, Dhaka-1213
             </div>
-            <div style="font-size: 0.85rem; color: var(--gold); padding-left: 1.65rem; margin-top: 0.15rem; letter-spacing: 0.04em;">
-              Concierge / Hotline: <a href="tel:01774041984" onclick="event.stopPropagation()" style="color: var(--gold); text-decoration: none; font-weight: 600;">01774-041984</a>
+            <div class="urbain-flagship-hotline" style="font-size: 0.85rem; color: var(--gold); padding-left: 0; margin-top: 0.15rem; letter-spacing: 0.04em;">
+              Concierge / Hotline: <a href="tel:01774041984" style="color: var(--gold); text-decoration: none; font-weight: 600;">01774-041984</a>
             </div>
           </div>
         </div>
 
         <!-- Master URBAIN Pure Brand Showcase (URBAIN Logo Green) -->
         <div class="urbain-logo-box">
-          <a href="urbain.html" aria-label="Enter URBAIN Maison" style="display: block; text-decoration: none; width: 100%;">
-            <img src="urbain_master_card.svg" alt="URBAIN Leather Forever Master Logo" class="urbain-master-img" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+          <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" aria-label="Enter URBAIN Maison" style="display: block; text-decoration: none; width: 100%;">
+            <img src="urbain_master_card.svg" alt="URBAIN Leather Forever Master Logo" class="urbain-master-img">
           </a>
         </div>
       </div>
@@ -2490,14 +2814,14 @@
               Explore signature URBAIN lifestyle pieces handcrafted from drum-dyed bovine hides, micro-suede interiors, and solid brass hardware.
             </p>
           </div>
-          <a href="accessories.html" class="cta-btn cta-ghost-dark">
+          <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost-dark">
             Explore All Accessories <span class="arrow">→</span>
           </a>
         </div>
 
         <div class="spaces-showcase-grid">
           <!-- Card 1: Sunglass Case -->
-          <a href="product.html?item=sunglass-holder" class="space-card">
+          <a href="https://www.urbain.com.bd/products/sunglass-holder" target="_blank" rel="noopener noreferrer" class="space-card">
             <div class="space-card-img-wrap">
               <img src="extracted_assets/urbain_store/images/sunglass-holder/img_01.jpg" alt="URBAIN Leather Sunglass Case" loading="lazy">
             </div>
@@ -2508,7 +2832,7 @@
           </a>
 
           <!-- Card 2: Dopp Kit -->
-          <a href="product.html?item=dopp-kit" class="space-card">
+          <a href="https://www.urbain.com.bd/products/dopp-kit" target="_blank" rel="noopener noreferrer" class="space-card">
             <div class="space-card-img-wrap">
               <img src="extracted_assets/urbain_store/images/dopp-kit/img_01.jpg" alt="URBAIN Artisan Travel Dopp Kit" loading="lazy">
             </div>
@@ -2519,7 +2843,7 @@
           </a>
 
           <!-- Card 3: Leather Fanny Pack Duo -->
-          <a href="product.html?item=fanny-pack" class="space-card">
+          <a href="https://www.urbain.com.bd/products/fanny-pack" target="_blank" rel="noopener noreferrer" class="space-card">
             <div class="space-card-img-wrap">
               <img src="extracted_assets/urbain_store/images/leather_fanny_pack_duo.jpg" alt="URBAIN Leather Fanny Pack" loading="lazy">
             </div>
@@ -2547,37 +2871,37 @@
             <h2 class="serif" style="font-size: 3.2rem; margin-bottom: 0.85rem; color: var(--ink);">
               Master Leather Formulations.
             </h2>
-            <p style="color: var(--ink-muted); font-size: 1.1rem; max-width: 65ch; line-height: 1.65;">
-              Direct from pages 43–47 of our authenticated export catalog. Every hide drum-dyed in our Hazaribagh facility strictly complies with European REACH Annex XVII, AZO-Free, and Leather Working Group (LWG) standards.
+            <p style="color: var(--ink-muted); font-size: 1.05rem; max-width: 66ch; line-height: 1.68;">
+              Every hide crafted in our tannery begins with strict full-grain raw selection, slow-tumbled in wooden drums using deep-penetrating natural oils and non-toxic pigments. Across fifteen specialized formulations, our master tanners calibrate thickness, fiber density, tensile resilience, and tactile temper for bespoke outerwear, structured executive briefcases, and refined small leather goods. Each production batch undergoes laboratory verification under ISO, European REACH Annex XVII, AZO-Free, and Leather Working Group (LWG) standards to guarantee enduring character and rich natural patina.
             </p>
           </div>
           <div>
             <span style="display: inline-block; padding: 0.5rem 1rem; background: #F5F3EC; border: 1px solid #E5E0D5; border-radius: 4px; font-size: 0.8rem; font-weight: 600; color: #141517; letter-spacing: 0.08em; text-transform: uppercase;">
-              ✓ 15 Authentic Drum-Dyed Grades
+              15 Authentic Drum-Dyed Grades
             </span>
           </div>
         </div>
 
         <!-- 5 Category Tabs (Side-by-side single row grid) -->
         <div class="materials-tabs-5">
-          <button class="mat-tab-btn-5 active" onclick="switchLeatherSet(0)">01. Printed, Aniline &amp; Brushed</button>
-          <button class="mat-tab-btn-5" onclick="switchLeatherSet(1)">02. Patent, Pigmented &amp; Nubuck</button>
-          <button class="mat-tab-btn-5" onclick="switchLeatherSet(2)">03. Laminated, Suede &amp; Milled</button>
-          <button class="mat-tab-btn-5" onclick="switchLeatherSet(3)">04. Pull-Up, Split &amp; Vintage</button>
-          <button class="mat-tab-btn-5" onclick="switchLeatherSet(4)">05. Nappa, Crust &amp; Lining</button>
+          <button type="button" class="mat-tab-btn-5 active" data-leather-set="0">01. Printed, Aniline &amp; Brushed</button>
+          <button type="button" class="mat-tab-btn-5" data-leather-set="1">02. Patent, Pigmented &amp; Nubuck</button>
+          <button type="button" class="mat-tab-btn-5" data-leather-set="2">03. Laminated, Suede &amp; Milled</button>
+          <button type="button" class="mat-tab-btn-5" data-leather-set="3">04. Pull-Up, Split &amp; Vintage</button>
+          <button type="button" class="mat-tab-btn-5" data-leather-set="4">05. Nappa, Crust &amp; Lining</button>
         </div>
 
         <!-- 2-COLUMN SPLIT CONTAINER (Sharp Rectangular Folio, Zero Gap, 0.7x Height Proportions) -->
         <div class="materials-split-layout">
           
           <!-- LEFT: Authentic Full-Page 300 DPI Portfolio Scan with 3 Leathers -->
-          <div class="materials-scan-frame" style="background: #FAFAFA; border: none; border-right: 1px solid rgba(20, 20, 18, 0.15); border-radius: 0; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
-            <div style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 0.65rem; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+          <div class="materials-scan-frame" style="background: #FAFAFA; border: none; border-right: 1px solid rgba(20, 20, 18, 0.15); border-radius: 0; padding: 1.35rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between;">
+            <div style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 0.75rem; width: 100%; display: flex; justify-content: space-between; align-items: center;">
               <span id="scan-catalog-tag">PHYSICAL ATELIER SPECIFICATION LEDGER</span>
               <span style="color: #777; font-size: 0.62rem; font-family: 'Satoshi', -apple-system, sans-serif;">300 DPI MASTER SCAN</span>
             </div>
-            <div style="width: 100%; flex-grow: 1; min-height: 380px; background: #FFFFFF; border: 1px solid rgba(0,0,0,0.06); border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 0;">
-              <img id="mat-scan-img" src="extracted_assets/leather_swatches/page_hires_43.png" alt="RAW Corporation Master Leather Formulations Catalog Page" style="width: 100%; height: 100%; max-height: 440px; object-fit: contain; transform: scale(1.24); transform-origin: center center; transition: opacity 0.25s ease, transform 0.3s ease;">
+            <div style="width: 100%; aspect-ratio: 1 / 1; background: #FFFFFF; border: 1px solid rgba(0,0,0,0.06); border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 0.65rem;">
+              <img id="mat-scan-img" src="extracted_assets/leather_swatches/page_hires_43.png" alt="RAW Corporation Master Leather Formulations Catalog Page" style="width: 100%; height: 100%; object-fit: contain; display: block;">
             </div>
             <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; width: 100%; font-size: 0.7rem; color: #777; letter-spacing: 0.06em;">
               <span>RAW Corporation Archive</span>
@@ -2585,91 +2909,91 @@
             </div>
           </div>
 
-          <!-- RIGHT: Creative Atelier Formulation Dossier (Sharp Rectangular, Zero Gap, 0.7x Height Spacing) -->
-          <div id="mat-specs-container" class="materials-specs-panel" style="background: #F8F6F0; border: none; border-radius: 0; padding: 1.25rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between;">
+          <!-- RIGHT: Creative Atelier Formulation Dossier (Full-Height Balanced Typography, Zero Bottom Gap) -->
+          <div id="mat-specs-container" class="materials-specs-panel" style="background: #F8F6F0; border: none; border-radius: 0; padding: 1.85rem 2.15rem; display: flex; flex-direction: column; justify-content: space-between;">
             
-            <!-- Header of Specs Panel -->
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(20, 20, 18, 0.15); padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
+            <!-- Header + Flex-Distributed 3 Leather Entries -->
+            <div style="flex: 1; display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(20, 20, 18, 0.14); padding-bottom: 0.85rem; margin-bottom: 1.15rem;">
                 <div>
-                  <span id="spec-header-sub" style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700;">FORMULATION SET 01</span>
-                  <h3 id="spec-header-title" style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: #141517; margin-top: 0.15rem; font-weight: 600;">Printed, Aniline &amp; Brushed Grades</h3>
+                  <span id="spec-header-sub" style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; display: block;">HAZARIBAGH ATELIER · FORMULATION SET 01</span>
+                  <h3 id="spec-header-title" style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.62rem; color: #141517; margin-top: 0.22rem; font-weight: 600; line-height: 1.2;">Printed, Aniline &amp; Brushed Leathers</h3>
                 </div>
-                <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.65rem; font-weight: 700; color: var(--forest); background: #FFFFFF; padding: 0.2rem 0.5rem; border: 1px solid rgba(20, 20, 18, 0.18); letter-spacing: 0.08em; text-transform: uppercase;">REACH Annex XVII</span>
+                <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.7rem; font-weight: 700; color: #141517; background: #FFFFFF; padding: 0.35rem 0.7rem; border: 1px solid rgba(20, 20, 18, 0.16); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">REACH Annex XVII</span>
               </div>
 
-              <!-- 3 Leather Entries for this Tab -->
-              <div id="spec-leathers-list" style="display: flex; flex-direction: column;">
+              <!-- 3 Leather Entries Distributed Cleanly Across Full Height -->
+              <div id="spec-leathers-list" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
                 
                 <!-- Leather 1 -->
-                <div class="dossier-entry" style="padding-bottom: 0.55rem; margin-bottom: 0.55rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);">
-                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;">
-                    <h4 style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;">I. Printed Cowhide Leather</h4>
-                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;">[STYLE: RL6PL2301]</span>
+                <div class="dossier-entry" style="padding-bottom: 1rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem;">
+                    <h4 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.22rem; color: #141517; font-weight: 600;">1. Printed Leather</h4>
+                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.75rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.09em; white-space: nowrap;">[STYLE: RL6PL2301]</span>
                   </div>
-                  <p style="font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;">
-                    Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and shrugs off everyday scuffs and scratches.
+                  <p style="font-size: 0.9rem; color: #3F4246; line-height: 1.56; margin-bottom: 0.65rem;">
+                    Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and shrugs off everyday scuffs and abrasion.
                   </p>
-                  <div style="background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;">
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">THICKNESS:</span> <strong style="color: #141517;">1.2 – 1.4 mm</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEMPER:</span> <strong style="color: #141517;">Medium-Firm Hand</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TENSILE:</span> <strong style="color: var(--forest);">&gt; 220 N/cm²</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEAR:</span> <strong style="color: var(--forest);">&gt; 45 N</strong></div>
+                  <div style="background: #FFFFFF; border: 1px solid rgba(20, 20, 18, 0.09); padding: 0.6rem 0.85rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem 1rem; font-size: 0.78rem;">
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">THICKNESS:</span> <strong style="color: #141517;">1.2 – 1.4 mm</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TEMPER:</span> <strong style="color: #141517;">Medium-Firm Hand</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TENSILE:</span> <strong style="color: #141517;">&gt; 220 N/cm² (ISO 3376)</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TEAR:</span> <strong style="color: #141517;">&gt; 45 N (ISO 3377-2)</strong></div>
                   </div>
-                  <div style="margin-top: 0.35rem; font-size: 0.72rem; color: #666;">
-                    <span style="font-style: italic; color: #888;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">Structured Briefcases, Hard-Shell Totes &amp; Organizers</strong>
+                  <div style="margin-top: 0.5rem; font-size: 0.82rem; color: #555;">
+                    <span style="font-style: italic; color: #777;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">Structured Executive Briefcases, Hard-Shell Totes &amp; Organizers</strong>
                   </div>
                 </div>
 
                 <!-- Leather 2 -->
-                <div class="dossier-entry" style="padding-bottom: 0.55rem; margin-bottom: 0.55rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);">
-                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;">
-                    <h4 style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;">II. Aniline Drum-Dyed Leather</h4>
-                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;">[STYLE: RL6AL2302]</span>
+                <div class="dossier-entry" style="padding-bottom: 1rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem;">
+                    <h4 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.22rem; color: #141517; font-weight: 600;">2. Aniline Leather</h4>
+                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.75rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.09em; white-space: nowrap;">[STYLE: RL6AL2302]</span>
                   </div>
-                  <p style="font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;">
-                    Drum-dyed straight through with transparent organic oils—zero plastic coating or heavy cover. The natural pores stay open, breathing freely and growing richer with patina over time.
+                  <p style="font-size: 0.9rem; color: #3F4246; line-height: 1.56; margin-bottom: 0.65rem;">
+                    Drum-dyed straight through with transparent organic oils—zero plastic spray or heavy cover. Open-pore grain breathes freely and develops a magnificent bespoke patina.
                   </p>
-                  <div style="background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;">
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">THICKNESS:</span> <strong style="color: #141517;">1.1 – 1.3 mm</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEMPER:</span> <strong style="color: #141517;">Buttery Soft Pliable</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TENSILE:</span> <strong style="color: var(--forest);">&gt; 165 N/cm²</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEAR:</span> <strong style="color: var(--forest);">&gt; 35 N</strong></div>
+                  <div style="background: #FFFFFF; border: 1px solid rgba(20, 20, 18, 0.09); padding: 0.6rem 0.85rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem 1rem; font-size: 0.78rem;">
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">THICKNESS:</span> <strong style="color: #141517;">1.1 – 1.3 mm</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TEMPER:</span> <strong style="color: #141517;">Buttery Soft Pliable</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TENSILE:</span> <strong style="color: #141517;">&gt; 165 N/cm² (ISO 3376)</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TEAR:</span> <strong style="color: #141517;">&gt; 35 N (ISO 3377-2)</strong></div>
                   </div>
-                  <div style="margin-top: 0.35rem; font-size: 0.72rem; color: #666;">
-                    <span style="font-style: italic; color: #888;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">URBAIN Runway Outerwear, Bespoke Vests &amp; Driving Gloves</strong>
+                  <div style="margin-top: 0.5rem; font-size: 0.82rem; color: #555;">
+                    <span style="font-style: italic; color: #777;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">URBAIN Runway Outerwear, Bespoke Vests &amp; Driving Gloves</strong>
                   </div>
                 </div>
 
                 <!-- Leather 3 -->
-                <div class="dossier-entry">
-                  <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;">
-                    <h4 style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;">III. Brushed Satin Calfskin</h4>
-                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;">[STYLE: RL6BL2303]</span>
+                <div class="dossier-entry" style="padding-bottom: 0; border-bottom: none;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem;">
+                    <h4 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.22rem; color: #141517; font-weight: 600;">3. Brushed Leather</h4>
+                    <span style="font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.75rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.09em; white-space: nowrap;">[STYLE: RL6BL2303]</span>
                   </div>
-                  <p style="font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;">
-                    Carefully buffed across the grain by hand and sealed with a light micro-wax rub. Leaves a soft satin finish that diffuses light gently and stands up to daily wear.
+                  <p style="font-size: 0.9rem; color: #3F4246; line-height: 1.56; margin-bottom: 0.65rem;">
+                    Grain lightly buffed by hand across oscillating wheels and sealed with natural carnauba wax. Leaves a refined satin sheen that diffuses boardroom glare.
                   </p>
-                  <div style="background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;">
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">THICKNESS:</span> <strong style="color: #141517;">1.3 – 1.5 mm</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEMPER:</span> <strong style="color: #141517;">Balanced Firm Hand</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TENSILE:</span> <strong style="color: var(--forest);">&gt; 195 N/cm²</strong></div>
-                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;">TEAR:</span> <strong style="color: var(--forest);">&gt; 42 N</strong></div>
+                  <div style="background: #FFFFFF; border: 1px solid rgba(20, 20, 18, 0.09); padding: 0.6rem 0.85rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem 1rem; font-size: 0.78rem;">
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">THICKNESS:</span> <strong style="color: #141517;">1.3 – 1.5 mm</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TEMPER:</span> <strong style="color: #141517;">Balanced Firm Hand</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TENSILE:</span> <strong style="color: #141517;">&gt; 195 N/cm² (ISO 3376)</strong></div>
+                    <div><span style="color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;">TEAR:</span> <strong style="color: #141517;">&gt; 42 N (ISO 3377-2)</strong></div>
                   </div>
-                  <div style="margin-top: 0.35rem; font-size: 0.72rem; color: #666;">
-                    <span style="font-style: italic; color: #888;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">Dress Belts, Bifold Wallets &amp; Hand-Stitched Executive Goods</strong>
+                  <div style="margin-top: 0.5rem; font-size: 0.82rem; color: #555;">
+                    <span style="font-style: italic; color: #777;">Target Application:</span> <strong style="color: #141517; font-weight: 600;">Dress Belts, Bifold Wallets &amp; Hand-Stitched Executive Goods</strong>
                   </div>
                 </div>
 
               </div>
             </div>
 
-            <!-- Footer Provenance Stamp (Replaces Request Swatch Button) -->
-            <div style="border-top: 1px solid rgba(20, 20, 18, 0.12); padding-top: 0.65rem; margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: #666; letter-spacing: 0.04em;">
+            <!-- Footer Provenance Stamp -->
+            <div style="border-top: 1px solid rgba(20, 20, 18, 0.14); padding-top: 0.9rem; margin-top: 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.76rem; color: #555; letter-spacing: 0.04em;">
               <div>
                 <span style="color: var(--gold-dark); font-weight: 700;">PROVENANCE:</span> 101, Hazaribagh Tannery Base, Dhaka-1209
               </div>
-              <div style="font-family: 'Satoshi', -apple-system, sans-serif; font-weight: 700; color: var(--forest); letter-spacing: 0.08em;">
+              <div style="font-family: 'Satoshi', -apple-system, sans-serif; font-weight: 700; color: #141517; letter-spacing: 0.08em;">
                 ✦ ISO 9001:2015 &amp; LWG AUDITED
               </div>
             </div>
@@ -2697,6 +3021,11 @@
       <!-- Infinite Auto-Scrolling Marquee with Pause-on-Hover -->
       <div class="marquee-wrapper">
         <div class="marquee-track">
+            <div class="client-marquee-card" title="UNILEVER - Global FMCG Multinational">
+              <img src="client_logos/unilever.svg" alt="UNILEVER Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">UNILEVER</span>
+              <span class="client-marquee-cat">Global FMCG Multinational</span>
+            </div>
             <div class="client-marquee-card" title="CHEVRON - Global Energy Leader">
               <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="client-marquee-logo">
               <span class="client-marquee-name">CHEVRON</span>
@@ -2746,6 +3075,11 @@
               <img src="client_logos/jack_jones.svg" alt="JACK & JONES Logo" class="client-marquee-logo">
               <span class="client-marquee-name">JACK & JONES</span>
               <span class="client-marquee-cat">Bestseller Apparel Group</span>
+            </div>
+            <div class="client-marquee-card" title="UNILEVER - Global FMCG Multinational">
+              <img src="client_logos/unilever.svg" alt="UNILEVER Logo" class="client-marquee-logo">
+              <span class="client-marquee-name">UNILEVER</span>
+              <span class="client-marquee-cat">Global FMCG Multinational</span>
             </div>
             <div class="client-marquee-card" title="CHEVRON - Global Energy Leader">
               <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="client-marquee-logo">
@@ -2816,7 +3150,7 @@
 
         <!-- Exactly Two Direct Luxury Monochrome Triggers: Exact Same Symmetrical Size -->
         <div class="dialogue-triggers-row">
-          <a href="https://wa.me/8801842448883" target="_blank" rel="noopener" class="dialogue-action-btn dialogue-btn-wa">
+          <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" class="dialogue-action-btn dialogue-btn-wa">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
             <span>WhatsApp: +880 1842 448883</span>
           </a>
@@ -2841,7 +3175,7 @@
           <img src="raw_master_charcoal.svg" alt="RAW Corporation Master Logo" style="height: 120px; width: auto; object-fit: contain; filter: contrast(1.45) brightness(0.42);">
         </div>
         <p style="color: rgba(20, 20, 18, 0.72); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.75rem; max-width: 52ch;">
-          Premier leathergoods design atelier and industrial manufacturing plant in Hazaribagh, Dhaka. Supplying bespoke goods to global institutions, European luxury labels, and distinguished corporate clientele worldwide.
+          Premier leathergoods design atelier and industrial manufacturing plant in Savar, Dhaka. Supplying bespoke goods to global institutions, European luxury labels, and distinguished corporate clientele worldwide.
         </p>
         <div class="footer-social-icons">
           <a href="https://linkedin.com/company/raw-corporation/" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="footer-icon-link">
@@ -2868,21 +3202,21 @@
       <div>
         <p class="footer-heading" style="color: #8B7355; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 700;">Collections &amp; Catalogs</p>
         <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
-          <li><a href="jackets.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Runway Jackets</a></li>
-          <li><a href="bags.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Leather Bags</a></li>
-          <li><a href="wallets.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Artisan Wallets</a></li>
-          <li><a href="accessories.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Corporate Suites &amp; Belts</a></li>
+          <li><a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Runway Jackets</a></li>
+          <li><a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Leather Bags</a></li>
+          <li><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Artisan Wallets</a></li>
+          <li><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Corporate Suites &amp; Belts</a></li>
           <li><a href="#materials" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Master Leather Formulations</a></li>
         </ul>
       </div>
 
-      <!-- Right Column 2: Executive Atelier -->
-      <div>
+      <!-- Right Column 2: Executive Atelier (Hidden on Mobile) -->
+      <div class="footer-col-executive">
         <p class="footer-heading" style="color: #8B7355; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 1.25rem; font-weight: 700;">Executive Atelier</p>
         <ul class="footer-links" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
           <li><a href="#about-ceo" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Waliullah Basher, Founder &amp; CEO</a></li>
           <li><a href="#clientele" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Institutional Proof &amp; Clients</a></li>
-          <li><a href="urbain.html" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Couture Maison</a></li>
+          <li><a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">URBAIN Couture Maison</a></li>
           <li><a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">WhatsApp Direct Channel</a></li>
           <li><a href="mailto:info@raw.com.bd" style="color: rgba(20, 20, 18, 0.74); text-decoration: none; font-size: 0.88rem;">Official Inquiry Email</a></li>
         </ul>
@@ -2906,13 +3240,13 @@
       RAW CORPORATION
     </div>
 
-    <!-- Bottom Copyright Ledger -->
-    <div class="container" style="border-top: 1px solid rgba(20, 20, 18, 0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; color: rgba(20, 20, 18, 0.65);">
-      <div>
+    <!-- Bottom Copyright & Address Ledger -->
+    <div class="container footer-bottom-ledger" style="border-top: 1px solid rgba(20, 20, 18, 0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; color: rgba(20, 20, 18, 0.65);">
+      <div class="footer-copyright-left">
         <p>© 2026 RAW Corporation. All Rights Reserved. URBAIN is a registered diffusion trademark of RAW Corporation.</p>
       </div>
-      <div>
-        <p>Tannery &amp; Industrial Plant: 101, Hazaribagh Tannery Area, Dhaka-1209 • URBAIN Flagship Studio: Stitches Bangladesh, House 142, Road 12, Banani, Dhaka-1213 (📞 01774-041984 | urbain.com.bd)</p>
+      <div class="footer-address-only">
+        <p>Tannery &amp; Industrial Plant: 101, Hazaribagh Tannery Area, Dhaka-1209</p>
       </div>
     </div>
   </footer>
@@ -2921,16 +3255,16 @@
        10. INTERACTIVE RFQ SPEC BUILDER MODAL
        ======================================================================= -->
   <div id="rfq-modal" role="dialog" aria-modal="true" aria-label="Atelier Production Commission Inquiry">
-    <div class="modal-backdrop" onclick="closeRFQ()"></div>
+    <div class="modal-backdrop"></div>
     <div class="rfq-dialog">
-      <button class="rfq-close" onclick="closeRFQ()">✕</button>
+      <button type="button" class="rfq-close" aria-label="Close Commission Modal">✕</button>
       <div class="eyebrow eyebrow-dark">Bespoke Production Commission</div>
       <h2 class="serif" style="font-size: 2.4rem; margin-bottom: 0.75rem;">Commission Your <em>Production Run.</em></h2>
       <p style="color: var(--on-dark-muted); font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.6;">
         Configure your production requirements below. Our team prepares CAD counter-samples within 5–7 business days and ships worldwide via DHL Express.
       </p>
 
-      <form id="rfq-form" onsubmit="handleRFQSubmit(event)">
+      <form id="rfq-form">
         <div class="rfq-form-group">
           <label class="rfq-label">1. Primary Product Scope</label>
           <div class="rfq-chip-grid" id="rfq-category-chips">
@@ -2953,24 +3287,24 @@
         </div>
 
         <div class="rfq-form-group">
-          <label class="rfq-label">3. Procurement Contact & Port Details</label>
+          <label class="rfq-label">3. Procurement Contact &amp; Port Details</label>
           <div class="rfq-input-row">
-            <input type="text" id="rfq-name" class="rfq-input" placeholder="Your Full Name" required>
-            <input type="text" id="rfq-company" class="rfq-input" placeholder="Company / Brand Name" required>
+            <input type="text" id="rfq-name" class="rfq-input" placeholder="Your Full Name" maxlength="100" autocomplete="name" required>
+            <input type="text" id="rfq-company" class="rfq-input" placeholder="Company / Brand Name" maxlength="120" autocomplete="organization" required>
           </div>
           <div class="rfq-input-row">
-            <input type="email" id="rfq-email" class="rfq-input" placeholder="Corporate Email Address" required>
-            <input type="tel" id="rfq-phone" class="rfq-input" placeholder="WhatsApp / Direct Phone" required>
+            <input type="email" id="rfq-email" class="rfq-input" placeholder="Corporate Email Address" maxlength="150" autocomplete="email" required>
+            <input type="tel" id="rfq-phone" class="rfq-input" placeholder="WhatsApp / Direct Phone" maxlength="32" pattern="[0-9+()\-.\s]{6,32}" autocomplete="tel" required>
           </div>
-          <input type="text" id="rfq-destination" class="rfq-input" placeholder="Destination Country / Port (e.g. Frankfurt, New York, Chittagong)" required>
-          <textarea id="rfq-notes" class="rfq-textarea" rows="3" placeholder="Specific style codes, leather finishes, or custom dimensions..."></textarea>
+          <input type="text" id="rfq-destination" class="rfq-input" placeholder="Destination Country / Port (e.g. Frankfurt, New York, Chittagong)" maxlength="120" autocomplete="country-name" required>
+          <textarea id="rfq-notes" class="rfq-textarea" rows="3" maxlength="1000" placeholder="Specific style codes, leather finishes, or custom dimensions..."></textarea>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
           <button type="submit" class="cta-btn cta-solid-gold" style="flex-grow: 1; justify-content: center;">
             Dispatch to CEO via WhatsApp <span class="arrow">→</span>
           </button>
-          <button type="button" onclick="submitViaEmail()" class="cta-btn cta-ghost-gold" style="flex-grow: 1; justify-content: center;">
+          <button type="button" id="rfq-email-submit-btn" class="cta-btn cta-ghost-gold" style="flex-grow: 1; justify-content: center;">
             Dispatch via Executive Email →
           </button>
         </div>
@@ -2978,28 +3312,26 @@
     </div>
   </div>
 
-  
-
   <!-- Off-Canvas Luxury Slide-Over Atelier Drawer (Warm Alabaster Palette) -->
-  <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
   <aside id="atelier-drawer" class="atelier-drawer" aria-label="Atelier Navigation Drawer">
     <div class="drawer-header">
       <div class="drawer-brand">
-        <span class="drawer-brand-sub">RAW CORPORATION &amp; URBAIN</span>
+        <span class="drawer-brand-sub">RAW CORPORATION</span>
         <h3 class="drawer-brand-title">Atelier Directory</h3>
       </div>
-      <button type="button" class="drawer-close-btn" onclick="toggleDrawer(false)" aria-label="Close Navigation">✕</button>
+      <button type="button" class="drawer-close-btn" aria-label="Close Navigation">✕</button>
     </div>
 
     <nav class="drawer-nav-list">
       <!-- 01: Master Collections Overview -->
-      <a href="#collection" class="drawer-nav-item" onclick="toggleDrawer(false)">
+      <a href="#collection" class="drawer-nav-item">
         <span class="drawer-item-num">01</span>
         <span class="drawer-item-text">Master Collections Overview</span>
       </a>
 
-      <!-- 02: Enter URBAIN Maison with URBAIN Logo on the left -->
-      <a href="urbain.html" class="drawer-nav-item drawer-item-urbain-portal" onclick="toggleDrawer(false)">
+      <!-- 02: Enter URBAIN Maison with URBAIN Logo on the left (Direct to Live urbain.com.bd) -->
+      <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="drawer-nav-item drawer-item-urbain-portal">
         <div style="display: flex; align-items: center; width: 100%; gap: 0.85rem;">
           <span class="drawer-item-num" style="margin: 0; width: 22px; flex-shrink: 0; font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.75rem; font-weight: 700; color: #CABB9F;">02</span>
           <img src="urbain_crest_gold.svg" alt="URBAIN Logo" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;">
@@ -3010,38 +3342,38 @@
         </div>
       </a>
 
-      <!-- 03: Commercial Spaces, Gifts & Packaging -->
-      <a href="#spaces-merchandise" class="drawer-nav-item" onclick="toggleDrawer(false)">
+      <!-- 03: Lifestyle Accessories & Travel Kits (Direct to Live urbain.com.bd Accessories) -->
+      <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="drawer-nav-item">
         <span class="drawer-item-num">03</span>
         <span class="drawer-item-text">Lifestyle Accessories &amp; Travel Kits</span>
       </a>
 
       <!-- 04: Tannery Science & 15 Leather Grades -->
-      <a href="#materials" class="drawer-nav-item" onclick="toggleDrawer(false)">
+      <a href="#materials" class="drawer-nav-item">
         <span class="drawer-item-num">04</span>
         <span class="drawer-item-text">Tannery Science &amp; 15 Leather Grades</span>
       </a>
 
       <!-- 05: Institutional Clientele & Global Proof -->
-      <a href="#clientele" class="drawer-nav-item" onclick="toggleDrawer(false)">
+      <a href="#clientele" class="drawer-nav-item">
         <span class="drawer-item-num">05</span>
         <span class="drawer-item-text">Institutional Clientele &amp; Global Proof</span>
       </a>
 
       <!-- 06: Heritage & Founder Leadership -->
-      <a href="#about-ceo" class="drawer-nav-item" onclick="toggleDrawer(false)">
+      <a href="#about-ceo" class="drawer-nav-item">
         <span class="drawer-item-num">06</span>
         <span class="drawer-item-text">Heritage &amp; Founder Leadership</span>
       </a>
 
       <!-- 07: Multi-Device Responsive Simulator -->
-      <a href="simulator/index.html" class="drawer-nav-item" onclick="toggleDrawer(false)">
+      <a href="simulator/index.html?url=../index.html" class="drawer-nav-item">
         <span class="drawer-item-num">07</span>
         <span class="drawer-item-text">Multi-Device Responsive Simulator</span>
       </a>
 
       <!-- 08: Direct Atelier Inquiries -->
-      <a href="#contact-cta" class="drawer-nav-item drawer-item-highlight" onclick="toggleDrawer(false)">
+      <a href="#contact-cta" class="drawer-nav-item">
         <span class="drawer-item-num">08</span>
         <span class="drawer-item-text">Direct Atelier Inquiries</span>
       </a>
@@ -3049,469 +3381,12 @@
 
     <div class="drawer-footer">
       <div class="drawer-contact-line">Direct Concierge: <a href="tel:+8801842448883">+880 1842 448883</a></div>
-      <div class="drawer-contact-line">Official Email: <a href="mailto:waliullah.basher@raw.com.bd">waliullah.basher@raw.com.bd</a></div>
+      <div class="drawer-contact-line">Official Email: <a href="mailto:info@raw.com.bd">info@raw.com.bd</a></div>
       <div class="drawer-meta-note">Tannery &amp; Atelier: 101, Hazaribagh Tannery Area, Dhaka-1209</div>
     </div>
   </aside>
 
-  <!-- Scripts (Placed cleanly after all DOM landmarks) -->
-  <script>
-    document.documentElement.style.scrollBehavior = "smooth";
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener("click", function (e) {
-        var href = this.getAttribute("href");
-        if (href && href.length > 1) {
-          var target = null;
-          try { target = document.querySelector(href); } catch (err) {}
-          if (target) {
-            e.preventDefault();
-            var topY = target.getBoundingClientRect().top + window.scrollY - 64;
-            window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
-          }
-        }
-      });
-    });
-
-    function openRFQ() {
-      var modal = document.getElementById("rfq-modal");
-      if (modal) modal.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-    }
-    function closeRFQ() {
-      var modal = document.getElementById("rfq-modal");
-      if (modal) modal.classList.remove("is-open");
-      document.body.style.overflow = "";
-    }
-    document.querySelectorAll(".btn-trigger-rfq").forEach(function (btn) {
-      btn.addEventListener("click", openRFQ);
-    });
-
-    document.querySelectorAll("#rfq-category-chips .rfq-chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        document.querySelectorAll("#rfq-category-chips .rfq-chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-      });
-    });
-    document.querySelectorAll("#rfq-volume-chips .rfq-chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        document.querySelectorAll("#rfq-volume-chips .rfq-chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-      });
-    });
-
-    function getRFQPayload() {
-      const category = document.querySelector("#rfq-category-chips .rfq-chip.active").dataset.val;
-      const volume = document.querySelector("#rfq-volume-chips .rfq-chip.active").dataset.val;
-      const name = document.getElementById("rfq-name").value || "Prospective Partner";
-      const company = document.getElementById("rfq-company").value || "Global Brand";
-      const email = document.getElementById("rfq-email").value || "";
-      const phone = document.getElementById("rfq-phone").value || "";
-      const destination = document.getElementById("rfq-destination").value || "Dhaka / FOB";
-      const notes = document.getElementById("rfq-notes").value || "";
-      return { category, volume, name, company, email, phone, destination, notes };
-    }
-
-    function handleRFQSubmit(e) {
-      e.preventDefault();
-      const p = getRFQPayload();
-      const msg = `*RAW CORPORATION: BESPOKE ATELIER COMMISSION*\n━━━━━━━━━━━━━━━━━━━━\n• *Buyer:* ${p.name}\n• *Company:* ${p.company}\n• *Scope:* ${p.category}\n• *Volume:* ${p.volume}\n• *Destination:* ${p.destination}\n• *Email:* ${p.email} | *Phone:* ${p.phone}\n${p.notes ? `• *Notes:* ${p.notes}` : ''}\n━━━━━━━━━━━━━━━━━━━━\n_Dispatched via official digital atelier spec builder._`;
-      const whatsappUrl = `https://wa.me/8801842448883?text=${encodeURIComponent(msg)}`;
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      closeRFQ();
-    }
-
-    function submitViaEmail() {
-      const p = getRFQPayload();
-      const subject = `B2B RFQ Inquiry: ${p.company} (${p.category})`;
-      const body = `Dear Waliullah Basher & RAW Corporation Engineering Team,\n\nWe would like to request counter-samples and formal price quotation for:\n\n• Company / Brand: ${p.company}\n• Contact Person: ${p.name}\n• Corporate Email: ${p.email}\n• WhatsApp / Phone: ${p.phone}\n• Product Scope: ${p.category}\n• Target Volume: ${p.volume}\n• Port / Destination: ${p.destination}\n\nProject Specification Notes:\n${p.notes || "Please share standard swatch book, counter-sample lead time, and FOB price breakdown."}\n\nSincerely,\n${p.name}\n${p.company}`;
-      const mailtoUrl = `mailto:waliullah.basher@raw.com.bd?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailtoUrl;
-      closeRFQ();
-    }
-
-    // Smooth Scroll Reveal for Executive Leadership & Showcase
-    (function () {
-      var revealElements = document.querySelectorAll('.reveal-on-scroll');
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-            }
-          });
-        }, { threshold: 0.12 });
-        revealElements.forEach(function(el) { observer.observe(el); });
-      } else {
-        revealElements.forEach(function(el) { el.classList.add('is-visible'); });
-      }
-    })();
-
-    function toggleDrawer(open) {
-      var drawer = document.getElementById('atelier-drawer');
-      var overlay = document.getElementById('drawer-overlay');
-      if (!drawer || !overlay) return;
-      if (open) {
-        drawer.classList.add('active');
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      } else {
-        drawer.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    }
-
-    // URBAIN Stripe Direct Click Navigation
-    function handleUrbainStripeClick(e) {
-      if (e.target.closest('a[href^="tel"], a[href^="https://wa.me"]')) {
-        return;
-      }
-      window.location.href = 'urbain.html';
-    }
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        toggleDrawer(false);
-        closeRFQ();
-      }
-    });
-
-    // Master Leather Formulations Tab Switcher (15 Grades across 5 Catalog Pages)
-        // Master Leather Formulations Tab Switcher (15 Grades across 5 Catalog Pages)
-    // Written in authentic artisan craftsman & master tanner language
-        // Comprehensive Master Leather Formulations Ledger (15 Grades across 5 Sets)
-    // Tanned & Engineered in Hazaribagh, Dhaka to ISO, REACH & LWG Standards
-    const LEATHER_SETS = [
-      {
-        page: 43,
-        sub: "HAZARIBAGH ATELIER · FORMULATION SET 01",
-        title: "Printed, Aniline & Brushed Leathers",
-        badge: "REACH Annex XVII & AZO-Free",
-        leathers: [
-          {
-            name: "1. Printed Leather",
-            code: "STYLE: RL6PL2301",
-            desc: "Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and shrugs off everyday scuffs and abrasion.",
-            sub: "1.2 – 1.4 mm",
-            temper: "Medium-Firm Hand",
-            tensile: "> 220 N/cm² (ISO 3376)",
-            tear: "> 45 N (ISO 3377-2)",
-            flex: "50,000 Cycles Bally",
-            rub: "Dry 500+ / Wet 200+ (ISO 11640)",
-            app: "Structured Executive Briefcases, Hard-Shell Totes & Organizers"
-          },
-          {
-            name: "2. Aniline Leather",
-            code: "STYLE: RL6AL2302",
-            desc: "Drum-dyed straight through with transparent organic oils—zero plastic spray or heavy cover. Open-pore grain breathes freely and develops a magnificent bespoke patina.",
-            sub: "1.1 – 1.3 mm",
-            temper: "Buttery Soft Pliable",
-            tensile: "> 165 N/cm² (ISO 3376)",
-            tear: "> 35 N (ISO 3377-2)",
-            flex: "100,000 Cycles Bally",
-            rub: "Dry 300+ / Wet 100+ (ISO 11640)",
-            app: "URBAIN Runway Outerwear, Bespoke Vests & Driving Gloves"
-          },
-          {
-            name: "3. Brushed Leather",
-            code: "STYLE: RL6BL2303",
-            desc: "Grain lightly buffed by hand across oscillating wheels and sealed with natural carnauba wax. Leaves a refined satin sheen that diffuses boardroom glare.",
-            sub: "1.3 – 1.5 mm",
-            temper: "Balanced Firm Hand",
-            tensile: "> 195 N/cm² (ISO 3376)",
-            tear: "> 42 N (ISO 3377-2)",
-            flex: "60,000 Cycles Bally",
-            rub: "Dry 500+ / Wet 250+ (ISO 11640)",
-            app: "Dress Belts, Bifold Wallets & Hand-Stitched Executive Goods"
-          }
-        ]
-      },
-      {
-        page: 44,
-        sub: "HAZARIBAGH ATELIER · FORMULATION SET 02",
-        title: "Patent, Pigmented & Nubuck Leathers",
-        badge: "REACH Annex XVII & Chrome-Free",
-        leathers: [
-          {
-            name: "1. Patent Leather",
-            code: "STYLE: RL6PL2304",
-            desc: "Coated with a crystal-clear mirror-gloss polyurethane lacquer. Completely waterproof and stain-impervious, formulated to flex without micro-cracking.",
-            sub: "1.1 – 1.3 mm",
-            temper: "Resilient Spring",
-            tensile: "> 210 N/cm² (ISO 3376)",
-            tear: "> 40 N (ISO 3377-2)",
-            flex: "50,000 Cycles Bally",
-            rub: "Dry 1,000+ / Wet 500+ (ISO 11640)",
-            app: "Evening Clutches, Runway Trims & High-Gloss Accent Panels"
-          },
-          {
-            name: "2. Pigmented Leather",
-            code: "STYLE: RL6PL2305",
-            desc: "Finished with cross-linked mineral pigments for uniform color consistency across 10,000+ unit production runs. Maximum UV colorfastness and wipe-clean maintenance.",
-            sub: "1.2 – 1.4 mm",
-            temper: "Balanced Hand",
-            tensile: "> 230 N/cm² (ISO 3376)",
-            tear: "> 50 N (ISO 3377-2)",
-            flex: "80,000 Cycles Bally",
-            rub: "Dry 1,000+ / Wet 500+ (ISO 11640)",
-            app: "High-Traffic Corporate Portfolios, Diplomatic Folios & Tech Cases"
-          },
-          {
-            name: "3. Nubuck Leather",
-            code: "STYLE: RL6NL2306",
-            desc: "Top-grain cowhide snuffed with fine diamond abrasive to produce a dense velvet nap. Immersion-treated for hydrophobic water repellency without compromising breathability.",
-            sub: "1.3 – 1.5 mm",
-            temper: "Soft & Supple",
-            tensile: "> 185 N/cm² (ISO 3376)",
-            tear: "> 38 N (ISO 3377-2)",
-            flex: "70,000 Cycles Bally",
-            rub: "Dry 250+ / Wet 80+ (ISO 11640)",
-            app: "Casual Luxury Weekenders, Artisan Backpacks & Padded Collar Linings"
-          }
-        ]
-      },
-      {
-        page: 45,
-        sub: "HAZARIBAGH ATELIER · FORMULATION SET 03",
-        title: "Laminated, Suede & Milled Leathers",
-        badge: "LWG Silver Certified Sourcing",
-        leathers: [
-          {
-            name: "1. Laminated Leather",
-            code: "STYLE: RL6LL2307",
-            desc: "Bovine hide thermal-bonded with reflective champagne gold and metallic polymer foils. Engineered with high-adhesion interlayers to prevent flex delamination.",
-            sub: "1.0 – 1.2 mm",
-            temper: "Flexible Sheen",
-            tensile: "> 175 N/cm² (ISO 3376)",
-            tear: "> 35 N (ISO 3377-2)",
-            flex: "40,000 Cycles Bally",
-            rub: "Dry 400+ / Wet 150+ (ISO 11640)",
-            app: "Couture Edge Piping, Metallic Trims & Limited Runway Accents"
-          },
-          {
-            name: "2. Suede Leather",
-            code: "STYLE: RL6SL2308",
-            desc: "Under-split hide buffed into a silky velvet velour. Deeply absorbs organic dyestuffs for intense, lightfast coloration that stays supple.",
-            sub: "1.2 – 1.4 mm",
-            temper: "Silky Velour",
-            tensile: "> 160 N/cm² (ISO 3376)",
-            tear: "> 40 N (ISO 3377-2)",
-            flex: "80,000 Cycles Bally",
-            rub: "Dry 200+ / Wet 50+ (ISO 11640)",
-            app: "Ultra-Luxury Bag Linings, Watch Rolls, Valet Trays & Overshirts"
-          },
-          {
-            name: "3. Milled Leather",
-            code: "STYLE: RL6ML2309",
-            desc: "Tumbled in dry wooden drums for 8 continuous hours. Breaks the grain fibers into a rich pebble texture with relaxed, slouchy drape.",
-            sub: "1.4 – 1.6 mm",
-            temper: "Supple Broken-In",
-            tensile: "> 210 N/cm² (ISO 3376)",
-            tear: "> 48 N (ISO 3377-2)",
-            flex: "100,000 Cycles Bally",
-            rub: "Dry 500+ / Wet 200+ (ISO 11640)",
-            app: "Everyday Slouch Totes, Messenger Bags & Soft-Structure Duffles"
-          }
-        ]
-      },
-      {
-        page: 46,
-        sub: "HAZARIBAGH ATELIER · FORMULATION SET 04",
-        title: "Pull-Up, Split & Vintage Leathers",
-        badge: "Organic Wax Immersion",
-        leathers: [
-          {
-            name: "1. Pull-Up Leather",
-            code: "STYLE: RL6PL2310",
-            desc: "Impregnated under heat with melted beef tallow and micro-crystalline waxes. Bending or pulling causes the oils to migrate, creating a dynamic marbled color burst.",
-            sub: "1.6 – 1.8 mm",
-            temper: "Rich Waxy Pliable",
-            tensile: "> 240 N/cm² (ISO 3376)",
-            tear: "> 55 N (ISO 3377-2)",
-            flex: "60,000 Cycles Bally",
-            rub: "Dry 400+ / Wet 150+ (ISO 11640)",
-            app: "Heavy Heritage Travel Duffles, Diplomatic Portfolios & Heavy Belts"
-          },
-          {
-            name: "2. Split Leather",
-            code: "STYLE: RL6SL2311",
-            desc: "Dense lower reticular corium hide treated with high-abrasion resin coatings. Exceptionally rigid and tear-resistant for heavy load structural supports.",
-            sub: "1.4 – 1.6 mm",
-            temper: "Rigid Structural",
-            tensile: "> 220 N/cm² (ISO 3376)",
-            tear: "> 52 N (ISO 3377-2)",
-            flex: "50,000 Cycles Bally",
-            rub: "Dry 600+ / Wet 300+ (ISO 11640)",
-            app: "Bag Bottom Reinforcements, Structural Gussets & Industrial Tool Rolls"
-          },
-          {
-            name: "3. Vintage Leather",
-            code: "STYLE: RL6VL2312",
-            desc: "Tumbled with antique wash treatments and hand-burnished with dark wax creams. Provides that authentic, storied vintage look straight off the crafting bench.",
-            sub: "1.3 – 1.5 mm",
-            temper: "Distressed Waxed",
-            tensile: "> 200 N/cm² (ISO 3376)",
-            tear: "> 45 N (ISO 3377-2)",
-            flex: "70,000 Cycles Bally",
-            rub: "Dry 450+ / Wet 200+ (ISO 11640)",
-            app: "Aviator Flight Bombers, Cafe Racers & Executive Travel Folios"
-          }
-        ]
-      },
-      {
-        page: 47,
-        sub: "HAZARIBAGH ATELIER · FORMULATION SET 05",
-        title: "Nappa, Crust & Lining Leathers",
-        badge: "ISO 9001:2015 & REACH Certified",
-        leathers: [
-          {
-            name: "1. Nappa Leather",
-            code: "STYLE: RL6NL2313",
-            desc: "Full-grain lambskin and lightweight calf drum-tanned with rich fat liquors. Unbelievably soft, feather-light, and molds effortlessly to the body.",
-            sub: "0.8 – 1.0 mm",
-            temper: "Feather-Soft Drape",
-            tensile: "> 145 N/cm² (ISO 3376)",
-            tear: "> 30 N (ISO 3377-2)",
-            flex: "100,000 Cycles Bally",
-            rub: "Dry 500+ / Wet 200+ (ISO 11640)",
-            app: "URBAIN Couture Jackets, Slim Cardholders & Luxury Pocket Trim"
-          },
-          {
-            name: "2. Crust Leather",
-            code: "STYLE: RL6CL2314",
-            desc: "Naturally drum-tanned and air-dried with zero top coat. Absorbent surface is specifically engineered for custom hand-painting, artisanal patina burnishing, or bespoke dye batches.",
-            sub: "1.2 – 1.4 mm",
-            temper: "Natural Firm",
-            tensile: "> 200 N/cm² (ISO 3376)",
-            tear: "> 45 N (ISO 3377-2)",
-            flex: "50,000 Cycles Bally",
-            rub: "Unfinished Raw Crust",
-            app: "Artisan Cobbler Footwear, Hand-Patina Goods & Bespoke Custom Dye Batches"
-          },
-          {
-            name: "3. Lining Leather",
-            code: "STYLE: RL6LL2315",
-            desc: "Ultra-thin calf and goat hide tanned for sweat resistance (ISO 11641 Grade 4-5) and colorfastness. Protects personal contents inside bags and pockets without adding bulk.",
-            sub: "0.6 – 0.8 mm",
-            temper: "Thin & Silky",
-            tensile: "> 120 N/cm² (ISO 3376)",
-            tear: "> 25 N (ISO 3377-2)",
-            flex: "80,000 Cycles Bally",
-            rub: "Dry 600+ / Wet 350+ (ISO 11640)",
-            app: "Wallet Interior Billfolds, Handbag Liners & Keepsake Jewelry Chests"
-          }
-        ]
-      }
-    ];
-
-        function switchLeatherSet(index) {
-      const data = LEATHER_SETS[index];
-      if (!data) return;
-
-      // Update Tab buttons
-      const tabBtns = document.querySelectorAll(".mat-tab-btn-5");
-      tabBtns.forEach((btn, i) => {
-        if (i === index) btn.classList.add("active");
-        else btn.classList.remove("active");
-      });
-
-      // Update Left Scan Image
-      const scanImg = document.getElementById("mat-scan-img");
-      const scanTag = document.getElementById("scan-catalog-tag");
-      if (scanImg) {
-        scanImg.style.opacity = "0.3";
-        setTimeout(() => {
-          scanImg.src = "extracted_assets/leather_swatches/page_hires_" + data.page + ".png";
-          scanImg.style.opacity = "1";
-        }, 150);
-      }
-      if (scanTag) {
-        scanTag.innerText = "AUTHENTIC MASTER TANNERY ARCHIVE · SPECIFICATION " + (index + 1);
-      }
-
-      // Update Right Spec Header
-      const subEl = document.getElementById("spec-header-sub");
-      const titleEl = document.getElementById("spec-header-title");
-      if (subEl) subEl.innerText = data.sub;
-      if (titleEl) titleEl.innerText = data.title;
-
-      // Update 3 Leathers List (Safe DOM Construction — Zero innerHTML)
-      const listEl = document.getElementById("spec-leathers-list");
-      if (listEl) {
-        listEl.textContent = "";
-        data.leathers.forEach((l) => {
-          const entry = document.createElement("div");
-          entry.className = "dossier-entry";
-          entry.style.cssText = "padding-bottom: 0.55rem; margin-bottom: 0.55rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);";
-
-          const topRow = document.createElement("div");
-          topRow.style.cssText = "display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.2rem;";
-          const h4 = document.createElement("h4");
-          h4.style.cssText = "font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.95rem; color: #141517; font-weight: 700; letter-spacing: 0.04em;";
-          h4.textContent = l.name;
-          const codeSp = document.createElement("span");
-          codeSp.style.cssText = "font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.66rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.1em;";
-          codeSp.textContent = "[" + l.code + "]";
-          topRow.appendChild(h4);
-          topRow.appendChild(codeSp);
-
-          const descP = document.createElement("p");
-          descP.style.cssText = "font-size: 0.78rem; color: #4A4D52; line-height: 1.45; margin-bottom: 0.45rem;";
-          descP.textContent = l.desc;
-
-          const metricsBox = document.createElement("div");
-          metricsBox.style.cssText = "background: rgba(20, 20, 18, 0.03); border: 1px solid rgba(20, 20, 18, 0.08); padding: 0.4rem 0.65rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.68rem;";
-          [
-            ["THICKNESS:", l.sub, "#141517"],
-            ["TEMPER:", l.temper, "#141517"],
-            ["TENSILE:", l.tensile || "> 180 N/cm²", "var(--forest)"],
-            ["TEAR:", l.tear || "> 35 N", "var(--forest)"]
-          ].forEach((m) => {
-            const d = document.createElement("div");
-            const k = document.createElement("span");
-            k.style.cssText = "color: var(--gold-dark); font-weight: 700; letter-spacing: 0.08em;";
-            k.textContent = m[0] + " ";
-            const v = document.createElement("strong");
-            v.style.color = m[2];
-            v.textContent = m[1];
-            d.appendChild(k);
-            d.appendChild(v);
-            metricsBox.appendChild(d);
-          });
-
-          const appRow = document.createElement("div");
-          appRow.style.cssText = "margin-top: 0.35rem; font-size: 0.72rem; color: #666;";
-          const appLbl = document.createElement("span");
-          appLbl.style.cssText = "font-style: italic; color: #888;";
-          appLbl.textContent = "Target Application: ";
-          const appVal = document.createElement("strong");
-          appVal.style.cssText = "color: #141517; font-weight: 600;";
-          appVal.textContent = l.app;
-          appRow.appendChild(appLbl);
-          appRow.appendChild(appVal);
-
-          entry.appendChild(topRow);
-          entry.appendChild(descP);
-          entry.appendChild(metricsBox);
-          entry.appendChild(appRow);
-          listEl.appendChild(entry);
-        });
-      }
-    }
-  </script>
-
-<script>
-// Morphing Sticky Header: Collapses crest and pins wordmark on scroll
-(function() {
-  function handleHeaderScroll() {
-    var header = document.getElementById('site-header');
-    if (!header) return;
-    var scrollY = window.pageYOffset || window.scrollY || document.documentElement.scrollTop || 0;
-    header.classList.toggle('scrolled', scrollY > 25);
-  }
-  window.addEventListener('scroll', handleHeaderScroll, { passive: true });
-  document.addEventListener('scroll', handleHeaderScroll, { passive: true });
-  handleHeaderScroll();
-})();
-</script>
+  <!-- Hardened External Production Runtime (Enables Strict CSP script-src 'self' with Zero Inline JS) -->
+  <script src="raw_atelier.js?v=1" defer></script>
 </body>
 </html>

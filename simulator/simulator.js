@@ -150,7 +150,7 @@
     orientation: 'portrait',
     scaleMode: 'fit', // 'fit' or '0.5', '0.67', '0.75', '1.0'
     currentScale: 1.0,
-    currentUrl: '../urbain.html',
+    currentUrl: '../index.html',
     showFrames: true,
     dualMode: false
   };
@@ -250,9 +250,9 @@
       labelMetaEl.textContent = `${screenWidth} × ${screenHeight} px • DPR: ${dev.dpr}x • ${dev.brand.toUpperCase()}`;
     }
 
-    // Ensure iframe src
+    // Ensure iframe src (with fresh cache-busting over HTTP so mobile simulator never shows stale HTML)
     if (iframeEl.getAttribute('data-loaded-url') !== state.currentUrl) {
-      iframeEl.src = state.currentUrl;
+      iframeEl.src = buildFreshIframeUrl(state.currentUrl);
       iframeEl.setAttribute('data-loaded-url', state.currentUrl);
     }
   }
@@ -398,8 +398,17 @@
     applyScale();
   }
 
+  function buildFreshIframeUrl(url) {
+    if (window.location.protocol === 'file:') return url;
+    const hashIdx = url.indexOf('#');
+    const base = hashIdx >= 0 ? url.slice(0, hashIdx) : url;
+    const hash = hashIdx >= 0 ? url.slice(hashIdx) : '';
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}_sim_v=${Date.now()}${hash}`;
+  }
+
   function sanitizeSimulatorUrl(rawUrl) {
-    if (!rawUrl) return '../urbain.html';
+    if (!rawUrl) return '../index.html';
     const trimmed = String(rawUrl).trim();
     // Strictly allow ONLY same-origin relative local paths (blocks javascript:, data:, //, http://, https://)
     if (
@@ -408,7 +417,7 @@
       trimmed.includes('\\')
     ) {
       console.warn('Blocked external or unsafe URL in simulator:', trimmed);
-      return '../urbain.html';
+      return '../index.html';
     }
     const normalized = trimmed.startsWith('../') || trimmed.startsWith('./') || trimmed.startsWith('/')
       ? trimmed
@@ -421,31 +430,25 @@
     state.currentUrl = url;
     if (customUrlInput) customUrlInput.value = url;
 
-    document.querySelectorAll('.page-tab-btn').forEach(btn => {
+    document.querySelectorAll('button.page-tab-btn').forEach(btn => {
       btn.classList.toggle('active', tabBtn ? (btn === tabBtn) : (btn.getAttribute('data-url') === url));
     });
 
-    // Force reload on both iframes
+    // Force fresh reload on both iframes
+    const freshSrc = buildFreshIframeUrl(url);
     const iframes = document.querySelectorAll('.device-iframe');
     iframes.forEach(iframe => {
-      iframe.src = url;
+      iframe.src = freshSrc;
       iframe.setAttribute('data-loaded-url', url);
     });
   }
 
   function reloadIframes() {
+    const freshSrc = buildFreshIframeUrl(state.currentUrl);
     const iframes = document.querySelectorAll('.device-iframe');
     iframes.forEach(iframe => {
-      try {
-        if (iframe.contentWindow && iframe.contentWindow.location) {
-          iframe.contentWindow.location.reload();
-          return;
-        }
-      } catch (err) {
-        // Fallback for local file:// opaque origin reload
-      }
-      const u = iframe.getAttribute('data-loaded-url') || state.currentUrl;
-      iframe.src = u;
+      iframe.src = freshSrc;
+      iframe.setAttribute('data-loaded-url', state.currentUrl);
     });
     if (reloadBtn) {
       reloadBtn.style.transform = 'rotate(360deg)';
@@ -489,8 +492,8 @@
       });
     }
 
-    // Page tabs
-    document.querySelectorAll('.page-tab-btn').forEach(btn => {
+    // Page tabs (only local data-url buttons; external <a> links open natively)
+    document.querySelectorAll('button.page-tab-btn[data-url]').forEach(btn => {
       btn.addEventListener('click', () => {
         const url = btn.getAttribute('data-url');
         loadPage(url, btn);
