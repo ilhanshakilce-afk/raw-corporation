@@ -2208,8 +2208,46 @@
       }
     }
 
-    /* 3. Mobile-Specific Handover Refinements (<= 768px) */
+    /* 2B. Tablet-Specific Header, Water-Glass & Hero Proportions (iPad & Galaxy Tab: 769px–1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      body.raw-atelier #site-header {
+        padding: calc(env(safe-area-inset-top, 0px) + 0.85rem) 1.75rem 0.85rem !important;
+      }
+      body.raw-atelier #site-header .brand-crest-img {
+        height: 40px !important;
+      }
+      body.raw-atelier #site-header .brand-wordmark-text {
+        font-size: 1rem !important;
+      }
+      body.raw-atelier #site-header.scrolled {
+        padding: calc(env(safe-area-inset-top, 0px) + 0.65rem) 1.75rem 0.65rem !important;
+      }
+      body.raw-atelier #hero {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 7.25rem) !important;
+      }
+      body.raw-atelier #atelier-drawer {
+        padding: calc(env(safe-area-inset-top, 0px) + 1.75rem) 2rem max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px)) !important;
+      }
+    }
+
+    /* 3. Mobile-Specific Handover Refinements (<= 768px: iPhone Safari/Chrome, Samsung, Pixel) */
     @media (max-width: 768px) {
+      /* Real Browser Top Spacing: OS status bar already sits above top:0 — zero duplicate 58px gap! */
+      body.raw-atelier #site-header {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 0.65rem) !important;
+        padding-bottom: 0.65rem !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+      }
+      body.raw-atelier #site-header.scrolled {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 0.58rem) !important;
+        padding-bottom: 0.58rem !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+      }
+      body.raw-atelier #hero {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 5.6rem) !important;
+      }
       /* CEO Section: Eyebrow on top -> 1:1.4 Rectangular Photo -> Compact Bar -> 4 Social Logos */
       body.raw-atelier #about-ceo .ceo-grid {
         display: flex !important;
@@ -2353,9 +2391,9 @@
         padding: 0 0.75rem !important;
       }
 
-      /* Mobile Menu Drawer: Clear Apple/Android Notch, Balanced Items & Single-Line Bottom Contacts */
+      /* Mobile Menu Drawer: Starts cleanly right below browser status bar, Balanced Items & Single-Line Contacts */
       body.raw-atelier #atelier-drawer {
-        padding: max(56px, calc(env(safe-area-inset-top, 0px) + 16px)) 1.1rem max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px)) !important;
+        padding: calc(env(safe-area-inset-top, 0px) + 1.15rem) 1.1rem max(20px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important;
         justify-content: space-between !important;
       }
       body.raw-atelier #atelier-drawer .drawer-header {
@@ -2454,6 +2492,21 @@
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 0.45rem 0.65rem !important;
         font-size: 0.74rem !important;
+      }
+    }
+
+    /* 4. Mobile Landscape Header & Hero Clearance */
+    @media (orientation: landscape) and (max-height: 550px),
+           (max-width: 950px) and (max-height: 550px) {
+      body.raw-atelier #site-header {
+        padding: 0.45rem 1rem !important;
+        height: auto !important;
+      }
+      body.raw-atelier #site-header.scrolled {
+        padding: 0.4rem 1rem !important;
+      }
+      body.raw-atelier #hero {
+        padding-top: 4.5rem !important;
       }
     }
   </style>

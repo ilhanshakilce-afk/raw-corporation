@@ -180,6 +180,87 @@
   // ===========================================================================
   // 3. RENDER DEVICE FRAME
   // ===========================================================================
+  function createStatusIconsSvg() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const wrap = document.createElement('span');
+    wrap.className = 'status-bar-right';
+
+    // Cellular signal bars
+    const sig = document.createElementNS(svgNS, 'svg');
+    sig.setAttribute('width', '16');
+    sig.setAttribute('height', '11');
+    sig.setAttribute('viewBox', '0 0 16 11');
+    [
+      [1, 7, 2.5, 4],
+      [5, 5, 2.5, 6],
+      [9, 3, 2.5, 8],
+      [13, 1, 2.5, 10]
+    ].forEach(b => {
+      const r = document.createElementNS(svgNS, 'rect');
+      r.setAttribute('x', String(b[0]));
+      r.setAttribute('y', String(b[1]));
+      r.setAttribute('width', String(b[2]));
+      r.setAttribute('height', String(b[3]));
+      r.setAttribute('rx', '0.8');
+      r.setAttribute('fill', '#111215');
+      sig.appendChild(r);
+    });
+
+    // Wi-Fi icon
+    const wifi = document.createElementNS(svgNS, 'svg');
+    wifi.setAttribute('width', '15');
+    wifi.setAttribute('height', '11');
+    wifi.setAttribute('viewBox', '0 0 16 12');
+    const wp1 = document.createElementNS(svgNS, 'path');
+    wp1.setAttribute('d', 'M1.2 3.8C4.9 0.6 11.1 0.6 14.8 3.8M3.8 6.5C6.2 4.4 9.8 4.4 12.2 6.5');
+    wp1.setAttribute('stroke', '#111215');
+    wp1.setAttribute('stroke-width', '1.6');
+    wp1.setAttribute('stroke-linecap', 'round');
+    wp1.setAttribute('fill', 'none');
+    const wc = document.createElementNS(svgNS, 'circle');
+    wc.setAttribute('cx', '8');
+    wc.setAttribute('cy', '9.6');
+    wc.setAttribute('r', '1.4');
+    wc.setAttribute('fill', '#111215');
+    wifi.appendChild(wp1);
+    wifi.appendChild(wc);
+
+    // Battery icon
+    const bat = document.createElementNS(svgNS, 'svg');
+    bat.setAttribute('width', '24');
+    bat.setAttribute('height', '12');
+    bat.setAttribute('viewBox', '0 0 25 12');
+    const body = document.createElementNS(svgNS, 'rect');
+    body.setAttribute('x', '0.75');
+    body.setAttribute('y', '1');
+    body.setAttribute('width', '20.5');
+    body.setAttribute('height', '10');
+    body.setAttribute('rx', '2.8');
+    body.setAttribute('stroke', '#111215');
+    body.setAttribute('stroke-opacity', '0.45');
+    body.setAttribute('stroke-width', '1.2');
+    body.setAttribute('fill', 'none');
+    const fill = document.createElementNS(svgNS, 'rect');
+    fill.setAttribute('x', '2.5');
+    fill.setAttribute('y', '2.6');
+    fill.setAttribute('width', '15.5');
+    fill.setAttribute('height', '6.8');
+    fill.setAttribute('rx', '1.5');
+    fill.setAttribute('fill', '#111215');
+    const cap = document.createElementNS(svgNS, 'path');
+    cap.setAttribute('d', 'M22.5 4.2C23.3 4.5 23.8 5.2 23.8 6C23.8 6.8 23.3 7.5 22.5 7.8V4.2Z');
+    cap.setAttribute('fill', '#111215');
+    cap.setAttribute('fill-opacity', '0.45');
+    bat.appendChild(body);
+    bat.appendChild(fill);
+    bat.appendChild(cap);
+
+    wrap.appendChild(sig);
+    wrap.appendChild(wifi);
+    wrap.appendChild(bat);
+    return wrap;
+  }
+
   function renderDevice(chassisEl, deviceId) {
     const dev = DEVICES[deviceId];
     if (!dev || !chassisEl) return;
@@ -213,7 +294,30 @@
       screenBoxEl.style.borderRadius = dev.bezelRadius + 'px';
     }
 
-    // Setup Notch / Cutout
+    // Setup Realistic Native System Status Bar (Clock + Notch/Punch-Hole + Signal/WiFi/Battery) ABOVE Webview
+    let statusBarEl = screenBoxEl.querySelector('.device-status-bar');
+    if (!statusBarEl) {
+      statusBarEl = document.createElement('div');
+      statusBarEl.className = 'device-status-bar';
+      const leftSpan = document.createElement('span');
+      leftSpan.className = 'status-bar-left';
+      leftSpan.textContent = '9:41';
+      statusBarEl.appendChild(leftSpan);
+      statusBarEl.appendChild(createStatusIconsSvg());
+      screenBoxEl.insertBefore(statusBarEl, iframeEl);
+    }
+
+    statusBarEl.className = 'device-status-bar';
+    if (dev.category === 'tablet') {
+      statusBarEl.classList.add('status-tablet');
+    } else if (dev.brand === 'apple') {
+      statusBarEl.classList.add('status-ios');
+    } else {
+      statusBarEl.classList.add('status-android');
+    }
+    statusBarEl.style.display = (state.showFrames && !isLandscape) ? 'flex' : 'none';
+
+    // Setup Notch / Cutout (Sits cleanly inside the System Status Bar, matching real Safari/Chrome!)
     let notchEl = screenBoxEl.querySelector('.notch-element');
     if (!notchEl) {
       notchEl = document.createElement('div');
