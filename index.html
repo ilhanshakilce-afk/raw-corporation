@@ -2239,14 +2239,25 @@
         padding-left: 0.85rem !important;
         padding-right: 0.85rem !important;
       }
+      /* Fix logo + wordmark sizes on mobile so header height is predictable */
+      body.raw-atelier #site-header .brand-crest-img {
+        height: 36px !important;
+      }
+      body.raw-atelier #site-header .brand-wordmark-text {
+        font-size: 0.82rem !important;
+        letter-spacing: 0.22em !important;
+      }
       body.raw-atelier #site-header.scrolled {
-        padding-top: calc(env(safe-area-inset-top, 0px) + 0.58rem) !important;
-        padding-bottom: 0.58rem !important;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem) !important;
+        padding-bottom: 0.5rem !important;
         padding-left: 0.85rem !important;
         padding-right: 0.85rem !important;
       }
+      /* Hero clears fixed header precisely:
+         status-bar + 0.65rem pad-top + 36px crest + 20px wordmark + 0.65rem pad-bottom ≈ 4.75rem + status-bar
+         +0.65rem extra breathing room = 5.4rem */
       body.raw-atelier #hero {
-        padding-top: calc(env(safe-area-inset-top, 0px) + 5.6rem) !important;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 5.4rem) !important;
       }
       /* CEO Section: Eyebrow on top -> 1:1.4 Rectangular Photo -> Compact Bar -> 4 Social Logos */
       body.raw-atelier #about-ceo .ceo-grid {
