@@ -1,0 +1,6 @@
+version: STSv1
+mode: enforce
+mx: *.google.com
+mx: *.resend.com
+mx: mail.raw.com.bd
+max_age: 604800

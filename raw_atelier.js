@@ -321,8 +321,15 @@
     document.body.style.overflow = shouldOpen ? 'hidden' : '';
   }
 
+  var _rfqOpenedAt = Date.now();
+  var DISPOSABLE_EMAIL_DOMAINS = new Set([
+    'mailinator.com', 'guerrillamail.com', '10minutemail.com', 'temp-mail.org',
+    'tempmail.com', 'yopmail.com', 'throwawaymail.com', 'trashmail.com', 'getnada.com'
+  ]);
+
   function openRFQ() {
     var modal = document.getElementById('rfq-modal');
+    _rfqOpenedAt = Date.now();
     if (modal) modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -336,13 +343,25 @@
   function validateRFQForm() {
     var form = document.getElementById('rfq-form');
     if (!form) return false;
+    var hpEl = document.getElementById('rfq-website-hp');
+    if (hpEl && String(hpEl.value || '').trim() !== '') {
+      return false; // Anti-bot honeypot triggered
+    }
+    if ((Date.now() - _rfqOpenedAt) < 400) {
+      return false; // Automated rapid-submit guard
+    }
     if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
       return false;
     }
     var emailEl = document.getElementById('rfq-email');
     if (emailEl) {
-      var emailVal = sanitizeSingleLine(emailEl.value, 150);
+      var emailVal = sanitizeSingleLine(emailEl.value, 150).toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        emailEl.focus();
+        return false;
+      }
+      var domain = emailVal.split('@')[1] || '';
+      if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
         emailEl.focus();
         return false;
       }
@@ -365,6 +384,7 @@
     var phoneEl = document.getElementById('rfq-phone');
     var destEl = document.getElementById('rfq-destination');
     var notesEl = document.getElementById('rfq-notes');
+    var hpEl = document.getElementById('rfq-website');
 
     return {
       category: category,
@@ -374,14 +394,49 @@
       email: sanitizeSingleLine(emailEl && emailEl.value, 150),
       phone: sanitizeSingleLine(phoneEl && phoneEl.value, 32),
       destination: sanitizeSingleLine(destEl && destEl.value, 120) || 'Dhaka / FOB',
-      notes: sanitizeMultiLine(notesEl && notesEl.value, 1000)
+      notes: sanitizeMultiLine(notesEl && notesEl.value, 1000),
+      website: hpEl ? String(hpEl.value || '').trim() : ''
     };
+  }
+
+  function persistRFQToAtelierServer(p, channel) {
+    var fb = document.getElementById('rfq-server-feedback');
+    if (p.website) return Promise.resolve(null);
+    return fetch('/api/rfq', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      keepalive: true,
+      body: JSON.stringify({
+        category: p.category,
+        volume: p.volume,
+        name: p.name,
+        company: p.company,
+        email: p.email,
+        phone: p.phone,
+        destination: p.destination,
+        notes: p.notes,
+        channel: channel,
+        website: p.website
+      })
+    }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (res) {
+      if (fb && res && res.ok && res.refNo) {
+        fb.textContent = 'Commission logged cleanly · Reference: ' + res.refNo;
+      }
+      return res;
+    }).catch(function () {
+      return null;
+    });
   }
 
   function handleRFQSubmit(e) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
     if (!validateRFQForm()) return;
     var p = getRFQPayload();
+    if (p.website) return;
+    persistRFQToAtelierServer(p, 'whatsapp');
     var msg =
       '*RAW CORPORATION: BESPOKE ATELIER COMMISSION*\n' +
       '━━━━━━━━━━━━━━━━━━━━\n' +
@@ -402,6 +457,8 @@
   function submitViaEmail() {
     if (!validateRFQForm()) return;
     var p = getRFQPayload();
+    if (p.website) return;
+    persistRFQToAtelierServer(p, 'email');
     var subject = 'B2B RFQ Inquiry: ' + p.company + ' (' + p.category + ')';
     var body =
       'Dear Waliullah Basher & RAW Corporation Engineering Team,\n\n' +
@@ -664,6 +721,9 @@
     }
     window.addEventListener('scroll', handleHeaderScroll, { passive: true });
     document.addEventListener('scroll', handleHeaderScroll, { passive: true });
+    window.addEventListener('pageshow', function (ev) {
+      if (ev && ev.persisted) handleHeaderScroll();
+    });
     handleHeaderScroll();
   }
 

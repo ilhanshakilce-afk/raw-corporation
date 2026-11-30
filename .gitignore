@@ -9,7 +9,22 @@ Thumbs.db
 *.db-shm
 .env
 .env.*
+!.env.example
+raw_server.py
+raw_db.py
+raw_redis.py
+raw_validation.py
+raw_admin.js
+admin.html
+schema_postgres.sql
+requirements.txt
+tests/
+.venv/
+.pytest_cache/
 
 # Python Cache
 __pycache__/
 *.pyc
+
+# Local Legacy Archives
+_archive/

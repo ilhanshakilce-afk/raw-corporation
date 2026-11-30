@@ -42,10 +42,12 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.25s ease;
 }
-.footer-icon-link:hover {
-  background: rgba(202, 187, 159, 0.2);
-  border-color: #CABB9F;
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .footer-icon-link:hover {
+    background: rgba(202, 187, 159, 0.2);
+    border-color: #CABB9F;
+    transform: translateY(-2px);
+  }
 }
 .footer-links-columns {
   display: contents;
@@ -867,7 +869,7 @@
   }
   #rfq-modal .rfq-input,
   #rfq-modal .rfq-textarea {
-    font-size: 0.86rem !important;
+    font-size: max(16px, 1rem) !important;
     padding: 0.75rem 0.85rem !important;
     margin-bottom: 0.65rem !important;
     border-radius: 4px !important;
