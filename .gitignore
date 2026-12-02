@@ -35,3 +35,6 @@ _archive/
 
 # Daily encrypted/checksummed DB & source backups
 .backups/
+
+# Local visual exploration JPGs
+gold_font_previews/

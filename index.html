@@ -275,9 +275,9 @@
     .cta-btn:hover .arrow { transform: translateX(0.45rem); }
 
     .cta-solid-dark { background: var(--surface-dark); color: #FFFFFF; border: 1px solid var(--surface-dark); }
-    .cta-solid-dark:hover { background: #252522; color: var(--gold); }
+    .cta-solid-dark:hover { background: #FFFFFF; color: var(--ink); border-color: var(--surface-dark); }
     .cta-ghost-dark { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
-    .cta-ghost-dark:hover { background: var(--surface-dark); color: #FFFFFF; }
+    .cta-ghost-dark:hover { background: var(--surface-dark); color: #FFFFFF; border-color: var(--surface-dark); }
     .cta-solid-gold { background: var(--gold); color: var(--surface-dark); border: 1px solid var(--gold); }
     .cta-solid-gold:hover { background: #FFFFFF; color: var(--surface-dark); }
     .cta-ghost-gold { background: transparent; color: var(--gold); border: 1px solid var(--line-gold); }
@@ -430,8 +430,8 @@
     }
     @media (min-width: 1024px) {
       .hero-grid {
-        grid-template-columns: 7fr 5fr;
-        gap: 3rem;
+        grid-template-columns: 1.02fr 1.18fr;
+        gap: 1.75rem;
       }
     }
     .hero-title {
@@ -490,13 +490,14 @@
     @media (min-width: 1024px) {
       .hero-visual {
         width: 100%;
-        max-width: min(560px, 64dvh);
-        margin-left: auto;
+        max-width: 740px;
+        margin-left: 0;
+        margin-right: auto;
       }
       .hero-visual .ratio-3-4 {
-        aspect-ratio: 1 / 1;
-        height: min(540px, calc(100dvh - 255px));
-        min-height: 360px;
+        aspect-ratio: auto;
+        height: min(600px, calc(100dvh - 215px));
+        min-height: 390px;
         width: 100%;
         overflow: hidden;
       }
@@ -3161,15 +3162,23 @@
     body.raw-atelier #site-footer .footer-links a:hover {
       color: #141412 !important;
     }
+    body.raw-atelier #site-footer .footer-social-icons {
+      gap: 1.1rem !important;
+    }
     body.raw-atelier #site-footer .footer-icon-link {
-      background: #FFFFFF !important;
-      border: 1px solid rgba(20, 20, 18, 0.12) !important;
-      box-shadow: 0 4px 14px rgba(20, 20, 18, 0.05) !important;
+      width: 34px !important;
+      height: 34px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #141412 !important;
     }
     body.raw-atelier #site-footer .footer-icon-link:hover {
-      background: #FAF9F6 !important;
-      border-color: #8B7355 !important;
-      box-shadow: 0 8px 20px rgba(20, 20, 18, 0.1) !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #9C7838 !important;
+      transform: translateY(-2px);
     }
     body.raw-atelier #site-footer .footer-giant-watermark {
       color: #141412 !important;
@@ -3586,6 +3595,353 @@
         -webkit-backdrop-filter: none !important;
       }
     }
+
+    /* =====================================================================
+       ABOUT US 3-COLUMN BENTO (#about-ceo) & PARTNERS LOGO WALL (#clientele)
+       ===================================================================== */
+    body.raw-atelier #about-ceo {
+      background: #F4F5F7 !important;
+      padding: 6rem 1.5rem !important;
+      border-top: 1px solid rgba(20, 20, 18, 0.08) !important;
+      border-bottom: 1px solid rgba(20, 20, 18, 0.08) !important;
+    }
+    @media (min-width: 1025px) {
+      body.raw-atelier #about-ceo {
+        padding: 7.5rem 3rem !important;
+      }
+    }
+    body.raw-atelier #about-ceo .about-bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: stretch;
+    }
+    @media (min-width: 768px) {
+      body.raw-atelier #about-ceo .about-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      body.raw-atelier #about-ceo .about-bento-right {
+        grid-column: span 2;
+      }
+    }
+    @media (min-width: 1025px) {
+      body.raw-atelier #about-ceo .about-bento-grid {
+        grid-template-columns: 1.05fr 0.96fr 1.12fr;
+        gap: 2.4rem;
+      }
+      body.raw-atelier #about-ceo .about-bento-right {
+        grid-column: span 1;
+      }
+    }
+    body.raw-atelier .about-bento-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+    body.raw-atelier .about-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.25rem, 3.6vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.08;
+      color: #121417;
+      margin-bottom: 0.9rem;
+    }
+    body.raw-atelier .about-story-copy {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: #4A4D52;
+    }
+    body.raw-atelier .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    body.raw-atelier .about-stat-tile {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.06);
+      border-radius: 12px;
+      padding: 1.25rem 1.15rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    body.raw-atelier .about-stat-num {
+      font-family: "Gotham", "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+      font-weight: 600;
+      color: #121417;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin-bottom: 0.35rem;
+    }
+    body.raw-atelier .about-stat-label {
+      font-size: 0.78rem;
+      color: #5E6269;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    body.raw-atelier .about-bento-center {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.07);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+    }
+    body.raw-atelier .about-center-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    body.raw-atelier .about-globe-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #14171C;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.raw-atelier .about-center-kpi-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    body.raw-atelier .about-center-pct {
+      font-family: "Gotham", -apple-system, sans-serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: #121417;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    body.raw-atelier .about-center-kpi-note {
+      font-size: 0.75rem;
+      line-height: 1.42;
+      color: #5E6269;
+    }
+    body.raw-atelier .about-portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      background: #ECEEF2;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-grow: 1;
+    }
+    body.raw-atelier .about-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+    body.raw-atelier .about-bento-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+    }
+    body.raw-atelier .about-brand-marks-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    body.raw-atelier .about-brand-mark-pill {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.08);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.raw-atelier .about-brand-mark-pill:hover {
+        transform: translateY(-2px);
+        border-color: rgba(176, 137, 68, 0.55);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      }
+    }
+    body.raw-atelier .about-brand-mark-raw {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+    body.raw-atelier .about-brand-mark-urbain {
+      height: 28px;
+      width: 28px;
+      display: block;
+      object-fit: contain;
+    }
+    body.raw-atelier .about-brand-mark-verb {
+      height: 30px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    body.raw-atelier .about-quote-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    body.raw-atelier .about-spark-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #14171C;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+    body.raw-atelier .about-founder-quote {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: #26292E;
+      font-weight: 400;
+    }
+    body.raw-atelier .about-founder-sign {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8A672C;
+    }
+    body.raw-atelier .about-contact-divider {
+      border-top: 1px solid rgba(20, 20, 18, 0.14);
+      padding-top: 1.25rem;
+    }
+    body.raw-atelier .about-contact-heading {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6B6E75;
+      margin-bottom: 0.85rem;
+    }
+    body.raw-atelier .about-social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    body.raw-atelier .about-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.1);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem 0.45rem 0.65rem;
+      min-height: 40px;
+      text-decoration: none;
+      color: #14171C;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+    body.raw-atelier .about-social-btn img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.raw-atelier .about-social-btn:hover {
+        background: #14171C;
+        color: #FFFFFF;
+        border-color: #14171C;
+      }
+    }
+    @media (max-width: 1024px) {
+      body.raw-atelier .about-social-btn {
+        min-height: 44px;
+      }
+    }
+
+    /* Architectural 5x3 Partners Logo Wall (#clientele) */
+    body.raw-atelier #clientele {
+      background: #FAF9F6 !important;
+      padding: 6rem 1.5rem !important;
+      border-top: none !important;
+      border-bottom: 1px solid rgba(20, 20, 18, 0.08) !important;
+    }
+    @media (min-width: 1025px) {
+      body.raw-atelier #clientele {
+        padding: 7rem 3rem !important;
+      }
+    }
+    body.raw-atelier #clientele .partners-wall-frame {
+      margin-top: 2.75rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 18, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+    body.raw-atelier #clientele .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: rgba(20, 20, 18, 0.08);
+      gap: 1px;
+    }
+    @media (min-width: 640px) {
+      body.raw-atelier #clientele .partners-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1025px) {
+      body.raw-atelier #clientele .partners-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    body.raw-atelier #clientele .partner-cell {
+      background: #FFFFFF;
+      min-height: 112px;
+      padding: 1.35rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+    @media (max-width: 639px) {
+      body.raw-atelier #clientele .partner-cell {
+        min-height: 92px;
+        padding: 1rem;
+      }
+      body.raw-atelier #clientele .partner-cell:last-child {
+        grid-column: span 2;
+      }
+    }
+    body.raw-atelier #clientele .partner-logo-img {
+      max-width: 140px;
+      max-height: 52px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: grayscale(100%) contrast(1.08) opacity(0.84);
+      transition: filter 0.28s ease, transform 0.28s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.raw-atelier #clientele .partner-cell:hover {
+        background: #FCFBF8;
+      }
+      body.raw-atelier #clientele .partner-cell:hover .partner-logo-img {
+        filter: grayscale(0%) contrast(1) opacity(1);
+        transform: scale(1.04);
+      }
+    }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="RAW Corporation: Haute Leather Atelier & Global Luxury Manufacturer">
@@ -3622,11 +3978,11 @@
     <!-- Centered 7-Item Zegna-Style Desktop Navigation -->
     <nav class="header-desktop-nav" aria-label="Primary Navigation">
       <a href="#collection" class="header-desktop-link">Collections</a>
+      <a href="#about-ceo" class="header-desktop-link">Heritage</a>
+      <a href="#clientele" class="header-desktop-link">Partners</a>
       <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">URBAIN</a>
       <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">VERB &amp; CO.</a>
       <a href="#materials" class="header-desktop-link">Leather</a>
-      <a href="#clientele" class="header-desktop-link">Clientele</a>
-      <a href="#about-ceo" class="header-desktop-link">Heritage</a>
       <a href="#contact-cta" class="header-desktop-link">Inquiries</a>
     </nav>
   </header>
@@ -3707,115 +4063,6 @@
       </div>
     </div>
     </div><!-- /.hero-fold-stage -->
-
-    <!-- =====================================================================
-         2A. CLIENTELE & INSTITUTIONAL PROOF (Monochrome Partner Marquee)
-         ===================================================================== -->
-    <section id="clientele">
-      <div class="container" style="text-align: center;">
-        <div class="eyebrow-symmetric">
-          <span class="eyebrow-line"></span>
-          <span class="eyebrow-text">CLIENTELE &amp; INSTITUTIONAL PROOF</span>
-          <span class="eyebrow-line"></span>
-        </div>
-        <h2 class="serif" style="font-size: clamp(1.85rem, 3vw, 2.55rem); margin-bottom: 0.45rem; font-weight: 700;">Trusted by Global Giants &amp; <em>Premier Institutions.</em></h2>
-        <p style="color: var(--ink-muted); font-size: 0.96rem; font-weight: 300; max-width: 640px; margin: 0 auto;">Direct OEM/ODM supplier and corporate merchandise partner with verified compliance standards.</p>
-      </div>
-
-      <!-- Infinite Auto-Scrolling Monochrome Marquee -->
-      <div class="marquee-wrapper">
-        <div class="marquee-track">
-            <div class="client-marquee-card" title="UNILEVER - Global FMCG Multinational">
-              <img src="client_logos/unilever.svg" alt="UNILEVER Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">UNILEVER</span>
-            </div>
-            <div class="client-marquee-card" title="CHEVRON - Global Energy Leader">
-              <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">CHEVRON</span>
-            </div>
-            <div class="client-marquee-card" title="UN WOMEN - United Nations Entity">
-              <img src="client_logos/un_women.svg" alt="UN WOMEN Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">UN WOMEN</span>
-            </div>
-            <div class="client-marquee-card" title="BAT - British American Tobacco">
-              <img src="client_logos/bat.svg" alt="BAT Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">BAT</span>
-            </div>
-            <div class="client-marquee-card" title="BOSCH - Precision Engineering">
-              <img src="client_logos/bosch.svg" alt="BOSCH Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">BOSCH</span>
-            </div>
-            <div class="client-marquee-card" title="BRAC - Global Development Org">
-              <img src="client_logos/brac.svg" alt="BRAC Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">BRAC</span>
-            </div>
-            <div class="client-marquee-card" title="ZARA - Inditex Fashion Group">
-              <img src="client_logos/zara.svg" alt="ZARA Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">ZARA</span>
-            </div>
-            <div class="client-marquee-card" title="MANGO - European Fashion Label">
-              <img src="client_logos/mango.svg" alt="MANGO Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">MANGO</span>
-            </div>
-            <div class="client-marquee-card" title="AIBL - Al-Arafah Islami Bank">
-              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">AIBL</span>
-            </div>
-            <div class="client-marquee-card" title="PROTHOM ALO - Premier Media House">
-              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">PROTHOM ALO</span>
-            </div>
-            <div class="client-marquee-card" title="JACK &amp; JONES - Bestseller Apparel Group">
-              <img src="client_logos/jack_jones.svg" alt="JACK &amp; JONES Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">JACK &amp; JONES</span>
-            </div>
-            <div class="client-marquee-card" title="UNILEVER - Global FMCG Multinational">
-              <img src="client_logos/unilever.svg" alt="UNILEVER Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">UNILEVER</span>
-            </div>
-            <div class="client-marquee-card" title="CHEVRON - Global Energy Leader">
-              <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">CHEVRON</span>
-            </div>
-            <div class="client-marquee-card" title="UN WOMEN - United Nations Entity">
-              <img src="client_logos/un_women.svg" alt="UN WOMEN Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">UN WOMEN</span>
-            </div>
-            <div class="client-marquee-card" title="BAT - British American Tobacco">
-              <img src="client_logos/bat.svg" alt="BAT Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">BAT</span>
-            </div>
-            <div class="client-marquee-card" title="BOSCH - Precision Engineering">
-              <img src="client_logos/bosch.svg" alt="BOSCH Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">BOSCH</span>
-            </div>
-            <div class="client-marquee-card" title="BRAC - Global Development Org">
-              <img src="client_logos/brac.svg" alt="BRAC Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">BRAC</span>
-            </div>
-            <div class="client-marquee-card" title="ZARA - Inditex Fashion Group">
-              <img src="client_logos/zara.svg" alt="ZARA Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">ZARA</span>
-            </div>
-            <div class="client-marquee-card" title="MANGO - European Fashion Label">
-              <img src="client_logos/mango.svg" alt="MANGO Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">MANGO</span>
-            </div>
-            <div class="client-marquee-card" title="AIBL - Al-Arafah Islami Bank">
-              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">AIBL</span>
-            </div>
-            <div class="client-marquee-card" title="PROTHOM ALO - Premier Media House">
-              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">PROTHOM ALO</span>
-            </div>
-            <div class="client-marquee-card" title="JACK &amp; JONES - Bestseller Apparel Group">
-              <img src="client_logos/jack_jones.svg" alt="JACK &amp; JONES Logo" class="client-marquee-logo">
-              <span class="client-marquee-name">JACK &amp; JONES</span>
-            </div>
-        </div>
-      </div>
-    </section>
 
     <!-- =====================================================================
          2B. OUR LUXURY HOUSES (Zegna-Inspired Brand Architecture)
@@ -3986,77 +4233,180 @@
     </section>
 
     <!-- =====================================================================
-         4. DEDICATED FOUNDER & CEO SHOWCASE (Shozib Waliullah)
+         4. ABOUT US & FOUNDER SHOWCASE (3-Column Bento · Heritage)
          ===================================================================== -->
     <section id="about-ceo" class="reveal-on-scroll">
-      <div class="container ceo-grid">
-        <div class="eyebrow ceo-mobile-only-eyebrow">About the Founder &amp; Leadership</div>
+      <div class="container">
+        <div class="about-bento-grid">
+          <!-- Left Column: About Us Copy & 2x2 Metric Tiles -->
+          <div class="about-bento-left">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 0.65rem;">Heritage &amp; Atelier Leadership</div>
+              <h2 class="about-title">About Us</h2>
+              <p class="about-story-copy">
+                Under Founder &amp; CEO <strong>Waliullah Basher (Shozib)</strong>, RAW Corporation has evolved from a specialized Dhaka manufacturing atelier into an international leather solutions center—uniting generational Hazaribagh tanning mastery with European atelier precision for Fortune 500 institutions, UN agencies, and global fashion labels.
+              </p>
+            </div>
 
-        <div class="ceo-photo-plate">
-          <div class="ceo-img-window-box">
-            <img src="./shozib_founder_hd.png" alt="Waliullah Basher, Founder &amp; CEO of RAW Corporation" width="1871" height="3052" srcset="shozib_founder_hd-640w.webp 640w, shozib_founder_hd.webp 1177w" sizes="(max-width: 768px) 100vw, 50vw" loading="lazy" decoding="async">
-          </div>
-          <div class="ceo-caption-box">
-            <div class="ceo-desktop-caption-text">
-              <p class="ceo-caption-name">Waliullah Basher (Shozib)</p>
-              <p class="ceo-caption-title">Founder &amp; CEO, RAW Corporation</p>
+            <div class="about-stats-grid">
+              <div class="about-stat-tile">
+                <div class="about-stat-num">300+</div>
+                <div class="about-stat-label">Projects Completed</div>
+              </div>
+              <div class="about-stat-tile">
+                <div class="about-stat-num">40+</div>
+                <div class="about-stat-label">Industries Served</div>
+              </div>
+              <div class="about-stat-tile">
+                <div class="about-stat-num">95%</div>
+                <div class="about-stat-label">Client Satisfaction</div>
+              </div>
+              <div class="about-stat-tile">
+                <div class="about-stat-num">20+</div>
+                <div class="about-stat-label">Countries Reached</div>
+              </div>
             </div>
-            <div class="ceo-mobile-caption-text">
-              <p class="ceo-mobile-caption-name">Waliullah Basher</p>
-              <p class="ceo-mobile-caption-role">Founder &amp; CEO of RAW Corporation</p>
+          </div>
+
+          <!-- Center Column: Highlight Metric + Framed Portrait of Waliullah Basher -->
+          <div class="about-bento-center">
+            <div class="about-center-top">
+              <span class="about-globe-pill" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
+              <div class="about-center-kpi-row">
+                <span class="about-center-pct">100%</span>
+                <span class="about-center-kpi-note">REACH Annex XVII, AZO-Free &amp; ISO 9001:2015 compliant manufacturing.</span>
+              </div>
+            </div>
+            <div class="about-portrait-frame">
+              <img src="./shozib_founder_hd.png" alt="Waliullah Basher (Shozib), Founder &amp; CEO of RAW Corporation" width="1871" height="3052" srcset="shozib_founder_hd-640w.webp 640w, shozib_founder_hd.webp 1177w" sizes="(max-width: 768px) 100vw, 33vw" loading="lazy" decoding="async">
             </div>
           </div>
-          <!-- Mobile Direct Social & App Icon Bar (LinkedIn, WhatsApp, Facebook, Instagram) -->
-          <div class="ceo-mobile-social-icons" aria-label="Founder Social Profiles">
-            <a href="https://www.linkedin.com/in/waliullah-basher/" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="LinkedIn">
-              <img src="social_logos/linkedin.svg" alt="LinkedIn">
-            </a>
-            <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="WhatsApp">
-              <img src="social_logos/whatsapp.svg" alt="WhatsApp">
-            </a>
-            <a href="https://www.facebook.com/shozib.waliullah" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="Facebook">
-              <img src="social_logos/facebook.svg" alt="Facebook">
-            </a>
-            <a href="https://www.instagram.com/shozib_waliullah/" target="_blank" rel="noopener noreferrer" class="ceo-mobile-icon-btn" aria-label="Instagram">
-              <img src="social_logos/instagram.svg" alt="Instagram">
-            </a>
+
+          <!-- Right Column: Top 3 Brand Marks -> Quote -> Divider + Contact & Social Links -->
+          <div class="about-bento-right">
+            <!-- Top Brand Marks: RAW Corporation (with name), URBAIN (monogram without name), VERB & CO. -->
+            <div class="about-brand-marks-row" aria-label="RAW Corporation Flagship Houses">
+              <a href="#hero" class="about-brand-mark-pill" title="RAW Corporation">
+                <img src="raw_master_charcoal.svg?v=2" alt="RAW Corporation Logo" class="about-brand-mark-raw">
+              </a>
+              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="about-brand-mark-pill" title="URBAIN">
+                <img src="urbain_crest_dark.svg" alt="URBAIN Monogram" class="about-brand-mark-urbain">
+              </a>
+              <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="about-brand-mark-pill" title="VERB &amp; CO.">
+                <img src="verb_logo_stacked_navy.svg?v=2" alt="VERB &amp; CO. Logo" class="about-brand-mark-verb">
+              </a>
+            </div>
+
+            <!-- Middle Quote by Waliullah Basher -->
+            <div class="about-quote-block">
+              <span class="about-spark-badge" aria-hidden="true">✦</span>
+              <blockquote class="about-founder-quote">
+                “As RAW Corporation moves forward, from a specialized manufacturing atelier to an international leather solutions center, we stand behind the integrity and workmanship of every single piece. It has been an exquisite journey, and miles to go before I sleep.”
+              </blockquote>
+              <div class="about-founder-sign">— Waliullah Basher (Shozib), Founder &amp; CEO</div>
+            </div>
+
+            <!-- Hairline Divider + Direct Contact & Clickable Social Profiles -->
+            <div class="about-contact-divider">
+              <div class="about-contact-heading">Direct Contact &amp; Social Profiles</div>
+              <div class="about-social-grid" aria-label="Waliullah Basher Social &amp; Contact Profiles">
+                <a href="https://www.facebook.com/shozib.waliullah" target="_blank" rel="noopener noreferrer" class="about-social-btn" aria-label="Facebook Profile">
+                  <img src="social_logos/facebook.svg" alt="Facebook">
+                  <span>Facebook</span>
+                </a>
+                <a href="https://www.linkedin.com/in/waliullah-basher/" target="_blank" rel="noopener noreferrer" class="about-social-btn" aria-label="LinkedIn Profile">
+                  <img src="social_logos/linkedin.svg" alt="LinkedIn">
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://www.instagram.com/shozib_waliullah/" target="_blank" rel="noopener noreferrer" class="about-social-btn" aria-label="Instagram Handle">
+                  <img src="social_logos/instagram.svg" alt="Instagram">
+                  <span>Instagram</span>
+                </a>
+                <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" class="about-social-btn" aria-label="WhatsApp Direct">
+                  <img src="social_logos/whatsapp.svg" alt="WhatsApp">
+                  <span>WhatsApp</span>
+                </a>
+                <a href="mailto:waliullah.basher@rawcorporation.com.bd" class="about-social-btn" aria-label="Email Waliullah Basher">
+                  <img src="social_logos/email.svg" alt="Email">
+                  <span>Email</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div>
-          <div class="eyebrow ceo-desktop-only-eyebrow">About the Founder &amp; Leadership</div>
-          <h2 class="serif" style="font-size: 3rem; margin-bottom: 0.5rem;">Leading With <em>Uncompromising</em> Workmanship.</h2>
-          
-          <blockquote class="ceo-quote">
-            “As RAW Corporation moves forward, from a specialized manufacturing atelier to an international leather solutions center, we stand behind the integrity and workmanship of every single piece. It has been an exquisite journey, and miles to go before I sleep.”
-          </blockquote>
-
-          <p class="ceo-bio">
-            Under the visionary leadership of Waliullah Basher (Shozib), RAW Corporation has evolved into a tier-one manufacturing partner for Fortune 500 institutions, global development organizations, and European fashion houses. Sourcing only the top 5% of raw hides and adhering to strict European REACH compliance, Shozib unites the rich generational tanning mastery of Hazaribagh with the rigorous design precision of Paris and Milan ateliers.
+    <!-- =====================================================================
+         4B. PARTNERS & INSTITUTIONAL PROOF (5x3 Architectural Logo Wall)
+         ===================================================================== -->
+    <section id="clientele">
+      <div class="container">
+        <div style="text-align: center;">
+          <div class="eyebrow-symmetric">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">CLIENTELE &amp; INSTITUTIONAL PROOF</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="serif" style="font-size: clamp(2rem, 3.4vw, 2.9rem); margin-bottom: 0.65rem; font-weight: 700; color: #121417;">
+            Trusted by Global Giants &amp; <span style="font-weight: 300;">Premier Institutions.</span>
+          </h2>
+          <p style="color: var(--ink-muted); font-size: 0.98rem; font-weight: 400; max-width: 640px; margin: 0 auto; line-height: 1.6;">
+            Direct OEM/ODM supplier and corporate merchandise partner with verified compliance standards.
           </p>
+        </div>
 
-          <!-- Verified Official Social & Contact Channels (Real Colored Brand Icons) -->
-          <div class="ceo-social-ledger">
-            <a href="https://www.linkedin.com/in/waliullah-basher/" target="_blank" rel="noopener noreferrer" class="ceo-social-channel linkedin-channel">
-              <img src="social_logos/linkedin.svg" alt="LinkedIn" class="social-brand-icon">
-              <span class="social-channel-label">LinkedIn Profile</span>
-            </a>
-            <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" class="ceo-social-channel whatsapp-channel">
-              <img src="social_logos/whatsapp.svg" alt="WhatsApp" class="social-brand-icon">
-              <span class="social-channel-label">WhatsApp (+880 1842 448883)</span>
-            </a>
-            <a href="https://www.facebook.com/shozib.waliullah" target="_blank" rel="noopener noreferrer" class="ceo-social-channel facebook-channel">
-              <img src="social_logos/facebook.svg" alt="Facebook" class="social-brand-icon">
-              <span class="social-channel-label">Facebook Profile</span>
-            </a>
-            <a href="https://www.instagram.com/shozib_waliullah/" target="_blank" rel="noopener noreferrer" class="ceo-social-channel instagram-channel">
-              <img src="social_logos/instagram.svg" alt="Instagram" class="social-brand-icon">
-              <span class="social-channel-label">Instagram Handle</span>
-            </a>
-            <a href="mailto:waliullah.basher@rawcorporation.com.bd" class="ceo-social-channel email-channel">
-              <img src="social_logos/email.svg" alt="Official Email" class="social-brand-icon">
-              <span class="social-channel-label">waliullah.basher@rawcorporation.com.bd</span>
-            </a>
+        <div class="partners-wall-frame">
+          <div class="partners-grid">
+            <div class="partner-cell" title="UNILEVER - Global FMCG Multinational">
+              <img src="client_logos/unilever.svg" alt="UNILEVER Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="CHEVRON - Global Energy Leader">
+              <img src="client_logos/chevron.svg" alt="CHEVRON Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="UN WOMEN - United Nations Entity">
+              <img src="client_logos/un_women.svg" alt="UN WOMEN Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="bKash - Leading Mobile Financial Service">
+              <img src="client_logos/bkash.svg" alt="bKash Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="JTI - Japan Tobacco International">
+              <img src="client_logos/jti.svg" alt="JTI Japan Tobacco International Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+
+            <div class="partner-cell" title="BRAC - Global Development Organization">
+              <img src="client_logos/brac.svg" alt="BRAC NGO Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="BAT - British American Tobacco">
+              <img src="client_logos/bat.svg" alt="BAT Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="BOSCH - Precision Engineering">
+              <img src="client_logos/bosch.svg" alt="BOSCH Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="ZARA - Inditex Fashion Group">
+              <img src="client_logos/zara.svg" alt="ZARA Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="MANGO - European Fashion Label">
+              <img src="client_logos/mango.svg" alt="MANGO Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+
+            <div class="partner-cell" title="AIBL - Al-Arafah Islami Bank">
+              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="PROTHOM ALO - Premier Media House">
+              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="JACK &amp; JONES - Bestseller Apparel Group">
+              <img src="client_logos/jack_jones.svg" alt="JACK &amp; JONES Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="UNITED GROUP - Premier Industrial Conglomerate">
+              <img src="client_logos/page4_xref_452.png" alt="UNITED GROUP Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="JAHANGIRNAGAR UNIVERSITY - Public Research University">
+              <img src="client_logos/page4_xref_444.png" alt="Jahangirnagar University Crest" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
           </div>
         </div>
       </div>
@@ -4294,20 +4644,20 @@
           Premier leathergoods design atelier and industrial manufacturing plant in Savar, Dhaka. Supplying bespoke goods to global institutions, European luxury labels, and distinguished corporate clientele worldwide.
         </p>
         <div class="footer-social-icons">
-          <a href="https://linkedin.com/company/raw-corporation/" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="footer-icon-link">
-            <img src="social_logos/linkedin.svg" alt="LinkedIn">
+          <a href="https://linkedin.com/company/raw-corporation/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" class="footer-icon-link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
           </a>
-          <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="footer-icon-link">
-            <img src="social_logos/whatsapp.svg" alt="WhatsApp">
+          <a href="https://wa.me/8801842448883" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp" class="footer-icon-link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
           </a>
-          <a href="https://facebook.com/theRAWcorporation/" target="_blank" rel="noopener noreferrer" title="Facebook" class="footer-icon-link">
-            <img src="social_logos/facebook.svg" alt="Facebook">
+          <a href="https://facebook.com/theRAWcorporation/" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" class="footer-icon-link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
           </a>
-          <a href="https://instagram.com/raw_corporation/" target="_blank" rel="noopener noreferrer" title="Instagram" class="footer-icon-link">
-            <img src="social_logos/instagram.svg" alt="Instagram">
+          <a href="https://instagram.com/raw_corporation/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram" class="footer-icon-link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
           </a>
-          <a href="mailto:info@rawcorporation.com.bd" title="Email" class="footer-icon-link">
-            <img src="social_logos/email.svg" alt="Email">
+          <a href="mailto:info@rawcorporation.com.bd" title="Email" aria-label="Email" class="footer-icon-link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
           </a>
         </div>
       </div>
@@ -4467,22 +4817,22 @@
         <span class="drawer-item-text">VERB &amp; CO.</span>
       </a>
 
-      <!-- 04: Leather -->
-      <a href="#materials" class="drawer-nav-item">
+      <!-- 04: Heritage -->
+      <a href="#about-ceo" class="drawer-nav-item">
         <span class="drawer-item-num">04</span>
-        <span class="drawer-item-text">Leather</span>
+        <span class="drawer-item-text">Heritage</span>
       </a>
 
-      <!-- 05: Clientele -->
+      <!-- 05: Partners -->
       <a href="#clientele" class="drawer-nav-item">
         <span class="drawer-item-num">05</span>
-        <span class="drawer-item-text">Clientele</span>
+        <span class="drawer-item-text">Partners</span>
       </a>
 
-      <!-- 06: Heritage -->
-      <a href="#about-ceo" class="drawer-nav-item">
+      <!-- 06: Leather -->
+      <a href="#materials" class="drawer-nav-item">
         <span class="drawer-item-num">06</span>
-        <span class="drawer-item-text">Heritage</span>
+        <span class="drawer-item-text">Leather</span>
       </a>
 
       <!-- 07: Simulator -->
