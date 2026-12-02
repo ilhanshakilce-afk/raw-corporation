@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 80" width="260" height="80" role="img" aria-label="bKash Logo" shape-rendering="geometricPrecision">
+  <!-- Geometric bKash Origami Bird Icon -->
+  <g transform="translate(18, 12)">
+    <polygon points="24,4 38,24 22,26" fill="#D11665"/>
+    <polygon points="38,24 54,18 42,36 22,26" fill="#E2136E"/>
+    <polygon points="6,14 24,4 22,26 14,32" fill="#B50D54"/>
+    <polygon points="22,26 42,36 28,50 18,40" fill="#9E0B49"/>
+    <polygon points="14,32 22,26 18,40" fill="#7A0737"/>
+    <polygon points="42,36 52,32 45,42" fill="#B50D54"/>
+  </g>
+  <!-- Crisp bKash Wordmark -->
+  <text x="86" y="52" font-family="'Gotham', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#1F242B">bKash</text>
+</svg>

@@ -828,25 +828,31 @@
   #rfq-modal .rfq-dialog {
     width: 95% !important;
     margin: 2.5svh auto !important;
-    padding: 2.25rem 1.25rem 1.5rem !important;
-    max-height: 93svh !important;
-    border-radius: 8px !important;
+    padding: 0 !important;
+    max-height: 93dvh !important;
+    border-radius: 14px !important;
+  }
+  #rfq-modal .rfq-masthead {
+    padding: 1.35rem 1.15rem 1.15rem !important;
+  }
+  #rfq-modal .rfq-body {
+    padding: 1.15rem 1.05rem 1.45rem !important;
   }
   #rfq-modal .rfq-close {
-    top: 0.85rem !important;
-    right: 0.85rem !important;
-    font-size: 1.4rem !important;
-    padding: 0.4rem !important;
+    top: 1rem !important;
+    right: 1rem !important;
+    font-size: 1.1rem !important;
+    padding: 0 !important;
   }
   #rfq-modal .rfq-dialog h2 {
-    font-size: 1.65rem !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
+    font-size: 1.5rem !important;
+    line-height: 1.18 !important;
+    margin-bottom: 0.45rem !important;
   }
   #rfq-modal .rfq-dialog p {
-    font-size: 0.82rem !important;
-    margin-bottom: 1.5rem !important;
-    line-height: 1.45 !important;
+    font-size: 0.8rem !important;
+    margin-bottom: 0 !important;
+    line-height: 1.48 !important;
   }
   #rfq-modal .rfq-form-group {
     margin-bottom: 1.25rem !important;

@@ -346,6 +346,12 @@
   function openRFQ() {
     var modal = document.getElementById('rfq-modal');
     _rfqOpenedAt = Date.now();
+    var ctaName = document.getElementById('cta-name');
+    var ctaEmail = document.getElementById('cta-email');
+    var rfqName = document.getElementById('rfq-name');
+    var rfqEmail = document.getElementById('rfq-email');
+    if (ctaName && rfqName && !rfqName.value && ctaName.value) rfqName.value = ctaName.value;
+    if (ctaEmail && rfqEmail && !rfqEmail.value && ctaEmail.value) rfqEmail.value = ctaEmail.value;
     if (modal) modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -388,8 +394,10 @@
   function getRFQPayload() {
     var catChip = document.querySelector('#rfq-category-chips .rfq-chip.active');
     var volChip = document.querySelector('#rfq-volume-chips .rfq-chip.active');
+    var finishChip = document.querySelector('#rfq-finish-chips .rfq-chip.active');
     var rawCat = catChip && catChip.dataset ? catChip.dataset.val : '';
     var rawVol = volChip && volChip.dataset ? volChip.dataset.val : '';
+    var rawFinish = finishChip && finishChip.dataset ? sanitizeSingleLine(finishChip.dataset.val, 80) : '';
 
     var category = ALLOWED_CATEGORIES.has(rawCat) ? rawCat : 'Executive Luggage & Bags';
     var volume = ALLOWED_VOLUMES.has(rawVol) ? rawVol : '50 - 200 Units (Boutique / Pilot)';
@@ -402,6 +410,11 @@
     var notesEl = document.getElementById('rfq-notes');
     var hpEl = document.getElementById('rfq-website');
 
+    var baseNotes = sanitizeMultiLine(notesEl && notesEl.value, 1000);
+    var combinedNotes = rawFinish
+      ? ('Preferred Grade: ' + rawFinish + (baseNotes ? ' | ' + baseNotes : ''))
+      : baseNotes;
+
     return {
       category: category,
       volume: volume,
@@ -410,9 +423,62 @@
       email: sanitizeSingleLine(emailEl && emailEl.value, 150),
       phone: sanitizeSingleLine(phoneEl && phoneEl.value, 32),
       destination: sanitizeSingleLine(destEl && destEl.value, 120) || 'Dhaka / FOB',
-      notes: sanitizeMultiLine(notesEl && notesEl.value, 1000),
+      notes: combinedNotes,
       website: hpEl ? String(hpEl.value || '').trim() : ''
     };
+  }
+
+  function handleDirectInquirySubmit(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    var form = document.getElementById('direct-inquiry-form');
+    var fb = document.getElementById('cta-form-feedback');
+    if (!form) return;
+    var hpEl = document.getElementById('cta-website-hp');
+    if (hpEl && String(hpEl.value || '').trim() !== '') return;
+    if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+
+    var nameEl = document.getElementById('cta-name');
+    var emailEl = document.getElementById('cta-email');
+    var budgetEl = document.getElementById('cta-budget');
+    var detailsEl = document.getElementById('cta-details');
+
+    var emailVal = emailEl ? sanitizeSingleLine(emailEl.value, 150).toLowerCase() : '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal) || DISPOSABLE_EMAIL_DOMAINS.has(emailVal.split('@')[1] || '')) {
+      if (fb) fb.textContent = 'Please provide a valid business email address.';
+      if (emailEl) emailEl.focus();
+      return;
+    }
+
+    var senderName = sanitizeSingleLine(nameEl && nameEl.value, 100) || 'Executive Partner';
+    var budget = sanitizeSingleLine(budgetEl && budgetEl.value, 100) || 'Custom B2B Allocation';
+    var details = sanitizeMultiLine(detailsEl && detailsEl.value, 800);
+
+    persistRFQToAtelierServer({
+      category: 'Executive Luggage & Bags',
+      volume: '50 - 200 Units (Boutique / Pilot)',
+      name: senderName,
+      company: 'Direct Executive Inquiry',
+      email: emailVal,
+      phone: '+8801842448883',
+      destination: 'Direct Meeting Request',
+      notes: 'Budget Tier: ' + budget + (details ? ' | Details: ' + details : ''),
+      website: ''
+    }, 'schedule-meeting');
+
+    if (fb) {
+      fb.textContent = 'Meeting request prepared for Waliullah Basher — opening direct executive desk.';
+    }
+
+    var msg =
+      '*RAW CORPORATION · EXECUTIVE MEETING REQUEST*\n' +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '• *Name:* ' + senderName + '\n' +
+      '• *Email:* ' + emailVal + '\n' +
+      '• *Project Budget:* ' + budget + '\n' +
+      (details ? '• *Project Details:* ' + details + '\n' : '') +
+      '━━━━━━━━━━━━━━━━━━━━\n' +
+      '_Requested via Want To Discuss With Me consultation desk._';
+    window.open('https://wa.me/8801842448883?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   }
 
   function persistRFQToAtelierServer(p, channel) {
@@ -690,6 +756,18 @@
         chip.classList.add('active');
       });
     });
+    document.querySelectorAll('#rfq-finish-chips .rfq-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('#rfq-finish-chips .rfq-chip').forEach(function (c) {
+          c.classList.remove('active');
+        });
+        chip.classList.add('active');
+      });
+    });
+    var directForm = document.getElementById('direct-inquiry-form');
+    if (directForm) {
+      directForm.addEventListener('submit', handleDirectInquirySubmit);
+    }
     var rfqForm = document.getElementById('rfq-form');
     if (rfqForm) {
       rfqForm.addEventListener('submit', handleRFQSubmit);

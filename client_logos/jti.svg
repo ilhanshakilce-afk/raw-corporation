@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80" role="img" aria-label="JTI Japan Tobacco International Logo" shape-rendering="geometricPrecision">
+  <!-- Clean Architectural JTI Mark & Typography -->
+  <rect x="20" y="16" width="52" height="48" rx="4" fill="#1F242B"/>
+  <text x="46" y="48" text-anchor="middle" font-family="'Gotham', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#FFFFFF">JTI</text>
+  <g fill="#2C323B" font-family="'Gotham', 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif">
+    <text x="86" y="39" font-size="23" font-weight="700" letter-spacing="2.5">JTI</text>
+    <text x="86" y="55" font-size="8.2" font-weight="600" letter-spacing="1.2" fill="#5C626C">JAPAN TOBACCO INT'L</text>
+  </g>
+</svg>
