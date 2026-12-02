@@ -401,11 +401,24 @@
       border-bottom: 1px solid var(--line);
     }
     @media (min-width: 1024px) {
-      #hero {
-        padding: clamp(6.75rem, 11dvh, 8.25rem) 0 clamp(2rem, 4dvh, 2.75rem);
+      .hero-fold-stage {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-fold-stage #hero {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+        padding: clamp(7.75rem, 11.5dvh, 8.75rem) 0 clamp(1.5rem, 3dvh, 2.5rem);
         position: relative;
         background: var(--bg);
-        border-bottom: 1px solid var(--line);
+        border-bottom: none;
+      }
+      .hero-fold-stage .luxury-value-bar {
+        flex: 0 0 auto;
+        margin-top: auto;
       }
     }
     .hero-grid {
@@ -477,12 +490,14 @@
     @media (min-width: 1024px) {
       .hero-visual {
         width: 100%;
-        max-width: min(440px, 54dvh);
+        max-width: min(560px, 64dvh);
         margin-left: auto;
       }
       .hero-visual .ratio-3-4 {
         aspect-ratio: 1 / 1;
-        max-height: clamp(315px, 51dvh, 420px);
+        height: min(540px, calc(100dvh - 255px));
+        min-height: 360px;
+        width: 100%;
         overflow: hidden;
       }
       .hero-visual .ratio-3-4 img {
@@ -842,39 +857,146 @@
       .dialogue-action-btn { width: 100%; max-width: 280px; }
     }
 
-    /* RFQ Modal */
+    /* RFQ Modal - White & Champagne Gold Luxury Edition */
     #rfq-modal {
-      position: fixed; inset: 0; z-index: 300; pointer-events: none; visibility: hidden; transition: visibility 0.4s ease;
+      position: fixed; inset: 0; z-index: 10050; pointer-events: none; visibility: hidden; transition: visibility 0.4s ease;
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
     }
     #rfq-modal.is-open { pointer-events: auto; visibility: visible; }
     .modal-backdrop {
-      position: absolute; inset: 0; background: rgba(13, 13, 12, 0.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      position: absolute; inset: 0; background: rgba(20, 19, 16, 0.56); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       opacity: 0; transition: opacity 0.4s ease;
     }
     #rfq-modal.is-open .modal-backdrop { opacity: 1; }
     .rfq-dialog {
-      position: relative; background: var(--surface-card); color: #FFFFFF;
-      max-width: 54rem; width: 90%; margin: 3dvh auto; max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain;
-      padding: 3rem 2.5rem max(2.5rem, env(safe-area-inset-bottom)); border: 1px solid var(--line-on-dark);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); transform: translateY(2rem);
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(165deg, #FFFFFF 0%, #FCF9F2 100%);
+      color: #141412;
+      max-width: 54rem; width: 100%; margin: 0 auto; max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain;
+      padding: 2.25rem 2.5rem max(2rem, env(safe-area-inset-bottom));
+      border: 1px solid rgba(176, 137, 68, 0.48);
+      border-radius: 12px;
+      box-shadow: 0 32px 80px rgba(20, 18, 14, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateY(2rem);
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #rfq-modal.is-open .rfq-dialog { transform: translateY(0); }
-    .rfq-close { position: absolute; top: 2rem; right: 2rem; font-size: 1.5rem; color: var(--gold); cursor: pointer; }
-    .rfq-form-group { margin-bottom: 2rem; }
-    .rfq-label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 0.85rem; }
-    .rfq-chip-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .rfq-dialog .eyebrow { color: #8A672C; margin-bottom: 0.75rem; }
+    .rfq-dialog .eyebrow::before,
+    .rfq-dialog .eyebrow::after { background: #C8A45D; }
+    .rfq-dialog-title {
+      font-family: "Gotham", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      color: #141412;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.025em;
+    }
+    .rfq-dialog-title em {
+      color: #9C7838;
+      font-weight: 300;
+    }
+    .rfq-dialog-desc {
+      color: #5E5B55;
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .rfq-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      width: 40px; height: 40px; border-radius: 9999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; color: #8A672C;
+      background: #FFFFFF; border: 1px solid rgba(176, 137, 68, 0.38);
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .rfq-close:hover { background: #9C7838; color: #FFFFFF; border-color: #9C7838; }
+    .rfq-form-group { margin-bottom: 1.35rem; }
+    .rfq-label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em; color: #8A672C; margin-bottom: 0.65rem;
+    }
+    .rfq-chip-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; }
     .rfq-chip {
-      padding: 0.65rem 1.25rem; border: 1px solid var(--line-on-dark); font-size: 0.85rem;
-      color: var(--on-dark-muted); cursor: pointer; transition: all 0.25s ease; background: transparent;
+      padding: 0.62rem 1.15rem;
+      border: 1px solid rgba(176, 137, 68, 0.32);
+      border-radius: 6px;
+      font-size: 0.82rem; font-weight: 500;
+      color: #2B2A28; cursor: pointer;
+      transition: all 0.22s ease;
+      background: #FFFFFF;
     }
-    .rfq-chip.active, .rfq-chip:hover { background: var(--gold); color: var(--surface-dark); border-color: var(--gold); font-weight: 600; }
+    .rfq-chip:hover {
+      border-color: #B08944;
+      background: #FAF5EA;
+      color: #6B4F1D;
+    }
+    .rfq-chip.active {
+      background: linear-gradient(135deg, #CFA961 0%, #9C7838 100%);
+      color: #FFFFFF;
+      border-color: #9C7838;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(156, 120, 56, 0.24);
+    }
     .rfq-input, .rfq-textarea {
-      width: 100%; background: #0A0A09; border: 1px solid var(--line-on-dark); padding: 0.95rem 1.25rem;
-      color: #FFFFFF; font-family: inherit; font-size: 0.95rem; margin-bottom: 1rem;
+      width: 100%; background: #FFFFFF;
+      border: 1px solid rgba(176, 137, 68, 0.32);
+      border-radius: 6px;
+      padding: 0.9rem 1.15rem;
+      color: #141412; font-family: inherit; font-size: 0.94rem; font-weight: 400; margin-bottom: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .rfq-input-row { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .rfq-input::placeholder, .rfq-textarea::placeholder { color: #8E8A80; }
+    .rfq-input:focus, .rfq-textarea:focus {
+      outline: none;
+      border-color: #9C7838;
+      box-shadow: 0 0 0 3px rgba(176, 137, 68, 0.14);
+    }
+    .rfq-input-row { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     @media (min-width: 640px) { .rfq-input-row { grid-template-columns: 1fr 1fr; } }
+    .rfq-submit-gold {
+      background: linear-gradient(135deg, #CFA961 0%, #9C7838 100%);
+      color: #FFFFFF;
+      border: 1px solid #9C7838;
+      border-radius: 9999px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(156, 120, 56, 0.25);
+    }
+    .rfq-submit-gold:hover {
+      background: linear-gradient(135deg, #B89146 0%, #86652A 100%);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .rfq-submit-white-gold {
+      background: #FFFFFF;
+      color: #8A672C;
+      border: 1px solid rgba(176, 137, 68, 0.55);
+      border-radius: 9999px;
+      font-weight: 600;
+    }
+    .rfq-submit-white-gold:hover {
+      background: #FAF5EA;
+      border-color: #9C7838;
+      color: #6B4F1D;
+    }
+    .btn-trigger-rfq {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FCF8EE 100%) !important;
+      border: 1px solid rgba(176, 137, 68, 0.55) !important;
+      border-radius: 9999px !important;
+      color: #8A672C !important;
+      padding: 0.72rem 1.55rem !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 16px rgba(176, 137, 68, 0.12) !important;
+      transition: all 0.25s ease !important;
+    }
+    .btn-trigger-rfq:hover {
+      background: linear-gradient(135deg, #CFA961 0%, #9C7838 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #9C7838 !important;
+      box-shadow: 0 8px 22px rgba(156, 120, 56, 0.22) !important;
+    }
 
     /* Footer */
     #site-footer {
@@ -3014,8 +3136,8 @@
       body.raw-atelier #site-header .menu-trigger-btn {
         display: none !important;
       }
-      body.raw-atelier #hero {
-        padding-top: clamp(8.75rem, 13.5dvh, 9.75rem) !important;
+      body.raw-atelier .hero-fold-stage #hero {
+        padding-top: clamp(7.75rem, 11.5dvh, 8.75rem) !important;
       }
     }
     @media (max-width: 1024px) {
@@ -3510,6 +3632,7 @@
   </header>
 
   <main>
+    <div class="hero-fold-stage">
     <!-- =====================================================================
          2. HERO SECTION
          ===================================================================== -->
@@ -3583,6 +3706,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /.hero-fold-stage -->
 
     <!-- =====================================================================
          2A. CLIENTELE & INSTITUTIONAL PROOF (Monochrome Partner Marquee)
@@ -4251,9 +4375,9 @@
     <div class="modal-backdrop"></div>
     <div class="rfq-dialog">
       <button type="button" class="rfq-close" aria-label="Close Commission Modal">✕</button>
-      <div class="eyebrow eyebrow-dark">Bespoke Production Commission</div>
-      <h2 class="serif" style="font-size: 2.4rem; margin-bottom: 0.75rem;">Commission Your <em>Production Run.</em></h2>
-      <p style="color: var(--on-dark-muted); font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.6;">
+      <div class="eyebrow">Bespoke Production Commission</div>
+      <h2 class="serif rfq-dialog-title">Commission Your <em>Production Run.</em></h2>
+      <p class="rfq-dialog-desc">
         Configure your production requirements below. Our team prepares CAD counter-samples within 5–7 business days and ships worldwide via DHL Express.
       </p>
 
@@ -4299,14 +4423,14 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
-          <button type="submit" class="cta-btn cta-solid-gold" style="flex-grow: 1; justify-content: center;">
+          <button type="submit" class="cta-btn rfq-submit-gold" style="flex-grow: 1; justify-content: center;">
             Dispatch to CEO via WhatsApp <span class="arrow">→</span>
           </button>
-          <button type="button" id="rfq-email-submit-btn" class="cta-btn cta-ghost-gold" style="flex-grow: 1; justify-content: center;">
+          <button type="button" id="rfq-email-submit-btn" class="cta-btn rfq-submit-white-gold" style="flex-grow: 1; justify-content: center;">
             Dispatch via Executive Email →
           </button>
         </div>
-        <p id="rfq-server-feedback" role="status" aria-live="polite" style="margin-top:0.85rem;font-size:0.86rem;color:#CABB9F;min-height:1.2em;"></p>
+        <p id="rfq-server-feedback" role="status" aria-live="polite" style="margin-top:0.85rem;font-size:0.86rem;color:#8A672C;font-weight:600;min-height:1.2em;"></p>
       </form>
     </div>
   </div>
@@ -4382,6 +4506,6 @@
   </aside>
 
   <!-- Hardened External Production Runtime (Enables Strict CSP script-src 'self' with Zero Inline JS) -->
-  <script src="raw_atelier.js?v=1" defer></script>
+  <script src="raw_atelier.js?v=20261203_v2" defer></script>
 </body>
 </html>
