@@ -530,6 +530,7 @@
         img.className = 'mat-specimen-img';
         img.setAttribute('src', l.swatchImg || 'extracted_assets/leather_swatches/leather_01_printed.png');
         img.setAttribute('alt', cleanName + ' Macro Specimen');
+        img.setAttribute('loading', 'eager');
         img.setAttribute('decoding', 'async');
         var codeBadge = document.createElement('span');
         codeBadge.className = 'mat-specimen-code';
