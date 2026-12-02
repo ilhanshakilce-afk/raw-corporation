@@ -53,7 +53,7 @@
   display: contents;
 }
 .footer-giant-watermark {
-  font-family: 'Cinzel', 'Playfair Display', serif;
+  font-family: "Gotham", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(3.5rem, 14vw, 11rem);
   font-weight: 700;
   text-align: center;
@@ -700,7 +700,7 @@
     padding-top: 0.4rem !important;
     margin-bottom: 0.35rem !important;
   }
-  #spec-leathers-list div[style*="border-top: 1px dashed"] {
+  #spec-leathers-list div[style*="border-top"] {
     font-size: 0.7rem !important;
     padding-top: 0.3rem !important;
   }
@@ -1818,7 +1818,7 @@
 }
 
 .brand-wordmark-text {
-  font-family: 'Cinzel', 'Playfair Display', serif !important;
+  font-family: "Gotham", -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 1.18rem !important; /* 1.4x larger */
   font-weight: 700 !important;
   letter-spacing: 0.26em !important;
@@ -1829,30 +1829,13 @@
   transition: font-size 0.3s ease, letter-spacing 0.3s ease;
 }
 
-/* Scrolled state for RAW Header */
-#site-header.scrolled .brand-crest-box {
-  max-height: 0 !important;
-  height: 0 !important;
-  opacity: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  transform: translateY(-12px) !important;
-  pointer-events: none !important;
-}
-
-#site-header.scrolled .brand-crest-img {
-  height: 0 !important;
-  max-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  opacity: 0 !important;
-}
-
-#site-header.scrolled .brand-wordmark-text {
+/* Scrolled state for RAW Header - Keep full master logo visible */
+#site-header.scrolled .brand-master-header-img {
+  height: 40px !important;
+  max-height: none !important;
   opacity: 1 !important;
   visibility: visible !important;
-  color: #FFFFFF !important;
+  transform: none !important;
 }
 
 #site-header.scrolled {

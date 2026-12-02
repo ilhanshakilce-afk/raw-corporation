@@ -11,6 +11,7 @@ Thumbs.db
 .env.*
 !.env.example
 raw_server.py
+raw_wsgi.py
 raw_db.py
 raw_redis.py
 raw_validation.py
@@ -18,6 +19,9 @@ raw_admin.js
 admin.html
 schema_postgres.sql
 requirements.txt
+gunicorn.conf.py
+Dockerfile
+Procfile
 tests/
 .venv/
 .pytest_cache/
@@ -28,3 +32,6 @@ __pycache__/
 
 # Local Legacy Archives
 _archive/
+
+# Daily encrypted/checksummed DB & source backups
+.backups/

@@ -2,5 +2,5 @@ version: STSv1
 mode: enforce
 mx: *.google.com
 mx: *.resend.com
-mx: mail.raw.com.bd
+mx: mail.rawcorporation.com.bd
 max_age: 604800

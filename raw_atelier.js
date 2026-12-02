@@ -33,6 +33,7 @@
     'Executive Luggage & Bags',
     'Wallets & Small Leather Goods',
     'URBAIN Couture Leather Jackets',
+    'VERB & CO Luxury Leather Goods',
     'Lifestyle Accessories',
     'Tannery Swatches & Trims'
   ]);
@@ -94,36 +95,39 @@
       leathers: [
         {
           name: '1. Printed Leather',
-          code: 'STYLE: RL6PL2301',
-          desc: 'Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and shrugs off everyday scuffs and abrasion.',
+          code: 'RL6PL2301',
+          swatchImg: 'extracted_assets/leather_swatches/leather_01_printed.png',
+          desc: 'Full-grain cowhide embossed under calibrated hydraulic plates at 85°C. Micro-pebble grain holds crisp architectural structure and resists everyday abrasion.',
           sub: '1.2 – 1.4 mm',
           temper: 'Medium-Firm Hand',
-          tensile: '> 220 N/cm² (ISO 3376)',
-          tear: '> 45 N (ISO 3377-2)',
+          tensile: '> 220 N/cm²',
+          tear: '> 45 N',
           flex: '50,000 Cycles Bally',
           rub: 'Dry 500+ / Wet 200+ (ISO 11640)',
           app: 'Structured Executive Briefcases, Hard-Shell Totes & Organizers'
         },
         {
           name: '2. Aniline Leather',
-          code: 'STYLE: RL6AL2302',
-          desc: 'Drum-dyed straight through with transparent organic oils—zero plastic spray or heavy cover. Open-pore grain breathes freely and develops a magnificent bespoke patina.',
+          code: 'RL6AL2302',
+          swatchImg: 'extracted_assets/leather_swatches/leather_03_brushed.png',
+          desc: 'Drum-dyed straight through with transparent organic oils—zero plastic spray. Open-pore grain breathes freely and develops a bespoke patina.',
           sub: '1.1 – 1.3 mm',
           temper: 'Buttery Soft Pliable',
-          tensile: '> 165 N/cm² (ISO 3376)',
-          tear: '> 35 N (ISO 3377-2)',
+          tensile: '> 165 N/cm²',
+          tear: '> 35 N',
           flex: '100,000 Cycles Bally',
           rub: 'Dry 300+ / Wet 100+ (ISO 11640)',
           app: 'URBAIN Runway Outerwear, Bespoke Vests & Driving Gloves'
         },
         {
           name: '3. Brushed Leather',
-          code: 'STYLE: RL6BL2303',
-          desc: 'Grain lightly buffed by hand across oscillating wheels and sealed with natural carnauba wax. Leaves a refined satin sheen that diffuses boardroom glare.',
+          code: 'RL6BL2303',
+          swatchImg: 'extracted_assets/leather_swatches/leather_02_aniline.png',
+          desc: 'Grain lightly buffed by hand across oscillating wheels and sealed with natural carnauba wax for a diffused satin sheen without glare.',
           sub: '1.3 – 1.5 mm',
           temper: 'Balanced Firm Hand',
-          tensile: '> 195 N/cm² (ISO 3376)',
-          tear: '> 42 N (ISO 3377-2)',
+          tensile: '> 195 N/cm²',
+          tear: '> 42 N',
           flex: '60,000 Cycles Bally',
           rub: 'Dry 500+ / Wet 250+ (ISO 11640)',
           app: 'Dress Belts, Bifold Wallets & Hand-Stitched Executive Goods'
@@ -138,36 +142,39 @@
       leathers: [
         {
           name: '1. Patent Leather',
-          code: 'STYLE: RL6PL2304',
+          code: 'RL6PL2304',
+          swatchImg: 'extracted_assets/leather_swatches/leather_04_patent.png',
           desc: 'Coated with a crystal-clear mirror-gloss polyurethane lacquer. Completely waterproof and stain-impervious, formulated to flex without micro-cracking.',
           sub: '1.1 – 1.3 mm',
           temper: 'Resilient Spring',
-          tensile: '> 210 N/cm² (ISO 3376)',
-          tear: '> 40 N (ISO 3377-2)',
+          tensile: '> 210 N/cm²',
+          tear: '> 40 N',
           flex: '50,000 Cycles Bally',
           rub: 'Dry 1,000+ / Wet 500+ (ISO 11640)',
           app: 'Evening Clutches, Runway Trims & High-Gloss Accent Panels'
         },
         {
           name: '2. Pigmented Leather',
-          code: 'STYLE: RL6PL2305',
-          desc: 'Finished with cross-linked mineral pigments for uniform color consistency across 10,000+ unit production runs. Maximum UV colorfastness and wipe-clean maintenance.',
+          code: 'RL6PL2305',
+          swatchImg: 'extracted_assets/leather_swatches/leather_06_nubuck.png',
+          desc: 'Finished with cross-linked mineral pigments for uniform color consistency across large production runs. Maximum UV colorfastness and wipe-clean care.',
           sub: '1.2 – 1.4 mm',
           temper: 'Balanced Hand',
-          tensile: '> 230 N/cm² (ISO 3376)',
-          tear: '> 50 N (ISO 3377-2)',
+          tensile: '> 230 N/cm²',
+          tear: '> 50 N',
           flex: '80,000 Cycles Bally',
           rub: 'Dry 1,000+ / Wet 500+ (ISO 11640)',
           app: 'High-Traffic Corporate Portfolios, Diplomatic Folios & Tech Cases'
         },
         {
           name: '3. Nubuck Leather',
-          code: 'STYLE: RL6NL2306',
-          desc: 'Top-grain cowhide snuffed with fine diamond abrasive to produce a dense velvet nap. Immersion-treated for hydrophobic water repellency without compromising breathability.',
+          code: 'RL6NL2306',
+          swatchImg: 'extracted_assets/leather_swatches/leather_05_pigmented.png',
+          desc: 'Top-grain cowhide snuffed with fine diamond abrasive to produce a dense velvet nap. Immersion-treated for hydrophobic water repellency.',
           sub: '1.3 – 1.5 mm',
           temper: 'Soft & Supple',
-          tensile: '> 185 N/cm² (ISO 3376)',
-          tear: '> 38 N (ISO 3377-2)',
+          tensile: '> 185 N/cm²',
+          tear: '> 38 N',
           flex: '70,000 Cycles Bally',
           rub: 'Dry 250+ / Wet 80+ (ISO 11640)',
           app: 'Casual Luxury Weekenders, Artisan Backpacks & Padded Collar Linings'
@@ -182,36 +189,39 @@
       leathers: [
         {
           name: '1. Laminated Leather',
-          code: 'STYLE: RL6LL2307',
-          desc: 'Bovine hide thermal-bonded with reflective champagne gold and metallic polymer foils. Engineered with high-adhesion interlayers to prevent flex delamination.',
+          code: 'RL6LL2307',
+          swatchImg: 'extracted_assets/leather_swatches/leather_07_laminated.png',
+          desc: 'Bovine hide thermal-bonded with reflective champagne gold and metallic polymer foils. Engineered with high-adhesion interlayers to prevent delamination.',
           sub: '1.0 – 1.2 mm',
           temper: 'Flexible Sheen',
-          tensile: '> 175 N/cm² (ISO 3376)',
-          tear: '> 35 N (ISO 3377-2)',
+          tensile: '> 175 N/cm²',
+          tear: '> 35 N',
           flex: '40,000 Cycles Bally',
           rub: 'Dry 400+ / Wet 150+ (ISO 11640)',
           app: 'Couture Edge Piping, Metallic Trims & Limited Runway Accents'
         },
         {
           name: '2. Suede Leather',
-          code: 'STYLE: RL6SL2308',
-          desc: 'Under-split hide buffed into a silky velvet velour. Deeply absorbs organic dyestuffs for intense, lightfast coloration that stays supple.',
+          code: 'RL6SL2308',
+          swatchImg: 'extracted_assets/leather_swatches/leather_08_suede.png',
+          desc: 'Under-split hide buffed into a silky velvet velour. Deeply absorbs organic dyestuffs for intense, lightfast coloration that remains supple.',
           sub: '1.2 – 1.4 mm',
           temper: 'Silky Velour',
-          tensile: '> 160 N/cm² (ISO 3376)',
-          tear: '> 40 N (ISO 3377-2)',
+          tensile: '> 160 N/cm²',
+          tear: '> 40 N',
           flex: '80,000 Cycles Bally',
           rub: 'Dry 200+ / Wet 50+ (ISO 11640)',
           app: 'Ultra-Luxury Bag Linings, Watch Rolls, Valet Trays & Overshirts'
         },
         {
           name: '3. Milled Leather',
-          code: 'STYLE: RL6ML2309',
+          code: 'RL6ML2309',
+          swatchImg: 'extracted_assets/leather_swatches/leather_09_milled.png',
           desc: 'Tumbled in dry wooden drums for 8 continuous hours. Breaks the grain fibers into a rich pebble texture with relaxed, slouchy drape.',
           sub: '1.4 – 1.6 mm',
           temper: 'Supple Broken-In',
-          tensile: '> 210 N/cm² (ISO 3376)',
-          tear: '> 48 N (ISO 3377-2)',
+          tensile: '> 210 N/cm²',
+          tear: '> 48 N',
           flex: '100,000 Cycles Bally',
           rub: 'Dry 500+ / Wet 200+ (ISO 11640)',
           app: 'Everyday Slouch Totes, Messenger Bags & Soft-Structure Duffles'
@@ -226,36 +236,39 @@
       leathers: [
         {
           name: '1. Pull-Up Leather',
-          code: 'STYLE: RL6PL2310',
-          desc: 'Impregnated under heat with melted beef tallow and micro-crystalline waxes. Bending or pulling causes the oils to migrate, creating a dynamic marbled color burst.',
+          code: 'RL6PL2310',
+          swatchImg: 'extracted_assets/leather_swatches/leather_10_pullup.png',
+          desc: 'Impregnated under heat with melted beef tallow and micro-crystalline waxes. Bending or pulling causes oils to migrate into a marbled color burst.',
           sub: '1.6 – 1.8 mm',
           temper: 'Rich Waxy Pliable',
-          tensile: '> 240 N/cm² (ISO 3376)',
-          tear: '> 55 N (ISO 3377-2)',
+          tensile: '> 240 N/cm²',
+          tear: '> 55 N',
           flex: '60,000 Cycles Bally',
           rub: 'Dry 400+ / Wet 150+ (ISO 11640)',
           app: 'Heavy Heritage Travel Duffles, Diplomatic Portfolios & Heavy Belts'
         },
         {
           name: '2. Split Leather',
-          code: 'STYLE: RL6SL2311',
-          desc: 'Dense lower reticular corium hide treated with high-abrasion resin coatings. Exceptionally rigid and tear-resistant for heavy load structural supports.',
+          code: 'RL6SL2311',
+          swatchImg: 'extracted_assets/leather_swatches/leather_11_split.png',
+          desc: 'Dense lower reticular corium hide treated with high-abrasion resin coatings. Exceptionally rigid and tear-resistant for heavy structural supports.',
           sub: '1.4 – 1.6 mm',
           temper: 'Rigid Structural',
-          tensile: '> 220 N/cm² (ISO 3376)',
-          tear: '> 52 N (ISO 3377-2)',
+          tensile: '> 220 N/cm²',
+          tear: '> 52 N',
           flex: '50,000 Cycles Bally',
           rub: 'Dry 600+ / Wet 300+ (ISO 11640)',
           app: 'Bag Bottom Reinforcements, Structural Gussets & Industrial Tool Rolls'
         },
         {
           name: '3. Vintage Leather',
-          code: 'STYLE: RL6VL2312',
-          desc: 'Tumbled with antique wash treatments and hand-burnished with dark wax creams. Provides that authentic, storied vintage look straight off the crafting bench.',
+          code: 'RL6VL2312',
+          swatchImg: 'extracted_assets/leather_swatches/leather_12_vintage.png',
+          desc: 'Tumbled with antique wash treatments and hand-burnished with dark wax creams for an authentic, storied patina straight off the bench.',
           sub: '1.3 – 1.5 mm',
           temper: 'Distressed Waxed',
-          tensile: '> 200 N/cm² (ISO 3376)',
-          tear: '> 45 N (ISO 3377-2)',
+          tensile: '> 200 N/cm²',
+          tear: '> 45 N',
           flex: '70,000 Cycles Bally',
           rub: 'Dry 450+ / Wet 200+ (ISO 11640)',
           app: 'Aviator Flight Bombers, Cafe Racers & Executive Travel Folios'
@@ -270,36 +283,39 @@
       leathers: [
         {
           name: '1. Nappa Leather',
-          code: 'STYLE: RL6NL2313',
-          desc: 'Full-grain lambskin and lightweight calf drum-tanned with rich fat liquors. Unbelievably soft, feather-light, and molds effortlessly to the body.',
+          code: 'RL6NL2313',
+          swatchImg: 'extracted_assets/leather_swatches/leather_14_crust.png',
+          desc: 'Full-grain lambskin and lightweight calf drum-tanned with rich fat liquors. Feather-light and effortlessly supple.',
           sub: '0.8 – 1.0 mm',
           temper: 'Feather-Soft Drape',
-          tensile: '> 145 N/cm² (ISO 3376)',
-          tear: '> 30 N (ISO 3377-2)',
+          tensile: '> 145 N/cm²',
+          tear: '> 30 N',
           flex: '100,000 Cycles Bally',
           rub: 'Dry 500+ / Wet 200+ (ISO 11640)',
           app: 'URBAIN Couture Jackets, Slim Cardholders & Luxury Pocket Trim'
         },
         {
           name: '2. Crust Leather',
-          code: 'STYLE: RL6CL2314',
-          desc: 'Naturally drum-tanned and air-dried with zero top coat. Absorbent surface is specifically engineered for custom hand-painting, artisanal patina burnishing, or bespoke dye batches.',
+          code: 'RL6CL2314',
+          swatchImg: 'extracted_assets/leather_swatches/leather_15_lining.png',
+          desc: 'Naturally drum-tanned and air-dried with zero top coat. Absorbent surface engineered for hand-painting, patina burnishing, or bespoke dyes.',
           sub: '1.2 – 1.4 mm',
           temper: 'Natural Firm',
-          tensile: '> 200 N/cm² (ISO 3376)',
-          tear: '> 45 N (ISO 3377-2)',
+          tensile: '> 200 N/cm²',
+          tear: '> 45 N',
           flex: '50,000 Cycles Bally',
           rub: 'Unfinished Raw Crust',
-          app: 'Artisan Cobbler Footwear, Hand-Patina Goods & Bespoke Custom Dye Batches'
+          app: 'Artisan Cobbler Footwear, Hand-Patina Goods & Custom Dye Batches'
         },
         {
           name: '3. Lining Leather',
-          code: 'STYLE: RL6LL2315',
-          desc: 'Ultra-thin calf and goat hide tanned for sweat resistance (ISO 11641 Grade 4-5) and colorfastness. Protects personal contents inside bags and pockets without adding bulk.',
+          code: 'RL6LL2315',
+          swatchImg: 'extracted_assets/leather_swatches/leather_13_nappa.png',
+          desc: 'Ultra-thin calf and goat hide tanned for sweat resistance (ISO 11641 Grade 4-5) and colorfastness inside wallets, briefcases, and outerwear.',
           sub: '0.6 – 0.8 mm',
           temper: 'Thin & Silky',
-          tensile: '> 120 N/cm² (ISO 3376)',
-          tear: '> 25 N (ISO 3377-2)',
+          tensile: '> 120 N/cm²',
+          tear: '> 25 N',
           flex: '80,000 Cycles Bally',
           rub: 'Dry 600+ / Wet 350+ (ISO 11640)',
           app: 'Wallet Interior Billfolds, Handbag Liners & Keepsake Jewelry Chests'
@@ -474,7 +490,7 @@
       (p.notes || 'Please share standard swatch book, counter-sample lead time, and FOB price breakdown.') +
       '\n\nSincerely,\n' + p.name + '\n' + p.company;
     window.location.href =
-      'mailto:waliullah.basher@raw.com.bd?subject=' +
+      'mailto:waliullah.basher@rawcorporation.com.bd?subject=' +
       encodeURIComponent(subject) +
       '&body=' +
       encodeURIComponent(body);
@@ -492,90 +508,88 @@
       btn.classList.toggle('active', i === idxNum);
     });
 
-    var scanImg = document.getElementById('mat-scan-img');
-    var scanTag = document.getElementById('scan-catalog-tag');
-    if (scanImg) {
-      scanImg.style.opacity = '0.3';
-      setTimeout(function () {
-        scanImg.src = 'extracted_assets/leather_swatches/page_hires_' + String(data.page) + '.png';
-        scanImg.style.opacity = '1';
-      }, 150);
-    }
-    if (scanTag) {
-      scanTag.textContent = 'AUTHENTIC MASTER TANNERY ARCHIVE · SPECIFICATION ' + String(idxNum + 1);
-    }
-
     var subEl = document.getElementById('spec-header-sub');
     var titleEl = document.getElementById('spec-header-title');
+    var badgeEl = document.getElementById('spec-header-badge');
     if (subEl) subEl.textContent = data.sub;
     if (titleEl) titleEl.textContent = data.title;
+    if (badgeEl && data.badge) badgeEl.textContent = data.badge;
 
     var listEl = document.getElementById('spec-leathers-list');
     if (listEl) {
       listEl.textContent = '';
       data.leathers.forEach(function (l, idx) {
-        var isLast = idx === data.leathers.length - 1;
-        var entry = document.createElement('div');
-        entry.className = 'dossier-entry';
-        entry.style.cssText = isLast
-          ? 'padding-bottom: 0; border-bottom: none;'
-          : 'padding-bottom: 1rem; border-bottom: 1px solid rgba(20, 20, 18, 0.1);';
+        var cleanName = String(l.name || '').replace(/^\d+\.\s*/, '');
+        var cleanCode = String(l.code || '').replace(/^STYLE:\s*/i, '');
+        var card = document.createElement('article');
+        card.className = 'mat-specimen-card';
 
-        var topRow = document.createElement('div');
-        topRow.style.cssText =
-          'display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem;';
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'mat-specimen-img-wrap';
+        var img = document.createElement('img');
+        img.className = 'mat-specimen-img';
+        img.setAttribute('src', l.swatchImg || 'extracted_assets/leather_swatches/leather_01_printed.png');
+        img.setAttribute('alt', cleanName + ' Macro Specimen');
+        img.setAttribute('decoding', 'async');
+        var codeBadge = document.createElement('span');
+        codeBadge.className = 'mat-specimen-code';
+        codeBadge.textContent = cleanCode;
+        imgWrap.appendChild(img);
+        imgWrap.appendChild(codeBadge);
+
+        var metaRow = document.createElement('div');
+        metaRow.className = 'mat-specimen-meta';
+        var specNum = document.createElement('span');
+        specNum.textContent = 'Specimen ' + String(idx + 1).padStart(2, '0');
+        var specStd = document.createElement('span');
+        specStd.textContent = 'ISO 3376 · REACH';
+        metaRow.appendChild(specNum);
+        metaRow.appendChild(specStd);
+
         var h4 = document.createElement('h4');
-        h4.style.cssText =
-          "font-family: 'Playfair Display', Georgia, serif; font-size: 1.22rem; color: #141517; font-weight: 600;";
-        h4.textContent = l.name;
-        var codeSp = document.createElement('span');
-        codeSp.style.cssText =
-          "font-family: 'Satoshi', -apple-system, sans-serif; font-size: 0.75rem; color: var(--gold-dark); font-weight: 700; letter-spacing: 0.09em; white-space: nowrap;";
-        codeSp.textContent = '[' + l.code + ']';
-        topRow.appendChild(h4);
-        topRow.appendChild(codeSp);
+        h4.className = 'mat-specimen-title';
+        h4.textContent = cleanName;
 
         var descP = document.createElement('p');
-        descP.style.cssText = 'font-size: 0.9rem; color: #3F4246; line-height: 1.56; margin-bottom: 0.65rem;';
+        descP.className = 'mat-specimen-desc';
         descP.textContent = l.desc;
 
         var metricsBox = document.createElement('div');
-        metricsBox.style.cssText =
-          'background: #FFFFFF; border: 1px solid rgba(20, 20, 18, 0.09); padding: 0.6rem 0.85rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.38rem 1rem; font-size: 0.78rem;';
+        metricsBox.className = 'mat-specimen-specs';
         [
-          ['THICKNESS:', l.sub, '#141517'],
-          ['TEMPER:', l.temper, '#141517'],
-          ['TENSILE:', l.tensile || '> 180 N/cm²', '#141517'],
-          ['TEAR:', l.tear || '> 35 N', '#141517']
+          ['Thickness', l.sub],
+          ['Temper', l.temper],
+          ['Tensile', l.tensile || '> 180 N/cm²'],
+          ['Tear Load', l.tear || '> 35 N']
         ].forEach(function (m) {
-          var d = document.createElement('div');
+          var cell = document.createElement('div');
+          cell.className = 'mat-specimen-spec-cell';
           var k = document.createElement('span');
-          k.style.cssText = 'color: var(--gold-dark); font-weight: 700; letter-spacing: 0.06em;';
-          k.textContent = m[0] + ' ';
+          k.className = 'mat-spec-k';
+          k.textContent = m[0];
           var v = document.createElement('strong');
-          v.style.color = m[2];
+          v.className = 'mat-spec-v';
           v.textContent = m[1];
-          d.appendChild(k);
-          d.appendChild(v);
-          metricsBox.appendChild(d);
+          cell.appendChild(k);
+          cell.appendChild(v);
+          metricsBox.appendChild(cell);
         });
 
         var appRow = document.createElement('div');
-        appRow.style.cssText = 'margin-top: 0.5rem; font-size: 0.82rem; color: #555;';
-        var appLbl = document.createElement('span');
-        appLbl.style.cssText = 'font-style: italic; color: #777;';
-        appLbl.textContent = 'Target Application: ';
-        var appVal = document.createElement('strong');
-        appVal.style.cssText = 'color: #141517; font-weight: 600;';
-        appVal.textContent = l.app;
+        appRow.className = 'mat-specimen-app';
+        var appLbl = document.createElement('strong');
+        appLbl.textContent = 'Ideal For: ';
+        var appVal = document.createTextNode(l.app);
         appRow.appendChild(appLbl);
         appRow.appendChild(appVal);
 
-        entry.appendChild(topRow);
-        entry.appendChild(descP);
-        entry.appendChild(metricsBox);
-        entry.appendChild(appRow);
-        listEl.appendChild(entry);
+        card.appendChild(imgWrap);
+        card.appendChild(metaRow);
+        card.appendChild(h4);
+        card.appendChild(descP);
+        card.appendChild(metricsBox);
+        card.appendChild(appRow);
+        listEl.appendChild(card);
       });
     }
   }
@@ -701,7 +715,7 @@
             if (entry.isIntersecting) entry.target.classList.add('is-visible');
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.02, rootMargin: '120px 0px' }
       );
       revealElements.forEach(function (el) {
         observer.observe(el);

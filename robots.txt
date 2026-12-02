@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /simulator/
+Disallow: /admin.html
+Disallow: /api/
+Disallow: /_archive/
+Disallow: /*.py$
+Disallow: /*.sql$
+Disallow: /*.db$
+
+Sitemap: https://rawcorporation.com.bd/sitemap.xml

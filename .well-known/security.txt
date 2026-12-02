@@ -1,7 +1,7 @@
-Contact: mailto:security@raw.com.bd
-Contact: mailto:info@raw.com.bd
+Contact: mailto:security@rawcorporation.com.bd
+Contact: mailto:info@rawcorporation.com.bd
 Expires: 2027-12-31T23:59:59Z
 Preferred-Languages: en, bn
-Canonical: https://raw.com.bd/.well-known/security.txt
-Policy: https://raw.com.bd/#security
-Hiring: https://raw.com.bd/
+Canonical: https://rawcorporation.com.bd/.well-known/security.txt
+Policy: https://rawcorporation.com.bd/#security
+Hiring: https://rawcorporation.com.bd/
