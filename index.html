@@ -4236,41 +4236,62 @@
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
     }
     body.raw-atelier #clientele .partners-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      background: rgba(20, 20, 18, 0.08);
-      gap: 1px;
-    }
-    @media (min-width: 640px) {
-      body.raw-atelier #clientele .partners-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 1025px) {
-      body.raw-atelier #clientele .partners-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #FFFFFF;
     }
     body.raw-atelier #clientele .partner-cell {
+      flex: 0 0 50%;
+      width: 50%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
       background: #FFFFFF;
-      min-height: 112px;
-      padding: 1.35rem 1.25rem;
+      min-height: 96px;
+      padding: 1rem 0.9rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: inset -1px -1px 0 0 rgba(20, 20, 18, 0.08);
       transition: background 0.25s ease;
     }
-    @media (max-width: 639px) {
+    @media (min-width: 640px) {
       body.raw-atelier #clientele .partner-cell {
-        min-height: 92px;
-        padding: 1rem;
+        flex: 0 0 33.333333%;
+        width: 33.333333%;
+        min-height: 112px;
+        padding: 1.35rem 1.25rem;
+      }
+    }
+    @media (min-width: 640px) and (max-width: 1024px) {
+      body.raw-atelier #clientele .partner-cell:nth-child(3n) {
+        box-shadow: inset 0 -1px 0 0 rgba(20, 20, 18, 0.08);
+      }
+      body.raw-atelier #clientele .partner-cell:nth-last-child(2) {
+        box-shadow: inset 1px 0 0 0 rgba(20, 20, 18, 0.08), inset -1px 0 0 0 rgba(20, 20, 18, 0.08);
       }
       body.raw-atelier #clientele .partner-cell:last-child {
-        grid-column: span 2;
+        box-shadow: inset -1px 0 0 0 rgba(20, 20, 18, 0.08);
+      }
+    }
+    @media (min-width: 1025px) {
+      body.raw-atelier #clientele .partner-cell {
+        flex: 0 0 20%;
+        width: 20%;
+      }
+      body.raw-atelier #clientele .partner-cell:nth-child(5n) {
+        box-shadow: inset 0 -1px 0 0 rgba(20, 20, 18, 0.08);
+      }
+      body.raw-atelier #clientele .partner-cell:nth-last-child(2) {
+        box-shadow: inset 1px 0 0 0 rgba(20, 20, 18, 0.08), inset -1px 0 0 0 rgba(20, 20, 18, 0.08);
+      }
+      body.raw-atelier #clientele .partner-cell:last-child {
+        box-shadow: inset -1px 0 0 0 rgba(20, 20, 18, 0.08);
       }
     }
     body.raw-atelier #clientele .partner-logo-img {
-      max-width: 140px;
+      max-width: 145px;
       max-height: 52px;
       width: auto;
       height: auto;
@@ -4278,6 +4299,25 @@
       display: block;
       filter: grayscale(100%) contrast(1.08) opacity(0.84);
       transition: filter 0.28s ease, transform 0.28s ease;
+    }
+    body.raw-atelier #clientele .partner-logo-img.partner-logo-wide {
+      max-width: 174px;
+      max-height: 54px;
+    }
+    @media (max-width: 639px) {
+      body.raw-atelier #clientele .partner-cell:nth-child(2n) {
+        box-shadow: inset 0 -1px 0 0 rgba(20, 20, 18, 0.08);
+      }
+      body.raw-atelier #clientele .partner-cell:last-child {
+        flex: 0 0 100%;
+        width: 100%;
+        box-shadow: none;
+      }
+      body.raw-atelier #clientele .partner-logo-img,
+      body.raw-atelier #clientele .partner-logo-img.partner-logo-wide {
+        max-width: 100%;
+        max-height: 40px;
+      }
     }
     @media (hover: hover) and (pointer: fine) {
       body.raw-atelier #clientele .partner-cell:hover {
@@ -4567,17 +4607,20 @@
               <img src="client_logos/un_women.svg" alt="UN WOMEN Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
             <div class="partner-cell" title="bKash - Leading Mobile Financial Service">
-              <img src="client_logos/bkash.svg" alt="bKash Logo" class="partner-logo-img" loading="lazy" decoding="async">
+              <img src="client_logos/bkash.svg?v=2" alt="bKash Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
+            <div class="partner-cell" title="PMI - Philip Morris International">
+              <img src="client_logos/pmi.svg?v=1" alt="Philip Morris International (PMI) Logo" class="partner-logo-img partner-logo-wide" loading="lazy" decoding="async">
+            </div>
+
             <div class="partner-cell" title="JTI - Japan Tobacco International">
               <img src="client_logos/jti.svg" alt="JTI Japan Tobacco International Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
-
-            <div class="partner-cell" title="BRAC - Global Development Organization">
-              <img src="client_logos/brac.svg" alt="BRAC NGO Logo" class="partner-logo-img" loading="lazy" decoding="async">
-            </div>
             <div class="partner-cell" title="BAT - British American Tobacco">
               <img src="client_logos/bat.svg" alt="BAT Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="BRAC - Global Development Organization">
+              <img src="client_logos/brac.svg" alt="BRAC NGO Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
             <div class="partner-cell" title="BOSCH - Precision Engineering">
               <img src="client_logos/bosch.svg" alt="BOSCH Logo" class="partner-logo-img" loading="lazy" decoding="async">
@@ -4585,21 +4628,25 @@
             <div class="partner-cell" title="ZARA - Inditex Fashion Group">
               <img src="client_logos/zara.svg" alt="ZARA Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
+
             <div class="partner-cell" title="MANGO - European Fashion Label">
               <img src="client_logos/mango.svg" alt="MANGO Logo" class="partner-logo-img" loading="lazy" decoding="async">
-            </div>
-
-            <div class="partner-cell" title="AIBL - Al-Arafah Islami Bank">
-              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="partner-logo-img" loading="lazy" decoding="async">
-            </div>
-            <div class="partner-cell" title="PROTHOM ALO - Premier Media House">
-              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
             <div class="partner-cell" title="JACK &amp; JONES - Bestseller Apparel Group">
               <img src="client_logos/jack_jones.svg" alt="JACK &amp; JONES Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
+            <div class="partner-cell" title="ABUL KHAIR GROUP - Premier Industrial Conglomerate">
+              <img src="client_logos/abul_khair.svg?v=1" alt="Abul Khair Group Logo" class="partner-logo-img partner-logo-wide" loading="lazy" decoding="async">
+            </div>
             <div class="partner-cell" title="UNITED GROUP - Premier Industrial Conglomerate">
               <img src="client_logos/page4_xref_452.png" alt="UNITED GROUP Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+            <div class="partner-cell" title="PROTHOM ALO - Premier Media House">
+              <img src="client_logos/prothom_alo.svg" alt="PROTHOM ALO Logo" class="partner-logo-img" loading="lazy" decoding="async">
+            </div>
+
+            <div class="partner-cell" title="AIBL - Al-Arafah Islami Bank">
+              <img src="client_logos/aibl.svg" alt="AIBL Logo" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
             <div class="partner-cell" title="JAHANGIRNAGAR UNIVERSITY - Public Research University">
               <img src="client_logos/page4_xref_444.png" alt="Jahangirnagar University Crest" class="partner-logo-img" loading="lazy" decoding="async">
