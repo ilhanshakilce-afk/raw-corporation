@@ -491,6 +491,10 @@
     if (secondaryPickerWrap) {
       secondaryPickerWrap.style.display = state.dualMode ? 'inline-flex' : 'none';
     }
+    if (state.dualMode && secondaryChassisEl) {
+      const secIframe = secondaryChassisEl.querySelector('.device-iframe');
+      if (secIframe) secIframe.removeAttribute('data-loaded-url');
+    }
     updateSimulator();
   }
 
