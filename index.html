@@ -4328,6 +4328,158 @@
         transform: scale(1.04);
       }
     }
+
+    /* =========================================================================
+       MOBILE REFINEMENT LAYER (<= 768px): Wider Content Frame, Single-Line CTAs,
+       Balanced Partners Wall, Single-Line Email & Clean Private Atelier Dossier
+       ========================================================================= */
+    @media (max-width: 768px) {
+      /* 1. Eliminate redundant double left/right gutters across all mobile sections */
+      body.raw-atelier .container {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+      }
+      body.raw-atelier #about-ceo,
+      body.raw-atelier #clientele,
+      body.raw-atelier #our-brands,
+      body.raw-atelier #collection,
+      body.raw-atelier #materials,
+      body.raw-atelier #contact-cta {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      /* 2. About Us: Wider bento frame, 3 brand marks in 1 row, single-line Founder signature */
+      body.raw-atelier #about-ceo .about-bento-center {
+        padding: 1rem 0.9rem !important;
+      }
+      body.raw-atelier #about-ceo .about-brand-marks-row {
+        display: grid !important;
+        grid-template-columns: 1.25fr 0.85fr 1fr !important;
+        gap: 0.45rem !important;
+        width: 100% !important;
+      }
+      body.raw-atelier #about-ceo .about-brand-mark-pill {
+        width: 100% !important;
+        height: 50px !important;
+        padding: 0.4rem 0.45rem !important;
+      }
+      body.raw-atelier #about-ceo .about-brand-mark-raw {
+        height: 22px !important;
+      }
+      body.raw-atelier #about-ceo .about-brand-mark-urbain {
+        height: 31px !important;
+      }
+      body.raw-atelier #about-ceo .about-brand-mark-verb {
+        height: 28px !important;
+      }
+      body.raw-atelier #about-ceo .about-founder-sign {
+        font-size: clamp(0.56rem, 2.55vw, 0.7rem) !important;
+        letter-spacing: 0.06em !important;
+        white-space: nowrap !important;
+        line-height: 1.35 !important;
+      }
+      body.raw-atelier #about-ceo .about-social-grid {
+        gap: 0.45rem !important;
+      }
+      body.raw-atelier #about-ceo .about-social-btn {
+        padding: 0.5rem 0.78rem !important;
+        font-size: 0.78rem !important;
+      }
+
+      /* 3. Trusted by Global Giants: Wider full-bleed framed grid with clean logo breathing room */
+      body.raw-atelier #clientele .partners-wall-frame {
+        margin-top: 2rem !important;
+        border-radius: 10px !important;
+      }
+      body.raw-atelier #clientele .partner-cell {
+        min-height: 94px !important;
+        padding: 1rem 1.1rem !important;
+      }
+
+      /* 4. Our Luxury Houses: Wider cards & crisp single-line CTA buttons */
+      body.raw-atelier #our-brands .brand-house-card {
+        padding: 1.65rem 1.25rem !important;
+      }
+      body.raw-atelier #our-brands .brand-house-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+        width: 100% !important;
+      }
+      body.raw-atelier #our-brands .brand-house-card .cta-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        font-size: 0.69rem !important;
+        letter-spacing: 0.12em !important;
+        padding: 0.85rem 1rem !important;
+        min-height: 44px !important;
+        line-height: 1.2 !important;
+      }
+
+      /* 5. Contact Desk: Single-line email pill with zero wrapping */
+      body.raw-atelier #contact-cta .dialogue-direct-pills {
+        width: 100% !important;
+      }
+      body.raw-atelier #contact-cta .dialogue-contact-pill {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0.7rem 0.85rem !important;
+        gap: 0.48rem !important;
+        justify-content: flex-start !important;
+      }
+      body.raw-atelier #contact-cta .dialogue-contact-pill span {
+        font-size: clamp(0.66rem, 3.05vw, 0.8rem) !important;
+        white-space: nowrap !important;
+        line-height: 1.25 !important;
+      }
+      body.raw-atelier #contact-cta .dialogue-contact-pill strong {
+        font-size: inherit !important;
+        font-weight: 600 !important;
+      }
+
+      /* 6. Private Atelier Dossier (#rfq-modal): Unclipped Style Codes textarea & refined CTA buttons */
+      #rfq-modal {
+        padding: 0.55rem !important;
+      }
+      #rfq-modal .rfq-masthead {
+        padding: 1.25rem 1.05rem 1rem !important;
+      }
+      #rfq-modal .rfq-body {
+        padding: 1rem 0.95rem 1.15rem !important;
+      }
+      #rfq-modal .rfq-spec-block {
+        padding: 0.9rem 0.85rem !important;
+        margin-bottom: 0.85rem !important;
+      }
+      #rfq-modal .rfq-textarea {
+        min-height: 126px !important;
+        height: auto !important;
+        line-height: 1.45 !important;
+        padding: 0.78rem 0.85rem !important;
+        overflow-y: auto !important;
+        resize: vertical !important;
+      }
+      #rfq-modal .rfq-sla-strip {
+        padding: 0.72rem 0.85rem !important;
+        font-size: 0.67rem !important;
+        gap: 0.35rem !important;
+        line-height: 1.45 !important;
+      }
+      #rfq-modal .rfq-submit-gold,
+      #rfq-modal .rfq-submit-white-gold {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        font-size: clamp(0.61rem, 2.75vw, 0.72rem) !important;
+        letter-spacing: 0.08em !important;
+        padding: 0.88rem 0.85rem !important;
+        min-height: 46px !important;
+        line-height: 1.25 !important;
+      }
+    }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="RAW Corporation: Haute Leather Atelier & Global Luxury Manufacturer">
@@ -5258,7 +5410,7 @@
               <input type="tel" id="rfq-phone" class="rfq-input" placeholder="WhatsApp / Direct Phone" maxlength="32" pattern="[0-9+.\s\-]{6,32}" autocomplete="tel" required>
             </div>
             <input type="text" id="rfq-destination" class="rfq-input" placeholder="Destination Country / Port (e.g. Frankfurt, London, New York, Dhaka)" maxlength="120" autocomplete="country-name" required>
-            <textarea id="rfq-notes" class="rfq-textarea" rows="3" maxlength="1000" placeholder="Style codes (e.g. RL6PL2301), Pantone shade, private-label embossing, or target delivery window..."></textarea>
+            <textarea id="rfq-notes" class="rfq-textarea" rows="4" maxlength="1000" placeholder="Style codes (e.g. RL6PL2301), Pantone shade, private-label embossing, or target delivery window..."></textarea>
             <input type="text" id="rfq-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
           </div>
 
