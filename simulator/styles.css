@@ -33,8 +33,9 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-deep);
   color: var(--ink);
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -380,11 +381,12 @@ body {
    3. SIMULATION WORKSPACE CANVAS (Dead-Center Screen Architecture)
    ----------------------------------------------------------------------------- */
 .simulator-workspace {
-  flex-grow: 1;
+  flex: 1 1 0;
+  min-height: 0;
   position: relative;
   overflow: auto;
   display: flex;
-  padding: 2.5rem;
+  padding: 1.5rem 2rem;
   /* Safe centering prevents top/left clipping in flexbox overflow */
   align-items: safe center;
   justify-content: safe center;
