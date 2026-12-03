@@ -432,21 +432,31 @@
 
   /* F. VALUE BAR */
   .luxury-value-bar {
-    padding: 1.5rem 0 !important;
+    padding: 1.25rem 0 !important;
   }
   .value-bar-grid {
     display: flex !important;
     flex-direction: column !important;
-    gap: 1rem !important;
+    gap: 0 !important;
   }
   .value-bar-item {
-    gap: 0.85rem !important;
+    gap: 0.38rem !important;
+    padding: 0.9rem 0 !important;
+    border-bottom: 1px solid rgba(20, 20, 18, 0.08) !important;
   }
-  .value-bar-icon {
-    font-size: 1.2rem !important;
+  .value-bar-item:first-child {
+    padding-top: 0.15rem !important;
+  }
+  .value-bar-item:last-child {
+    padding-bottom: 0.15rem !important;
+    border-bottom: none !important;
+  }
+  .value-bar-icon svg {
+    width: 14px !important;
+    height: 14px !important;
   }
   .value-bar-text strong {
-    font-size: 0.82rem !important;
+    font-size: 0.78rem !important;
   }
   .value-bar-text span {
     font-size: 0.74rem !important;
@@ -1238,23 +1248,25 @@
 
   /* C. LUXURY VALUE PROPOSITION BAR */
   .luxury-value-bar {
-    padding: 0.75rem 0 !important;
+    padding: 0.95rem 0 !important;
   }
   .value-bar-grid {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 0.75rem !important;
+    gap: 1.15rem !important;
   }
   .value-bar-item {
     font-size: 0.68rem !important;
-    gap: 0.45rem !important;
+    gap: 0.32rem !important;
+    padding: 0 !important;
+    border-bottom: none !important;
   }
   .value-bar-text strong {
-    font-size: 0.72rem !important;
+    font-size: 0.7rem !important;
   }
   .value-bar-text span {
-    font-size: 0.62rem !important;
-    line-height: 1.25 !important;
+    font-size: 0.64rem !important;
+    line-height: 1.32 !important;
   }
 
   /* D. MASTER ATELIER COLLECTION PILLARS (HORIZONTAL CARDS) */
