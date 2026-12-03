@@ -2717,15 +2717,19 @@
       align-items: center;
       justify-content: center;
       flex-wrap: nowrap;
-      gap: 2.15rem;
-      max-width: 1160px;
+      gap: 1.7rem;
+      max-width: 1240px;
       margin: 0.65rem auto 0;
       padding: 0.55rem 2rem 0.1rem;
       border-top: 1px solid rgba(176, 137, 68, 0.24);
     }
-    @media (min-width: 1025px) and (max-width: 1200px) {
+    @media (min-width: 1025px) and (max-width: 1240px) {
       body.raw-atelier .header-desktop-nav {
-        gap: 1.45rem;
+        gap: 1.15rem;
+      }
+      body.raw-atelier .header-desktop-link {
+        font-size: 0.69rem;
+        letter-spacing: 0.13em;
       }
     }
     body.raw-atelier #site-header.scrolled .header-desktop-nav {
@@ -4236,13 +4240,14 @@
       </div>
     </div>
 
-    <!-- Centered 7-Item Zegna-Style Desktop Navigation -->
+    <!-- Centered 8-Item Page-Ordered Desktop Navigation (Left to Right) -->
     <nav class="header-desktop-nav" aria-label="Primary Navigation">
-      <a href="#collection" class="header-desktop-link">Collections</a>
-      <a href="#about-ceo" class="header-desktop-link">Heritage</a>
+      <a href="#about-ceo" class="header-desktop-link">About Us</a>
       <a href="#clientele" class="header-desktop-link">Partners</a>
       <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">URBAIN</a>
       <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">VERB &amp; CO.</a>
+      <a href="#collection" class="header-desktop-link">Collections</a>
+      <a href="#spaces-merchandise" class="header-desktop-link">Accessories</a>
       <a href="#materials" class="header-desktop-link">Leather</a>
       <a href="#contact-cta" class="header-desktop-link">Inquiries</a>
     </nav>
@@ -4324,174 +4329,6 @@
       </div>
     </div>
     </div><!-- /.hero-fold-stage -->
-
-    <!-- =====================================================================
-         2B. OUR LUXURY HOUSES (Zegna-Inspired Brand Architecture)
-         ===================================================================== -->
-    <section id="our-brands">
-      <div class="container">
-        <div class="brands-header-centered">
-          <div class="eyebrow" style="justify-content: center;">Raw Corporation Portfolio</div>
-          <h2 class="serif brands-title">Our Luxury <em>Houses.</em></h2>
-          <p style="color: var(--ink-muted); font-size: 1.02rem; font-weight: 300; line-height: 1.65;">
-            Two distinct luxury maisons born from our Savar &amp; Hazaribagh master workshops — spanning bespoke runway outerwear and architectural leather goods.
-          </p>
-        </div>
-
-        <div class="brands-diptych">
-          <!-- House 1: URBAIN (Forest Green Signature Card) -->
-          <article class="brand-house-card brand-house-urbain">
-            <div>
-              <div class="brand-house-top">
-                <span class="brand-house-tagline" style="margin-bottom: 0;">House 01 · Haute Couture</span>
-                <img src="urbain_crest_gold.svg?v=2" alt="URBAIN Crest" class="brand-house-crest">
-              </div>
-              <h3 class="brand-house-name">URBAIN</h3>
-              <p class="brand-house-desc">
-                RAW Corporation’s flagship runway outerwear and bespoke couture diffusion house — renowned for featherweight sheepskin blazers, custom jackets, and French-silk-lined travel commissions. Flagship Salon: House 142, Road 12, Banani, Dhaka.
-              </p>
-            </div>
-            <div class="brand-house-actions">
-              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-gold">Enter URBAIN <span class="arrow">→</span></a>
-              <a href="https://wa.me/8801774041984?text=Inquiring%20about%20URBAIN%20Couture%20Label" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost-gold">Direct Concierge</a>
-            </div>
-          </article>
-
-          <!-- House 2: VERB & CO. (Crisp White & Deep Navy Luxury Card + Clear Real Logo Top-Right) -->
-          <article class="brand-house-card brand-house-verb">
-            <div>
-              <div class="brand-house-top" style="align-items: flex-start;">
-                <span class="brand-house-tagline" style="margin-bottom: 0; padding-top: 0.4rem;">House 02 · Luxury Leather Goods</span>
-                <img src="verb_logo_stacked_navy.svg?v=2" alt="VERB &amp; CO. Navy Brand Logo" class="brand-house-verb-logo">
-              </div>
-              <h3 class="brand-house-name">VERB &amp; CO.</h3>
-              <p class="brand-house-desc">
-                Our dedicated luxury leather goods brand — uniting sculpted full-grain attachés, structured backpacks, diplomatic carry, and hand-edge-painted small leather goods finished with French edge paint and custom solid-brass hardware.
-              </p>
-            </div>
-            <div class="brand-house-actions">
-              <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-navy">Explore VERB &amp; CO. <span class="arrow">→</span></a>
-              <a href="https://wa.me/8801774041984?text=Inquiring%20about%20VERB%20%26%20CO.%20Luxury%20Leather%20Goods" target="_blank" rel="noopener noreferrer" class="cta-btn cta-outline-navy">Private Concierge <span class="arrow">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- =====================================================================
-         3. ATELIER CATEGORY PILLARS (Option 01: Loro Piana 4-Column Quiet Luxury)
-         ===================================================================== -->
-    <section id="collection">
-      <div class="container">
-        <div class="collection-header-centered">
-          <div class="eyebrow">Haute Atelier Collections</div>
-          <h2 class="serif">The Master Atelier <em>Collections.</em></h2>
-          <p>
-            Signature leatherwork engineered in Dhaka for international luxury labels, diplomats, and discerning private clients.
-          </p>
-        </div>
-
-        <div class="pillar-grid">
-          <!-- Pillar 01: Executive Bags & Carry -->
-          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/men-1">
-            <div class="pillar-card-top">
-              <span>01</span>
-              <span>Master Leathercraft</span>
-            </div>
-            <div class="pillar-img-box">
-              <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
-                <img src="./portfolio_p5_bags.png" alt="Executive Bags and Carry Collection" class="pillar-full-img" width="945" height="945" srcset="portfolio_p5_bags-640w.webp 640w, portfolio_p5_bags.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
-              </a>
-            </div>
-            <div class="pillar-content">
-              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Executive Bags &amp; Carry</a></h3>
-              <p class="pillar-desc">
-                Structured briefcases, commuter backpacks, weekend duffles &amp; diplomatic messengers.
-              </p>
-              <div>
-                <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
-                  Explore Bags <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Pillar 02: Couture Leather Outerwear (URBAIN Runway Maison) -->
-          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/">
-            <div class="pillar-card-top">
-              <span>02</span>
-              <span>Runway Outerwear</span>
-            </div>
-            <div class="pillar-img-box">
-              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
-                <img src="./portfolio_p24_jackets.png" alt="URBAIN Couture Leather Outerwear" class="pillar-full-img" width="945" height="945" srcset="portfolio_p24_jackets-640w.webp 640w, portfolio_p24_jackets.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
-              </a>
-            </div>
-            <div class="pillar-content">
-              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Couture Leather Outerwear</a></h3>
-              <p class="pillar-desc">
-                Tailored sheepskin blazers, moto silhouettes &amp; French-silk-lined runway editions.
-              </p>
-              <div>
-                <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
-                  Explore Couture <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Pillar 03: Artisan Wallets & SLGs -->
-          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/accessories">
-            <div class="pillar-card-top">
-              <span>03</span>
-              <span>Small Leather Goods</span>
-            </div>
-            <div class="pillar-img-box">
-              <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
-                <img src="./portfolio_p26_wallets.png" alt="Artisan Wallets and Small Leather Goods" class="pillar-full-img" width="945" height="945" srcset="portfolio_p26_wallets-640w.webp 640w, portfolio_p26_wallets.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
-              </a>
-            </div>
-            <div class="pillar-content">
-              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Artisan Wallets &amp; SLGs</a></h3>
-              <p class="pillar-desc">
-                Slim bi-folds, RFID cardholders &amp; hand-edge-painted passport organizers.
-              </p>
-              <div>
-                <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
-                  Explore Wallets <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Pillar 04: Lifestyle & Corporate Suites -->
-          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/accessories">
-            <div class="pillar-card-top">
-              <span>04</span>
-              <span>Bespoke &amp; Travel</span>
-            </div>
-            <div class="pillar-img-box">
-              <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
-                <img src="./portfolio_p35_accessories.png" alt="Lifestyle and Corporate Leather Suites" class="pillar-full-img" width="945" height="945" srcset="portfolio_p35_accessories-640w.webp 640w, portfolio_p35_accessories.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
-              </a>
-            </div>
-            <div class="pillar-content">
-              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Lifestyle &amp; Corporate Suites</a></h3>
-              <p class="pillar-desc">
-                Dopp kits, eyewear cases, executive desk suites &amp; custom diplomatic gifts.
-              </p>
-              <div>
-                <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
-                  Explore Accessories <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <!-- =====================================================================
          4. ABOUT US & FOUNDER SHOWCASE (3-Column Bento · Heritage)
@@ -4669,6 +4506,174 @@
               <img src="client_logos/page4_xref_444.png" alt="Jahangirnagar University Crest" class="partner-logo-img" loading="lazy" decoding="async">
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2B. OUR LUXURY HOUSES (Zegna-Inspired Brand Architecture)
+         ===================================================================== -->
+    <section id="our-brands">
+      <div class="container">
+        <div class="brands-header-centered">
+          <div class="eyebrow" style="justify-content: center;">Raw Corporation Portfolio</div>
+          <h2 class="serif brands-title">Our Luxury <em>Houses.</em></h2>
+          <p style="color: var(--ink-muted); font-size: 1.02rem; font-weight: 300; line-height: 1.65;">
+            Two distinct luxury maisons born from our Savar &amp; Hazaribagh master workshops — spanning bespoke runway outerwear and architectural leather goods.
+          </p>
+        </div>
+
+        <div class="brands-diptych">
+          <!-- House 1: URBAIN (Forest Green Signature Card) -->
+          <article class="brand-house-card brand-house-urbain">
+            <div>
+              <div class="brand-house-top">
+                <span class="brand-house-tagline" style="margin-bottom: 0;">House 01 · Haute Couture</span>
+                <img src="urbain_crest_gold.svg?v=2" alt="URBAIN Crest" class="brand-house-crest">
+              </div>
+              <h3 class="brand-house-name">URBAIN</h3>
+              <p class="brand-house-desc">
+                RAW Corporation’s flagship runway outerwear and bespoke couture diffusion house — renowned for featherweight sheepskin blazers, custom jackets, and French-silk-lined travel commissions. Flagship Salon: House 142, Road 12, Banani, Dhaka.
+              </p>
+            </div>
+            <div class="brand-house-actions">
+              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-gold">Enter URBAIN <span class="arrow">→</span></a>
+              <a href="https://wa.me/8801774041984?text=Inquiring%20about%20URBAIN%20Couture%20Label" target="_blank" rel="noopener noreferrer" class="cta-btn cta-ghost-gold">Direct Concierge</a>
+            </div>
+          </article>
+
+          <!-- House 2: VERB & CO. (Crisp White & Deep Navy Luxury Card + Clear Real Logo Top-Right) -->
+          <article class="brand-house-card brand-house-verb">
+            <div>
+              <div class="brand-house-top" style="align-items: flex-start;">
+                <span class="brand-house-tagline" style="margin-bottom: 0; padding-top: 0.4rem;">House 02 · Luxury Leather Goods</span>
+                <img src="verb_logo_stacked_navy.svg?v=2" alt="VERB &amp; CO. Navy Brand Logo" class="brand-house-verb-logo">
+              </div>
+              <h3 class="brand-house-name">VERB &amp; CO.</h3>
+              <p class="brand-house-desc">
+                Our dedicated luxury leather goods brand — uniting sculpted full-grain attachés, structured backpacks, diplomatic carry, and hand-edge-painted small leather goods finished with French edge paint and custom solid-brass hardware.
+              </p>
+            </div>
+            <div class="brand-house-actions">
+              <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-solid-navy">Explore VERB &amp; CO. <span class="arrow">→</span></a>
+              <a href="https://wa.me/8801774041984?text=Inquiring%20about%20VERB%20%26%20CO.%20Luxury%20Leather%20Goods" target="_blank" rel="noopener noreferrer" class="cta-btn cta-outline-navy">Private Concierge <span class="arrow">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- =====================================================================
+         3. ATELIER CATEGORY PILLARS (Option 01: Loro Piana 4-Column Quiet Luxury)
+         ===================================================================== -->
+    <section id="collection">
+      <div class="container">
+        <div class="collection-header-centered">
+          <div class="eyebrow">Haute Atelier Collections</div>
+          <h2 class="serif">The Master Atelier <em>Collections.</em></h2>
+          <p>
+            Signature leatherwork engineered in Dhaka for international luxury labels, diplomats, and discerning private clients.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <!-- Pillar 01: Executive Bags & Carry -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/men-1">
+            <div class="pillar-card-top">
+              <span>01</span>
+              <span>Master Leathercraft</span>
+            </div>
+            <div class="pillar-img-box">
+              <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p5_bags.png" alt="Executive Bags and Carry Collection" class="pillar-full-img" width="945" height="945" srcset="portfolio_p5_bags-640w.webp 640w, portfolio_p5_bags.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Executive Bags &amp; Carry</a></h3>
+              <p class="pillar-desc">
+                Structured briefcases, commuter backpacks, weekend duffles &amp; diplomatic messengers.
+              </p>
+              <div>
+                <a href="https://www.urbain.com.bd/collections/men-1" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
+                  Explore Bags <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 02: Couture Leather Outerwear (URBAIN Runway Maison) -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/">
+            <div class="pillar-card-top">
+              <span>02</span>
+              <span>Runway Outerwear</span>
+            </div>
+            <div class="pillar-img-box">
+              <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p24_jackets.png" alt="URBAIN Couture Leather Outerwear" class="pillar-full-img" width="945" height="945" srcset="portfolio_p24_jackets-640w.webp 640w, portfolio_p24_jackets.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Couture Leather Outerwear</a></h3>
+              <p class="pillar-desc">
+                Tailored sheepskin blazers, moto silhouettes &amp; French-silk-lined runway editions.
+              </p>
+              <div>
+                <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
+                  Explore Couture <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 03: Artisan Wallets & SLGs -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/accessories">
+            <div class="pillar-card-top">
+              <span>03</span>
+              <span>Small Leather Goods</span>
+            </div>
+            <div class="pillar-img-box">
+              <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p26_wallets.png" alt="Artisan Wallets and Small Leather Goods" class="pillar-full-img" width="945" height="945" srcset="portfolio_p26_wallets-640w.webp 640w, portfolio_p26_wallets.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Artisan Wallets &amp; SLGs</a></h3>
+              <p class="pillar-desc">
+                Slim bi-folds, RFID cardholders &amp; hand-edge-painted passport organizers.
+              </p>
+              <div>
+                <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
+                  Explore Wallets <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 04: Lifestyle & Corporate Suites -->
+          <article class="pillar-card" data-urbain-url="https://www.urbain.com.bd/collections/accessories">
+            <div class="pillar-card-top">
+              <span>04</span>
+              <span>Bespoke &amp; Travel</span>
+            </div>
+            <div class="pillar-img-box">
+              <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; height:100%;">
+                <img src="./portfolio_p35_accessories.png" alt="Lifestyle and Corporate Leather Suites" class="pillar-full-img" width="945" height="945" srcset="portfolio_p35_accessories-640w.webp 640w, portfolio_p35_accessories.webp 945w" sizes="(max-width: 639px) 100vw, (max-width: 1024px) 50vw, 25vw" loading="lazy" decoding="async">
+              </a>
+            </div>
+            <div class="pillar-content">
+              <h3 class="pillar-title"><a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Lifestyle &amp; Corporate Suites</a></h3>
+              <p class="pillar-desc">
+                Dopp kits, eyewear cases, executive desk suites &amp; custom diplomatic gifts.
+              </p>
+              <div>
+                <a href="https://www.urbain.com.bd/collections/accessories" target="_blank" rel="noopener noreferrer" class="collection-subtle-link">
+                  Explore Accessories <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -5142,53 +5147,59 @@
     </div>
 
     <nav class="drawer-nav-list">
-      <!-- 01: Collections -->
-      <a href="#collection" class="drawer-nav-item">
+      <!-- 01: About Us -->
+      <a href="#about-ceo" class="drawer-nav-item">
         <span class="drawer-item-num">01</span>
-        <span class="drawer-item-text">Collections</span>
+        <span class="drawer-item-text">About Us</span>
       </a>
 
-      <!-- 02: URBAIN -->
-      <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="drawer-nav-item drawer-item-urbain-portal">
+      <!-- 02: Partners -->
+      <a href="#clientele" class="drawer-nav-item">
         <span class="drawer-item-num">02</span>
+        <span class="drawer-item-text">Partners</span>
+      </a>
+
+      <!-- 03: URBAIN -->
+      <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="drawer-nav-item drawer-item-urbain-portal">
+        <span class="drawer-item-num">03</span>
         <img src="urbain_crest_gold.svg?v=2" alt="URBAIN Logo" style="width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; margin-right: 0.7rem;">
         <span class="drawer-item-text">URBAIN</span>
       </a>
 
-      <!-- 03: VERB & CO. -->
+      <!-- 04: VERB & CO. -->
       <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="drawer-nav-item drawer-item-verb-portal">
-        <span class="drawer-item-num">03</span>
+        <span class="drawer-item-num">04</span>
         <img src="verb_logo_stacked_navy.svg?v=2" alt="VERB &amp; CO. Logo" style="width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; margin-right: 0.7rem;">
         <span class="drawer-item-text">VERB &amp; CO.</span>
       </a>
 
-      <!-- 04: Heritage -->
-      <a href="#about-ceo" class="drawer-nav-item">
-        <span class="drawer-item-num">04</span>
-        <span class="drawer-item-text">Heritage</span>
-      </a>
-
-      <!-- 05: Partners -->
-      <a href="#clientele" class="drawer-nav-item">
+      <!-- 05: Collections -->
+      <a href="#collection" class="drawer-nav-item">
         <span class="drawer-item-num">05</span>
-        <span class="drawer-item-text">Partners</span>
+        <span class="drawer-item-text">Collections</span>
       </a>
 
-      <!-- 06: Leather -->
-      <a href="#materials" class="drawer-nav-item">
+      <!-- 06: Accessories -->
+      <a href="#spaces-merchandise" class="drawer-nav-item">
         <span class="drawer-item-num">06</span>
+        <span class="drawer-item-text">Accessories</span>
+      </a>
+
+      <!-- 07: Leather -->
+      <a href="#materials" class="drawer-nav-item">
+        <span class="drawer-item-num">07</span>
         <span class="drawer-item-text">Leather</span>
       </a>
 
-      <!-- 07: Simulator -->
+      <!-- 08: Simulator -->
       <a href="simulator/index.html?url=../index.html" class="drawer-nav-item">
-        <span class="drawer-item-num">07</span>
+        <span class="drawer-item-num">08</span>
         <span class="drawer-item-text">Simulator</span>
       </a>
 
-      <!-- 08: Inquiries -->
+      <!-- 09: Inquiries -->
       <a href="#contact-cta" class="drawer-nav-item">
-        <span class="drawer-item-num">08</span>
+        <span class="drawer-item-num">09</span>
         <span class="drawer-item-text">Inquiries</span>
       </a>
     </nav>
