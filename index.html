@@ -30,12 +30,12 @@
   </script>
   
   <!-- RAW Corporation Official Favicon Suite (High-Contrast White Tile for Light & Dark Browser Tabs) -->
-  <link rel="icon" type="image/svg+xml" href="raw_favicon.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="raw_favicon_32.png?v=2">
-  <link rel="icon" type="image/png" sizes="48x48" href="raw_favicon_48.png?v=2">
-  <link rel="icon" type="image/png" sizes="192x192" href="raw_favicon_192.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="raw_favicon_180.png?v=2">
-  <link rel="shortcut icon" href="favicon.ico?v=2">
+  <link rel="icon" type="image/svg+xml" href="raw_favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="raw_favicon_32.png?v=3">
+  <link rel="icon" type="image/png" sizes="48x48" href="raw_favicon_48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="raw_favicon_192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="raw_favicon_180.png?v=3">
+  <link rel="shortcut icon" href="favicon.ico?v=3">
   <link rel="preload" as="image" href="./page_1_cover.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4480,6 +4480,97 @@
         line-height: 1.25 !important;
       }
     }
+
+    /* =========================================================================
+       TOP-LEFT BRAND HEADER ARCHITECTURE (Desktop Single-Row + Mobile Top-Left)
+       ========================================================================= */
+    body.raw-atelier #site-header {
+      padding: 0.85rem 2rem !important;
+    }
+    body.raw-atelier #site-header.scrolled {
+      padding: 0.62rem 2rem !important;
+    }
+    body.raw-atelier #site-header .header-container-centered {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 1.5rem !important;
+      max-width: 1320px !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+    }
+    body.raw-atelier #site-header .header-center-brand {
+      justify-content: flex-start !important;
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    body.raw-atelier #site-header .brand-master-header-img {
+      height: 40px !important;
+      width: auto !important;
+      max-width: 195px !important;
+    }
+    body.raw-atelier #site-header.scrolled .brand-master-header-img {
+      height: 36px !important;
+    }
+    body.raw-atelier #site-header .header-desktop-nav {
+      margin: 0 !important;
+      padding: 0 !important;
+      border-top: none !important;
+      justify-content: flex-end !important;
+      gap: 1.45rem !important;
+      flex: 1 1 auto !important;
+    }
+    body.raw-atelier #site-header.scrolled .header-desktop-nav {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    body.raw-atelier #site-header .header-right-action {
+      flex: 0 0 auto !important;
+      display: flex !important;
+      justify-content: flex-end !important;
+    }
+    @media (min-width: 1025px) {
+      body.raw-atelier #site-header .header-right-action {
+        display: none !important;
+      }
+      body.raw-atelier .hero-fold-stage #hero {
+        padding-top: clamp(5.75rem, 8.8dvh, 6.75rem) !important;
+      }
+    }
+    @media (min-width: 1025px) and (max-width: 1260px) {
+      body.raw-atelier #site-header .header-desktop-nav {
+        gap: 0.95rem !important;
+      }
+      body.raw-atelier #site-header .header-desktop-link {
+        font-size: 0.69rem !important;
+        letter-spacing: 0.12em !important;
+      }
+      body.raw-atelier #site-header .brand-master-header-img {
+        height: 35px !important;
+      }
+    }
+    @media (max-width: 1024px) {
+      body.raw-atelier #site-header {
+        padding: calc(env(safe-area-inset-top, 0px) + 0.65rem) 1rem 0.65rem !important;
+      }
+      body.raw-atelier #site-header.scrolled {
+        padding: calc(env(safe-area-inset-top, 0px) + 0.5rem) 1rem 0.5rem !important;
+      }
+      body.raw-atelier #site-header .brand-master-header-img,
+      body.raw-atelier #site-header.scrolled .brand-master-header-img {
+        height: 34px !important;
+        max-width: min(164px, 52vw) !important;
+      }
+    }
+    body.raw-atelier .drawer-brand-logo {
+      height: 32px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      margin-bottom: 0.35rem;
+    }
   </style>
   <meta property="og:type" content="website">
   <meta property="og:title" content="RAW Corporation: Haute Leather Atelier & Global Luxury Manufacturer">
@@ -4494,17 +4585,26 @@
        ======================================================================= -->
   <header id="site-header">
     <div class="header-container-centered">
-      <!-- Left: Symmetric Spacer -->
-      <div class="header-left-space"></div>
-
-      <!-- Center: RAW Corporation Master Lockup -->
+      <!-- Top-Left: RAW Corporation Master Logo Lockup -->
       <div class="header-center-brand">
         <a href="#hero" class="brand-morph-link" aria-label="RAW CORPORATION Master Logo">
-          <img src="raw_master_charcoal.svg?v=2" alt="RAW CORPORATION" class="brand-master-header-img">
+          <img src="raw_master_charcoal.svg?v=3" alt="RAW CORPORATION" class="brand-master-header-img">
         </a>
       </div>
 
-      <!-- Right: Off-Canvas Drawer Menu Button (Mobile/Tablet) -->
+      <!-- Desktop Right: 8-Item Page-Ordered Primary Navigation -->
+      <nav class="header-desktop-nav" aria-label="Primary Navigation">
+        <a href="#about-ceo" class="header-desktop-link">About Us</a>
+        <a href="#clientele" class="header-desktop-link">Partners</a>
+        <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">URBAIN</a>
+        <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">VERB &amp; CO.</a>
+        <a href="#collection" class="header-desktop-link">Collections</a>
+        <a href="#spaces-merchandise" class="header-desktop-link">Accessories</a>
+        <a href="#materials" class="header-desktop-link">Leather</a>
+        <a href="#contact-cta" class="header-desktop-link">Inquiries</a>
+      </nav>
+
+      <!-- Mobile/Tablet Right: Off-Canvas Drawer Menu Button -->
       <div class="header-right-action">
         <button type="button" class="menu-trigger-btn" aria-label="Open Atelier Menu">
           <span class="menu-trigger-icon">☰</span>
@@ -4512,18 +4612,6 @@
         </button>
       </div>
     </div>
-
-    <!-- Centered 8-Item Page-Ordered Desktop Navigation (Left to Right) -->
-    <nav class="header-desktop-nav" aria-label="Primary Navigation">
-      <a href="#about-ceo" class="header-desktop-link">About Us</a>
-      <a href="#clientele" class="header-desktop-link">Partners</a>
-      <a href="https://www.urbain.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">URBAIN</a>
-      <a href="https://verbanco.com.bd/" target="_blank" rel="noopener noreferrer" class="header-desktop-link header-desktop-link-brand">VERB &amp; CO.</a>
-      <a href="#collection" class="header-desktop-link">Collections</a>
-      <a href="#spaces-merchandise" class="header-desktop-link">Accessories</a>
-      <a href="#materials" class="header-desktop-link">Leather</a>
-      <a href="#contact-cta" class="header-desktop-link">Inquiries</a>
-    </nav>
   </header>
 
   <main>
@@ -5438,7 +5526,7 @@
   <aside id="atelier-drawer" class="atelier-drawer" aria-label="Atelier Navigation Drawer">
     <div class="drawer-header">
       <div class="drawer-brand">
-        <span class="drawer-brand-sub">RAW CORPORATION</span>
+        <img src="raw_master_charcoal.svg?v=3" alt="RAW CORPORATION" class="drawer-brand-logo">
         <h3 class="drawer-brand-title">Atelier Directory</h3>
       </div>
       <button type="button" class="drawer-close-btn" aria-label="Close Navigation">✕</button>

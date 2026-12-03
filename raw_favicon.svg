@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250" width="280" height="280" role="img" aria-label="RAW CORPORATION" shape-rendering="geometricPrecision">
-  <rect width="250" height="250" fill="#FFFFFF"/>
-  <path d="M0,0 H250.00 V250.00 H0 Z M217.24,167.00 A49.90,49.90 0 1,0 117.44,167.00 A49.90,49.90 0 1,0 217.24,167.00 Z" fill="#0A0A0A" fill-rule="evenodd"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="RAW CORPORATION" shape-rendering="geometricPrecision">
+  <rect x="4" y="4" width="248" height="248" rx="44" fill="#FFFFFF" stroke="#E2DFD8" stroke-width="6"/>
+  <g transform="translate(36, 36) scale(0.736)">
+    <path d="M0,0 H250.00 V250.00 H0 Z M217.24,167.00 A49.90,49.90 0 1,0 117.44,167.00 A49.90,49.90 0 1,0 217.24,167.00 Z" fill="#0A0A0A" fill-rule="evenodd"/>
+  </g>
 </svg>
